@@ -452,6 +452,150 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   .sheet[data-kind="grade"] table.sht td.big{font-size:11.5px}
   .sheet[data-kind="grade"] .sh-foot{margin-top:9px;padding-top:7px}
 
+  /* ══════════════════════════════════════════════════════════
+     개인 성적표 — 지구과학 리포트 시안
+     (반별·학년별 성적표에는 영향 없도록 data-kind="personal" 로 한정)
+  ══════════════════════════════════════════════════════════ */
+  .sheet[data-kind="personal"]{padding:34px 44px 28px}
+  .sheet[data-kind="personal"] .sh-band{padding:15px 20px;border-radius:12px;
+    background:linear-gradient(118deg,#0B1F4B 0%,#122F6B 44%,#1E3A8A 100%)}
+  .sheet[data-kind="personal"] .sh-band h1{font-size:26px;margin:4px 0 0;letter-spacing:-.035em}
+  .sheet[data-kind="personal"] .sh-band .kick{font-size:8.5px;letter-spacing:.19em;color:#9FC2FF}
+  .sheet[data-kind="personal"] .sh-band .bandsub{font-size:10.5px;margin-top:4px;color:#CBD9F2}
+  .pbrand{display:flex;align-items:center;gap:7px;background:#fff;border-radius:10px;padding:6px 10px 6px 11px;
+    flex:0 0 auto;box-shadow:0 6px 16px rgba(2,6,23,.22)}
+  .pbrand .bt{display:flex;flex-direction:column;line-height:1.2;text-align:left}
+  .pbrand .bt span{font-size:6.8px;font-weight:800;color:#5B6B84;letter-spacing:.01em;white-space:nowrap}
+  .pbrand .bt b{font-size:12.5px;font-weight:900;color:#0F172A;letter-spacing:-.01em;margin-top:1.5px;white-space:nowrap}
+  .pbrand svg{width:40px;height:32px;display:block;flex:0 0 auto}
+
+  .sheet[data-kind="personal"] .sh-meta{margin:10px 0 0;padding:8px 13px;gap:4px 15px;border-radius:10px}
+  .sheet[data-kind="personal"] .sh-meta span{font-size:10.5px;color:#64748B}
+  .sheet[data-kind="personal"] .sh-meta span b{font-size:11.5px;margin-left:4px}
+
+  .sheet[data-kind="personal"] .sh-kpis{grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+  .sheet[data-kind="personal"] .sh-kpi{min-height:84px;padding:10px 14px;border-radius:11px;border:1px solid #E5EAF2;
+    border-left:3px solid #94A3B8;background:#F8FAFC;display:flex;flex-direction:column;justify-content:center}
+  .sheet[data-kind="personal"] .sh-kpi .k{font-size:10.5px;color:#475569;font-weight:800;letter-spacing:0}
+  .sheet[data-kind="personal"] .sh-kpi .v{font-size:26px;margin-top:1px;letter-spacing:-.035em;line-height:1.12;color:#1E293B}
+  .sheet[data-kind="personal"] .sh-kpi .v small{font-size:12px;font-weight:800;color:#64748B}
+  .sheet[data-kind="personal"] .sh-kpi .s{font-size:9.5px;margin-top:3px;color:#64748B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pk-blue{background:#EFF6FF !important;border-color:#DBEAFE !important;border-left-color:#3B82F6 !important}
+  .pk-blue .v{color:#1D4ED8}
+  .pk-mint{background:#ECFDF5 !important;border-color:#D1FAE5 !important;border-left-color:#10B981 !important}
+  .pk-mint .v{color:#047857}
+  .pk-mint .v small{color:#059669}
+  .pk-slate{background:#F8FAFC !important;border-color:#E2E8F0 !important;border-left-color:#94A3B8 !important}
+  .pk-amber{background:#FEFCE8 !important;border-color:#FCE9A8 !important;border-left-color:#F59E0B !important}
+  .pk-amber .v{color:#B45309}
+  .pk-amber .v small{color:#B45309}
+
+  .sheet[data-kind="personal"] .sh-h{margin:17px 0 7px}
+  .sheet[data-kind="personal"] .sh-h h3{font-size:13px}
+  .sheet[data-kind="personal"] .sh-h span{font-size:9px}
+  .plegend{display:inline-flex;align-items:center;gap:12px;font-size:9.5px;font-weight:700;color:#475569}
+  .plegend em{font-style:normal;white-space:nowrap}
+  .plegend em i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:0}
+
+  .sheet[data-kind="personal"] table.sht{font-size:11px;border-collapse:separate;border-spacing:0}
+  .sheet[data-kind="personal"] table.sht th{background:#1E3A8A;color:#fff;border-color:#1E3A8A;font-size:9.5px;
+    font-weight:800;padding:7px 6px;letter-spacing:.01em}
+  .sheet[data-kind="personal"] table.sht thead th:first-child{border-radius:8px 0 0 0}
+  .sheet[data-kind="personal"] table.sht thead th:last-child{border-radius:0 8px 0 0}
+  .sheet[data-kind="personal"] table.sht td{padding:9px 6px;border-color:#E5EAF2;font-size:11px;color:#334155}
+  .sheet[data-kind="personal"] table.sht td.nm{padding-left:10px;font-weight:800;color:#1E293B}
+  .sheet[data-kind="personal"] table.sht td.big{font-size:12.5px;font-weight:900;color:#1E3A8A}
+  .sheet[data-kind="personal"] table.sht td.miss{color:#94A3B8;font-weight:800;font-size:10.5px}
+  .sheet[data-kind="personal"] table.sht tr.me td{background:#F7FAFF}
+  .sheet[data-kind="personal"] table.sht tfoot td{background:#F8FAFC;border-color:#E5EAF2;font-size:10.5px;color:#334155}
+  .sheet[data-kind="personal"] table.sht tfoot td.nm{color:#334155}
+
+  .sheet[data-kind="personal"] .sh-bars{height:166px;padding:0 10px 0 24px;border-bottom:1.5px solid #CBD5E1;
+    margin-top:2px;overflow:visible}
+  .sheet[data-kind="personal"] .sh-bars .gridline{border-top:1px solid #EDF1F7;left:-24px;right:0}
+  .sheet[data-kind="personal"] .sh-bars .gridline b{left:0;top:-6px;background:transparent;padding:0 4px 0 0;
+    width:20px;text-align:right;font-size:8px;color:#94A3B8;font-weight:700}
+  .sheet[data-kind="personal"] .bgrp{gap:6px;min-width:0}
+  .sheet[data-kind="personal"] .bcol{width:auto;flex:1 1 0;min-width:2px;max-width:26px}
+  .sheet[data-kind="personal"] .bcol em{font-size:8.5px;margin-bottom:1px;color:#64748B}
+  .sheet[data-kind="personal"] .bcol.me em{color:#1D4ED8;font-weight:900}
+  .sheet[data-kind="personal"] .bcol i{min-height:2px}
+  .sheet[data-kind="personal"] .bcol.me i{background:#2563EB}
+  .sheet[data-kind="personal"] .bcol.cls i{background:#F59E0B}
+  .sheet[data-kind="personal"] .bcol.all i{background:#94A3B8}
+  .sheet[data-kind="personal"] .bcol.na i{background:#E2E8F0}
+  .sheet[data-kind="personal"] .bcol.na em{color:#94A3B8}
+  .sheet[data-kind="personal"] .sh-labels{padding:0 10px 0 24px;margin-top:5px;overflow:hidden}
+  .sheet[data-kind="personal"] .sh-labels div{min-width:0}
+  .sheet[data-kind="personal"] .sh-labels div{font-size:9.5px;color:#475569}
+
+  .sheet[data-kind="personal"] .sh-strip{gap:9px;margin:6px 0}
+  .sheet[data-kind="personal"] .sh-strip .nm{width:152px;font-size:9.5px;color:#334155}
+  .sheet[data-kind="personal"] .sh-strip .tk{height:15px;border-radius:999px;background:#E9EEF6;overflow:visible}
+  .sheet[data-kind="personal"] .sh-strip .tk .dot{top:4px;width:7px;height:7px;margin-left:-3.5px;background:#AEBBCE}
+  .sheet[data-kind="personal"] .sh-strip .tk .me{top:1px;width:14px;height:14px;margin-left:-7px;background:#fff;
+    border:2px solid #2563EB;box-shadow:none}
+  .sheet[data-kind="personal"] .sh-strip .tk .me b{position:absolute;left:2.5px;top:2.5px;width:5px;height:5px;
+    border-radius:50%;background:#2563EB}
+  .sheet[data-kind="personal"] .sh-strip .pc{width:104px;font-size:9px;color:#1D4ED8}
+  .sheet[data-kind="personal"] .sh-strip .pc.miss{color:#94A3B8}
+
+  .sheet[data-kind="personal"] .sh-comment{margin-top:14px;border:1px solid #F3E3B0;border-left:1px solid #F3E3B0;
+    border-radius:11px;background:#FEF9E7;padding:11px 14px;min-height:104px}
+  .sheet[data-kind="personal"] .sh-comment .lab{display:flex;align-items:center;gap:6px;font-size:9.5px;color:#8A6D1F;
+    font-weight:900;letter-spacing:.02em}
+  .sheet[data-kind="personal"] .sh-comment .lab svg{width:13px;height:13px;flex:0 0 auto;color:#B08A2E}
+  .sheet[data-kind="personal"] .sh-comment .txt{font-size:11.5px;color:#4B3E12;margin-top:5px;line-height:1.6;min-height:1px}
+  .sheet[data-kind="personal"] .sh-comment .txt.ph{color:#C9B77E;font-size:10px;letter-spacing:.3em}
+  .sheet[data-kind="personal"] .sh-comment{display:flex;flex-direction:column}
+  .sheet[data-kind="personal"] .sh-comment .guide{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;
+    margin-top:4px;gap:12px}
+  .sheet[data-kind="personal"] .sh-comment .guide i{display:block;border-top:1px dashed #E8D6A0;margin:0}
+  .sheet[data-kind="personal"] .sh-comment.has{min-height:0}
+  .sheet[data-kind="personal"] .sh-comment.has .guide{display:none}
+  .sheet[data-kind="personal"] .sh-foot{margin-top:12px;padding-top:8px}
+
+  /* ── 단원이 많을 때도 A4 한 장에: 압축 2단계 (pcompact → pxs) ── */
+  .sheet[data-kind="personal"].pcompact{padding-top:26px;padding-bottom:22px}
+  .sheet[data-kind="personal"].pcompact .sh-band{padding:11px 18px}
+  .sheet[data-kind="personal"].pcompact .sh-band h1{font-size:23px}
+  .sheet[data-kind="personal"].pcompact .sh-kpi{min-height:62px;padding:7px 12px}
+  .sheet[data-kind="personal"].pcompact .sh-kpi .v{font-size:22px}
+  .sheet[data-kind="personal"].pcompact .sh-h{margin:10px 0 5px}
+  .sheet[data-kind="personal"].pcompact table.sht td{padding:4.5px 6px}
+  .sheet[data-kind="personal"].pcompact table.sht th{padding:5px 6px}
+  .sheet[data-kind="personal"].pcompact .sh-bars{height:108px}
+  .sheet[data-kind="personal"].pcompact .sh-strip{margin:2px 0}
+  .sheet[data-kind="personal"].pcompact .sh-strip .tk{height:13px}
+  .sheet[data-kind="personal"].pcompact .sh-strip .tk .me{top:0.5px;width:12px;height:12px;margin-left:-6px}
+  .sheet[data-kind="personal"].pcompact .sh-strip .tk .me b{left:2px;top:2px;width:4px;height:4px}
+  .sheet[data-kind="personal"].pcompact .sh-strip .tk .dot{top:3px}
+  .sheet[data-kind="personal"].pcompact .sh-comment{margin-top:9px;min-height:62px;padding:8px 12px}
+  .sheet[data-kind="personal"].pcompact .sh-comment .guide i{margin-top:9px}
+  .sheet[data-kind="personal"].pcompact .sh-foot{margin-top:8px;padding-top:6px}
+  .sheet[data-kind="personal"].pxs{padding-top:20px;padding-bottom:16px}
+  .sheet[data-kind="personal"].pxs .sh-band{padding:9px 16px}
+  .sheet[data-kind="personal"].pxs .sh-band h1{font-size:20px}
+  .sheet[data-kind="personal"].pxs .bandsub{font-size:9.5px}
+  .sheet[data-kind="personal"].pxs .sh-kpi{min-height:54px;padding:5px 11px}
+  .sheet[data-kind="personal"].pxs .sh-kpi .v{font-size:19px}
+  .sheet[data-kind="personal"].pxs .sh-kpi .s{font-size:8.5px}
+  .sheet[data-kind="personal"].pxs .sh-h{margin:8px 0 4px}
+  .sheet[data-kind="personal"].pxs table.sht td{padding:3px 5px;font-size:10px}
+  .sheet[data-kind="personal"].pxs table.sht th{padding:4px 5px;font-size:8.5px}
+  .sheet[data-kind="personal"].pxs .sh-bars{height:84px}
+  .sheet[data-kind="personal"].pxs .bcol em{font-size:7.5px}
+  .sheet[data-kind="personal"].pxs .bgrp{gap:3px}
+  .sheet[data-kind="personal"].pcompact .bcol{max-width:18px}
+  .sheet[data-kind="personal"].pxs .bcol{max-width:13px}
+  .sheet[data-kind="personal"].pxs .sh-strip{margin:1px 0}
+  .sheet[data-kind="personal"].pxs .sh-strip .tk{height:11px}
+  .sheet[data-kind="personal"].pxs .sh-strip .tk .me{top:-1px;width:11px;height:11px;margin-left:-5.5px;border-width:2px}
+  .sheet[data-kind="personal"].pxs .sh-strip .tk .me b{left:1.5px;top:1.5px;width:4px;height:4px}
+  .sheet[data-kind="personal"].pxs .sh-strip .tk .dot{top:2.5px;width:6px;height:6px;margin-left:-3px}
+  .sheet[data-kind="personal"].pxs .sh-comment{margin-top:7px;min-height:48px;padding:6px 11px}
+  .sheet[data-kind="personal"].pxs .sh-foot{margin-top:6px;padding-top:5px}
+
   /* ───────── stage (PDF capture) ───────── */
   #stage{position:fixed;left:-10000px;top:0;width:794px;background:#fff;z-index:-1;pointer-events:none}
   #stage .sheet{box-shadow:none;margin:0}
@@ -465,8 +609,13 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     #printArea{display:block !important}
     #printArea .sheet{box-shadow:none;margin:0;width:210mm;min-height:297mm;padding:12mm 12mm;page-break-after:always;break-after:page}
     #printArea .sheet:last-child{page-break-after:auto;break-after:auto}
+    /* 개인 성적표는 화면(794px)과 같은 여백으로 인쇄해 측정값과 어긋나지 않게 한다 */
+    #printArea .sheet[data-kind="personal"]{width:794px;min-height:1122px;padding:34px 44px 28px}
+    #printArea .sheet[data-kind="personal"].pcompact{padding:26px 44px 22px}
+    #printArea .sheet[data-kind="personal"].pxs{padding:20px 44px 16px}
     #printArea .sh-band,#printArea .sh-kpi,#printArea .sh-comment{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    #printArea .bcol i,#printArea table.sht th,#printArea .sh-strip .tk .me{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printArea .bcol i,#printArea table.sht th,#printArea .sh-strip .tk .me,#printArea .pbrand{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #printArea .bcol i,#printArea .sh-strip .tk .dot,#printArea .sh-strip .tk .me b{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
 
   /* ───────── toast / modal ───────── */
@@ -2316,6 +2465,30 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
   function barH(v) { return Math.max(3, Math.round((v / 100) * 104)); }
 
+  /* 개인 성적표 브랜드 (시안 · 지구과학) */
+  const REPORT_BRAND = { subject: '지구과학', kr: '브레인리그 백마학원', en: 'BRAIN LEAGUE' };
+
+  // 6개 컬러 노드 연결망 — 시안 우측 상단 로고
+  function brandMark() {
+    return '<svg viewBox="0 0 48 38" aria-hidden="true">' +
+      '<g fill="none" stroke-width="1.5" stroke-linecap="round">' +
+      '<path d="M24 6.5 10 18.5" stroke="#9DBBF8"/>' +
+      '<path d="M24 6.5 38 18.5" stroke="#7FDCAB"/>' +
+      '<path d="M10 18.5 15.5 31" stroke="#F8CB7E"/>' +
+      '<path d="M38 18.5 32.5 31" stroke="#C4A9F5"/>' +
+      '<path d="M10 18.5 38 18.5" stroke="#F4A8A2"/>' +
+      '<path d="M15.5 31 32.5 31" stroke="#93DCEB"/>' +
+      '<path d="M24 6.5 24 21" stroke="#CBD6E8"/>' +
+      '</g>' +
+      '<circle cx="24" cy="6.5" r="4.6" fill="#E2493C"/>' +
+      '<circle cx="10" cy="18.5" r="3.9" fill="#2F6BE0"/>' +
+      '<circle cx="38" cy="18.5" r="3.9" fill="#22A55B"/>' +
+      '<circle cx="15.5" cy="31" r="3.4" fill="#E8912B"/>' +
+      '<circle cx="32.5" cy="31" r="3.4" fill="#7C4DD1"/>' +
+      '<circle cx="24" cy="21" r="2.4" fill="#0E9BB1"/>' +
+      '</svg>';
+  }
+
   function personalSheet(ci, s) {
     const c = G().classes[ci];
     const R = rpRange();
@@ -2323,19 +2496,21 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       const d = computeRound(r.id);
       return { r, d, m: d.byStudent[s.id] || null };
     });
+    const rows = rowsAll.slice().reverse();               // 표시 순서: 최신 회차가 위
     const taken = rowsAll.filter((x) => x.m);
     const avg = taken.length ? taken.reduce((p, x) => p + x.m.v, 0) / taken.length : null;
     const best = taken.length ? Math.max.apply(null, taken.map((x) => x.m.v)) : null;
-    const low = taken.length ? Math.min.apply(null, taken.map((x) => x.m.v)) : null;
-    const last = taken.length ? taken[taken.length - 1] : null;
+    const recent = taken.length ? taken[taken.length - 1] : null;
     const cum = rangeRankOf(s, ci, R);
     const comment = (G().comments[s.id] || '').trim();
+    const isFull = rpIsFull();
 
-    const tableRows = rowsAll.map((x) => {
-      if (!x.m) return '<tr><td class="nm">' + esc(x.r.name) + '</td><td class="num">–</td><td class="big">미응시</td>' +
-        '<td class="num">' + fmt(x.d.avgByClass[c.id]) + '</td><td class="num">' + fmt(x.d.avgAll) + '</td><td class="num">–</td><td class="num">–</td></tr>';
-      return '<tr' + (last && x.r.id === last.r.id ? ' class="me"' : '') + '><td class="nm">' + esc(x.r.name) + '</td>' +
-        '<td class="num">' + x.m.correct + ' / ' + x.r.total + '</td>' +
+    const tableRows = rows.map((x) => {
+      const me = recent && x.r.id === recent.r.id;
+      if (!x.m) return '<tr><td class="nm">' + esc(x.r.name) + '</td><td class="miss">미응시</td>' +
+        '<td class="num">' + fmt(x.d.avgByClass[c.id]) + '</td><td class="num">' + fmt(x.d.avgAll) + '</td>' +
+        '<td class="num">–</td><td class="num">–</td></tr>';
+      return '<tr' + (me ? ' class="me"' : '') + '><td class="nm">' + esc(x.r.name) + '</td>' +
         '<td class="big">' + fmt(x.m.v) + '</td>' +
         '<td class="num">' + fmt(x.d.avgByClass[c.id]) + '</td>' +
         '<td class="num">' + fmt(x.d.avgAll) + '</td>' +
@@ -2343,36 +2518,43 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         '<td class="num">' + x.m.rankAll + ' / ' + x.m.na + '</td></tr>';
     }).join('');
 
-    const barGroups = rowsAll.map((x) => {
+    const bh = (v) => Math.max(0.7, Math.round(v * 0.96 * 10) / 10) + '%';
+    const grid = [100, 80, 60, 40, 20, 0].map((v) => '<div class="gridline" style="bottom:' + v + '%"><b>' + v + '</b></div>').join('');
+    const barGroups = rows.map((x) => {
       const mine = x.m ? x.m.v : null;
       return '<div class="bgrp">' +
-        '<div class="bcol me"><em>' + (mine == null ? '–' : fmt(mine)) + '</em><i style="height:' + (mine == null ? 2 : barH(mine)) + 'px"></i></div>' +
-        '<div class="bcol cls"><em>' + fmt(x.d.avgByClass[c.id]) + '</em><i style="height:' + barH(x.d.avgByClass[c.id] || 0) + 'px"></i></div>' +
-        '<div class="bcol all"><em>' + fmt(x.d.avgAll) + '</em><i style="height:' + barH(x.d.avgAll || 0) + 'px"></i></div>' +
+        '<div class="bcol me' + (x.m ? '' : ' na') + '"><em>' + (mine == null ? '–' : fmt(mine)) + '</em>' +
+        '<i style="height:' + (mine == null ? '2px' : bh(mine)) + '"></i></div>' +
+        '<div class="bcol cls"><em>' + fmt(x.d.avgByClass[c.id]) + '</em><i style="height:' + bh(x.d.avgByClass[c.id] || 0) + '"></i></div>' +
+        '<div class="bcol all"><em>' + fmt(x.d.avgAll) + '</em><i style="height:' + bh(x.d.avgAll || 0) + '"></i></div>' +
         '</div>';
     }).join('');
+    const labels = rows.map((x) => '<div>' + esc(x.r.name) + '</div>').join('');
 
-    const labels = rowsAll.map((x) => '<div>' + esc(x.r.name) + '</div>').join('');
-
-    const strips = rowsAll.map((x) => {
-      if (!x.m) return '<div class="sh-strip"><div class="nm">' + esc(x.r.name) + '</div><div class="tk"></div><div class="pc" style="color:#94A3B8">미응시</div></div>';
-      const dots = x.d.rows.map((o) => '<span class="dot" style="left:' + o.v + '%"></span>').join('');
-      const clsAvg = x.d.avgByClass[c.id];
-      return '<div class="sh-strip"><div class="nm">' + esc(x.r.name) + '</div><div class="tk">' +
-        '<span class="fillc" style="left:0;width:' + x.m.v + '%"></span>' +
-        (clsAvg == null ? '' : '<span class="avgline" style="left:' + clsAvg + '%"></span>') +
-        '<span class="allline" style="left:' + (x.d.avgAll || 0) + '%"></span>' +
-        dots +
-        '<span class="me" style="left:' + x.m.v + '%"></span></div>' +
-        '<div class="pc">' + x.m.rankClass + '위/' + x.m.nc + ' · 상위 ' + Math.max(1, Math.round(x.m.rankAll / x.m.na * 100)) + '%</div></div>';
+    const strips = rows.map((x) => {
+      if (!x.m) return '<div class="sh-strip"><div class="nm">' + esc(x.r.name) + '</div><div class="tk"></div>' +
+        '<div class="pc miss">미응시</div></div>';
+      const dots = x.d.rows.filter((o) => o.cid === c.id)
+        .map((o) => '<span class="dot" style="left:' + o.v + '%"></span>').join('');
+      const topPct = Math.max(1, Math.round(x.m.rankAll / x.m.na * 100));
+      return '<div class="sh-strip"><div class="nm">' + esc(x.r.name) + '</div><div class="tk">' + dots +
+        '<span class="me" style="left:' + x.m.v + '%"><b></b></span></div>' +
+        '<div class="pc">' + x.m.rankClass + '위/' + x.m.nc + ' · 상위 ' + topPct + '%</div></div>';
     }).join('');
+
+    const avgNote = (isFull ? '학년 ' : '범위 ') + R.length + '회차 중 ' + taken.length + '회 응시';
+    const recentSub = recent
+      ? esc(recent.r.name) + ' · 학년 ' + recent.m.rankAll + '/' + recent.m.na + ' · 상위 ' +
+        Math.max(1, Math.round(recent.m.rankAll / recent.m.na * 100)) + '%'
+      : '기록 없음';
 
     return '<div class="sheet" data-kind="personal">' +
       '<div class="sh-band"><div>' +
       '<div class="kick">Grade Report · Unit Assessment</div>' +
-      '<h1>개인 성적표</h1>' +
+      '<h1>' + REPORT_BRAND.subject + ' 개인 성적표</h1>' +
       '<div class="bandsub">' + esc(G().name) + ' · ' + esc(c.name) + ' · ' + esc(s.name) + ' · ' + esc(rpLabel()) + '</div>' +
-      '</div><div class="sh-seal"><b>성적</b>REPORT</div></div>' +
+      '</div><div class="pbrand"><div class="bt"><span>' + REPORT_BRAND.kr + '</span><b>' + REPORT_BRAND.en + '</b></div>' +
+      brandMark() + '</div></div>' +
 
       '<div class="sh-meta">' +
       '<span>학년<b>' + esc(G().name) + '</b></span>' +
@@ -2384,35 +2566,48 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '</div>' +
 
       '<div class="sh-kpis">' +
-      '<div class="sh-kpi hl"><div class="k">범위 평균</div><div class="v">' + fmt(avg) + '<small>점</small></div><div class="s">' + R.length + '개 단원 중 ' + taken.length + '개 응시</div></div>' +
-      '<div class="sh-kpi"><div class="k">응시 회차</div><div class="v">' + taken.length + '<small>회</small></div><div class="s">미응시 ' + (R.length - taken.length) + '회</div></div>' +
-      '<div class="sh-kpi"><div class="k">최고 점수</div><div class="v">' + fmt(best) + '<small>점</small></div><div class="s">' + (best != null ? (best === 100 ? '만점 달성' : '최저 ' + fmt(low) + '점') : '기록 없음') + '</div></div>' +
-      '<div class="sh-kpi"><div class="k">범위 종합 등수</div><div class="v">' + (cum ? cum.classRank : '–') + '<small>' + (cum ? ' / ' + cum.classCount + '명' : '') + '</small></div>' +
-      '<div class="s">' + (cum ? '학년 ' + cum.allRank + '/' + cum.allCount + '등 · 반 평균 기준' : '기록 없음') + '</div></div>' +
+      '<div class="sh-kpi pk-blue"><div class="k">본인 평균</div><div class="v">' + fmt(avg) + '<small>점</small></div>' +
+      '<div class="s">' + avgNote + '</div></div>' +
+      '<div class="sh-kpi pk-mint"><div class="k">응시 회차</div><div class="v">' + taken.length + '<small>회</small></div>' +
+      '<div class="s">미응시 ' + (R.length - taken.length) + '회</div></div>' +
+      '<div class="sh-kpi pk-slate"><div class="k">최고 점수</div><div class="v">' + fmt(best) + '<small>점</small></div>' +
+      '<div class="s">' + (best == null ? '기록 없음' : best === 100 ? '만점 달성' : '개인 최고 기록') + '</div></div>' +
+      '<div class="sh-kpi pk-amber"><div class="k">최근 등수</div><div class="v">' + (recent ? recent.m.rankClass : '–') +
+      '<small>' + (recent ? ' / ' + recent.m.nc + '명' : '') + '</small></div>' +
+      '<div class="s">' + recentSub + '</div></div>' +
       '</div>' +
 
-      '<div class="sh-h"><h3>회차별 성적</h3><span>' + esc(rpLabel()) + ' · 점수 = 맞은 개수 ÷ 문항수 × 100</span></div>' +
-      '<table class="sht"><thead><tr><th style="width:20%">회차(단원)</th><th style="width:14%">맞은 개수</th><th style="width:11%">점수</th>' +
-      '<th style="width:13%">반 평균</th><th style="width:14%">학년 평균</th><th style="width:12%">반 등수</th><th style="width:14%">학년 등수</th></tr></thead>' +
+      '<div class="sh-h"><h3>회차별 성적</h3><span>점수 = 맞은 개수 ÷ 문항수 × 100</span></div>' +
+      '<table class="sht"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:13%">' +
+      '<col style="width:13%"><col style="width:16%"><col style="width:16%"></colgroup>' +
+      '<thead><tr><th>회차(단원)</th><th>점수</th><th>반 평균</th><th>학년 평균</th><th>반 등수</th><th>학년 등수</th></tr></thead>' +
       '<tbody>' + tableRows + '</tbody>' +
-      '<tfoot><tr><td class="nm">범위 평균</td><td colspan="6" style="text-align:right;padding-right:10px">' + fmt(avg) + '점 · ' + taken.length + '회 응시' +
-      (cum ? ' · 반 ' + cum.classRank + '/' + cum.classCount + '등 · 학년 ' + cum.allRank + '/' + cum.allCount + '등' : '') + '</td></tr></tfoot></table>' +
+      '<tfoot><tr><td class="nm">본인 평균</td><td colspan="5" style="text-align:right;padding-right:10px">' +
+      fmt(avg) + '점 · ' + taken.length + '회 응시 기준' +
+      (cum ? ' · 범위 종합 반 ' + cum.classRank + '/' + cum.classCount + '등 · 학년 ' + cum.allRank + '/' + cum.allCount + '등' : '') +
+      '</td></tr></tfoot></table>' +
 
-      '<div class="sh-h"><h3>회차별 점수 비교</h3><span>0 ~ 100점</span></div>' +
-      '<div class="sh-legend"><span><b style="background:#2563EB"></b>본인</span><span><b style="background:#F59E0B"></b>반 평균</span><span><b style="background:#94A3B8"></b>학년 평균</span></div>' +
-      '<div class="sh-bars">' + barGroups + '</div>' +
+      '<div class="sh-h"><h3>회차별 점수 비교</h3>' +
+      '<span class="plegend"><em><i style="background:#2563EB"></i>본인</em>' +
+      '<em><i style="background:#F59E0B"></i>반 평균</em>' +
+      '<em><i style="background:#94A3B8"></i>학년 평균</em></span></div>' +
+      '<div class="sh-bars">' + grid + barGroups + '</div>' +
       '<div class="sh-labels">' + labels + '</div>' +
 
       '<div class="sh-h"><h3>내 위치 · 0~100점 분포</h3><span>점 하나 = 학생 1명</span></div>' +
       strips +
 
-      '<div class="sh-comment"><div class="lab">TEACHER\'S COMMENT · 교사 한줄 코멘트</div>' +
-      '<div class="txt' + (comment ? '' : ' ph') + '">' + esc(comment || '—') + '</div></div>' +
+      '<div class="sh-comment' + (comment ? ' has' : '') + '"><div class="lab">' +
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">' +
+      '<path d="M21 11.6a8.4 8.4 0 0 1-8.5 8.3 9.2 9.2 0 0 1-3.8-.8L3 21l1.9-4.6a8.2 8.2 0 0 1-1.4-4.4A8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.4z" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg><span>TEACHER\'S COMMENT · 교사 한줄 코멘트</span></div>' +
+      '<div class="txt' + (comment ? '' : ' ph') + '">' + esc(comment || '') + '</div>' +
+      '<div class="guide"><i></i><i></i></div></div>' +
 
-      '<div class="sh-foot"><span>' + esc(G().name) + ' · ' + esc(c.name) + ' · ' + esc(s.name) + ' · 학년별 성적 관리</span><span>' + todayStr() + ' 출력</span></div>' +
+      '<div class="sh-foot"><span>' + esc(G().name) + ' · ' + esc(c.name) + ' · ' + esc(s.name) + ' · 학년별 성적 관리</span>' +
+      '<span>' + todayStr() + ' 출력</span></div>' +
       '</div>';
   }
-
   function classSheet(ci, rid) {
     const c = G().classes[ci];
     const R = rpRange();
@@ -2682,6 +2877,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         '<label class="field"><span>학생</span><select id="rpStudent">' + c.students.map((x) => '<option value="' + esc(x.id) + '"' + (x.id === U.rs ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
       if (s) {
         host.innerHTML = personalSheet(ci, s);
+        fitPersonalSheets(host);
         $('#repComment').value = G().comments[s.id] || '';
       } else {
         host.innerHTML = '<div class="card" style="max-width:520px;margin:26px auto"><div class="empty" style="color:#475569">이 반에 학생이 없습니다.</div></div>';
@@ -2746,6 +2942,25 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     wrap.style.height = Math.max(120, natH * scale + 32) + 'px';
   }
 
+  /* 개인 성적표: 단원 수·이름 길이와 무관하게 A4 한 장(1123px)에 맞춘다.
+     pcompact → pxs 두 단계로 여백·글자를 줄여가며 넘침이 없어질 때까지 재측정. */
+  function fitPersonalSheets(root) {
+    if (!root) return;
+    let backup = null;
+    if (!root.clientWidth) {                     // display:none 인쇄 영역은 잠시 화면 밖에 펼쳐 측정
+      backup = root.getAttribute('style') || '';
+      root.setAttribute('style', 'display:block;position:fixed;left:-10000px;top:0;width:794px;visibility:hidden');
+    }
+    root.querySelectorAll('.sheet[data-kind="personal"]').forEach((el) => {
+      el.classList.remove('pcompact', 'pxs');
+      const tiers = ['pcompact', 'pxs'];
+      for (let i = 0; i < tiers.length && el.scrollHeight > 1123; i++) el.classList.add(tiers[i]);
+    });
+    if (backup !== null) {
+      if (backup) root.setAttribute('style', backup); else root.removeAttribute('style');
+    }
+  }
+
   /* ══════════════════════════════════════════════════════════
      export: PDF / print / backup
   ══════════════════════════════════════════════════════════ */
@@ -2808,6 +3023,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const old = btn.innerHTML;
     btn.disabled = true; btn.innerHTML = 'PDF 만드는 중…';
     stage.innerHTML = sheets.htmls.join('');
+    fitPersonalSheets(stage);
     try {
       if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch (e) { } }
       await new Promise((res) => setTimeout(res, 60));
@@ -2854,6 +3070,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (!sheets) { toast('성적표를 만들 데이터가 없습니다.', 'err'); return; }
     const pa = $('#printArea');
     pa.innerHTML = sheets.htmls.join('');
+    fitPersonalSheets(pa);
     const n = sheets.htmls.length;
     const go = () => {
       try { window.print(); } catch (e) { toast('인쇄 창을 열지 못했습니다.', 'err'); }
@@ -3387,7 +3604,11 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         if (U.rm === 'stu' && currentStudent()) G().comments[currentStudent().id] = v;
         else if (U.rm === 'cls' && G().classes[U.rc]) G().classComments[G().classes[U.rc].id + '|' + U.rr] = v;
         const el = $('#repPreview .sh-comment .txt');
-        if (el) { el.textContent = v.trim() ? v : '—'; el.classList.toggle('ph', !v.trim()); }
+        if (el) {
+          el.textContent = v.trim() ? v : '';
+          el.classList.toggle('ph', !v.trim());
+          if (el.parentNode && el.parentNode.classList) el.parentNode.classList.toggle('has', !!v.trim());
+        }
         save();
       }
     });
