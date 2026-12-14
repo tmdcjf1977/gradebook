@@ -3118,6 +3118,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   ══════════════════════════════════════════════════════════ */
   const DEFAULT_SYNC_URL = 'https://script.google.com/macros/s/AKfycbzLjprh5jyKrjKSZt_6O-n1OtYd6kH_Xs-qk8TPEg5RCluxI67e6Kcs0LwjoZMrpqz5/exec';  // 배포한 웹 앱 주소(기본값) — 기기에 저장된 주소가 없으면 이 주소로 자동 연결
   const SYNC_URL_KEY = 'gradebook-sync-url';
+  const SYNC_OFF_KEY = 'gradebook-sync-off';   // 사용자가 직접 '연결 해제'를 누른 기기 표시(기본 URL 자동 연결을 막음)
   const SYNC_MARK_KEY = 'gradebook-sync-at';
   const SYNC_DEVICE_KEY = 'gradebook-device';
   const SYNC_DELAY = 1200;
@@ -3138,17 +3139,18 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   }
 
   function syncReadCfg() {
-    let u = '';
+    let u = '', off = false;
     try { u = localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { }
-    SYNC.url = String(u || DEFAULT_SYNC_URL || '').trim();
+    try { off = localStorage.getItem(SYNC_OFF_KEY) === '1'; } catch (e) { }
+    SYNC.url = String(u || (off ? '' : (DEFAULT_SYNC_URL || ''))).trim();
     try { SYNC.at = Number(localStorage.getItem(SYNC_MARK_KEY)) || 0; } catch (e) { SYNC.at = 0; }
   }
 
   function syncSaveCfg(u) {
     SYNC.url = String(u || '').trim();
     try {
-      if (SYNC.url) localStorage.setItem(SYNC_URL_KEY, SYNC.url);
-      else { localStorage.removeItem(SYNC_URL_KEY); localStorage.removeItem(SYNC_MARK_KEY); }
+      if (SYNC.url) { localStorage.setItem(SYNC_URL_KEY, SYNC.url); localStorage.removeItem(SYNC_OFF_KEY); }
+      else { localStorage.removeItem(SYNC_URL_KEY); localStorage.removeItem(SYNC_MARK_KEY); localStorage.setItem(SYNC_OFF_KEY, '1'); }
     } catch (e) { }
     if (!SYNC.url) { SYNC.at = 0; SYNC.serverAt = ''; SYNC.lastJson = ''; clearTimeout(SYNC.timer); }
   }
@@ -3422,6 +3424,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         '<button class="btn ghost" data-sact="now" type="button">🔄 지금 동기화</button></div>' +
         '<div class="modal-btns" style="margin-top:8px">' +
         '<button class="btn danger" data-sact="off" type="button">연결 해제</button></div>' : '') +
+      (!cur && DEFAULT_SYNC_URL ? '<div class="modal-btns" style="margin-top:8px">' +
+        '<button class="btn ghost" data-sact="default" type="button">기본 주소로 연결</button></div>' : '') +
       '<a class="sync-link" href="setup.html" target="_blank" rel="noopener">📄 배포(설치) 안내 보기 ›</a>' +
       '<div class="sync-warn">웹 앱을 "모든 사용자"로 배포하면 주소를 아는 사람은 누구나 이 성적을 읽고 쓸 수 있습니다. 주소를 다른 사람에게 보내지 마세요.</div>' +
       '<div class="sync-note">현재 상태: ' + esc(SYNC.state === 'error' ? '오류 · ' + SYNC.msg : (cur ? (SYNC.state === 'ok' ? '연결됨 · ' + (SYNC.at ? hhmmss(new Date(SYNC.at)) + ' 동기화' : '') : '연결됨') : '미연결')) + '</div>' +
@@ -3441,6 +3445,13 @@ td.tv.lo{color:#B91C1C;font-weight:800}
           return;
         }
         if (act === 'now') { close(); syncPull({}); return; }
+        if (act === 'default') {
+          syncSaveCfg(DEFAULT_SYNC_URL);
+          paintSync(); paintSave();
+          close();
+          syncPull({ force: false });
+          return;
+        }
         if (act === 'ping') {
           const u = String(inp.value || '').trim();
           if (!SYNC_URL_RE.test(u)) { err.textContent = '웹 앱 주소(…/exec)를 먼저 입력하세요.'; return; }
