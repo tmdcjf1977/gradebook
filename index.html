@@ -3046,6 +3046,11 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     }).then(syncJsonOf);
   }
 
+  function syncPing(addr) {
+    const u = addr + (addr.indexOf('?') >= 0 ? '&' : '?') + 'action=ping&_=' + Date.now();
+    return syncFetch(u, { method: 'GET' }).then(syncJsonOf);
+  }
+
   /* 저장된 직후 호출 — 1.2초 뒤 자동 업로드 */
   function syncAfterSave() {
     if (!SYNC.url) return;
@@ -3196,7 +3201,9 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '<button class="btn primary" data-sact="save" type="button">저장하고 연결</button>' +
       '</div>' +
       (cur ? '<div class="modal-btns" style="margin-top:8px">' +
-        '<button class="btn ghost" data-sact="now" type="button">🔄 지금 동기화</button>' +
+        '<button class="btn ghost" data-sact="ping" type="button">🔌 연결 테스트</button>' +
+        '<button class="btn ghost" data-sact="now" type="button">🔄 지금 동기화</button></div>' +
+        '<div class="modal-btns" style="margin-top:8px">' +
         '<button class="btn danger" data-sact="off" type="button">연결 해제</button></div>' : '') +
       '<a class="sync-link" href="setup.html" target="_blank" rel="noopener">📄 배포(설치) 안내 보기 ›</a>' +
       '<div class="sync-warn">웹 앱을 "모든 사용자"로 배포하면 주소를 아는 사람은 누구나 이 성적을 읽고 쓸 수 있습니다. 주소를 다른 사람에게 보내지 마세요.</div>' +
@@ -3217,6 +3224,21 @@ td.tv.lo{color:#B91C1C;font-weight:800}
           return;
         }
         if (act === 'now') { close(); syncPull({}); return; }
+        if (act === 'ping') {
+          const u = String(inp.value || '').trim();
+          if (!SYNC_URL_RE.test(u)) { err.textContent = '웹 앱 주소(…/exec)를 먼저 입력하세요.'; return; }
+          err.textContent = '';
+          b.disabled = true;
+          b.textContent = '확인 중…';
+          syncPing(u).then((r) => {
+            if (r && r.ok && r.ping) toast('웹 앱 연결 정상 · 시트에 접근할 수 있습니다', 'ok');
+            else err.textContent = (r && r.error) || '핑 응답이 올바르지 않습니다.';
+          }).catch((e) => { err.textContent = syncErrText(e); }).then(() => {
+            b.disabled = false;
+            b.textContent = '🔌 연결 테스트';
+          });
+          return;
+        }
         if (act === 'save') {
           const u = String(inp.value || '').trim();
           if (!u) { err.textContent = '웹 앱 URL을 입력하세요.'; return; }
