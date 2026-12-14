@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F172A">
+<title>클라우드 동기화 배포 안내 · 학년별 성적 관리</title>
+<style>
+  :root{
+    --navy:#0F172A; --navy2:#152A5E; --navy3:#1E3A8A; --blue:#2563EB; --blue-soft:#EFF6FF;
+    --ink:#0F172A; --ink2:#334155; --muted:#64748B; --line:#E2E8F0; --bg:#F1F5F9; --card:#fff;
+    --green:#059669; --green-soft:#ECFDF5; --amber:#D97706; --amber-soft:#FFFBEB; --red:#DC2626; --red-soft:#FEF2F2;
+    --radius:16px; --shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.06);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.55;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;padding-bottom:34px;overflow-x:hidden}
+  .wrap{max-width:760px;margin:0 auto;padding:0 16px}
+  a{color:var(--blue)}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;background:#F1F5F9;border:1px solid var(--line);
+    border-radius:6px;padding:1px 5px;word-break:break-all}
+  .hero{background:linear-gradient(140deg,#0F172A 0%,#152A5E 55%,#1E3A8A 100%);color:#fff;
+    padding:20px 0 22px;border-radius:0 0 24px 24px;box-shadow:0 10px 30px rgba(15,23,42,.18)}
+  .hero .back{display:inline-block;color:#BFDBFE;font-size:12px;font-weight:800;text-decoration:none;margin-bottom:10px}
+  .hero h1{margin:0;font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+  .hero p{margin:8px 0 0;font-size:12.5px;color:#CBD5E1;letter-spacing:-.01em}
+  .card{background:var(--card);border:1px solid rgba(226,232,240,.8);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:16px;margin-top:14px}
+  .card h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+  .num{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;
+    font-size:11.5px;font-weight:800;flex:0 0 auto}
+  .sub{font-size:12px;color:var(--muted);margin:6px 0 0;letter-spacing:-.01em}
+  ol.steps{margin:12px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
+  ol.steps li{margin:7px 0}
+  ul.plain{margin:10px 0 0;padding-left:18px;font-size:13px;color:var(--ink2)}
+  ul.plain li{margin:6px 0}
+  .kbd{display:inline-block;border:1px solid #CBD5E1;border-bottom-width:2px;border-radius:6px;background:#F8FAFC;
+    font-size:11.5px;font-weight:800;padding:1px 6px;color:var(--ink);white-space:nowrap}
+  .note{font-size:11.5px;font-weight:700;border-radius:12px;padding:10px 12px;margin-top:12px;line-height:1.6}
+  .note.warn{background:var(--amber-soft);border:1px solid #FDE68A;color:#92400E}
+  .note.ok{background:var(--green-soft);border:1px solid #A7F3D0;color:#065F46}
+  .note.info{background:var(--blue-soft);border:1px solid #BFDBFE;color:#1E3A8A}
+  .copybar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+    background:#0F172A;color:#E2E8F0;border-radius:12px 12px 0 0;padding:9px 12px;margin-top:12px}
+  .copybar b{font-size:11.5px;font-weight:800;letter-spacing:.02em}
+  .copybar button{appearance:none;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.12);color:#fff;
+    font:inherit;font-size:11.5px;font-weight:800;padding:7px 11px;border-radius:9px;cursor:pointer}
+  .copybar button:active{transform:scale(.98)}
+  pre{margin:0;background:#0B1220;color:#D6E2F5;border-radius:0 0 12px 12px;padding:12px;overflow:auto;
+    max-height:320px;font-size:11px;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    white-space:pre;-webkit-overflow-scrolling:touch}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:12px}
+  th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:11px;color:var(--muted);font-weight:800;white-space:nowrap}
+  td.b{font-weight:800;color:var(--ink);width:38%}
+  .foot{margin-top:18px;text-align:center;font-size:10.5px;color:#94A3B8;font-weight:700;line-height:1.7}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <a class="back" href="index.html">‹ 성적 관리 앱으로</a>
+    <h1>☁️ 클라우드 동기화 배포 안내</h1>
+    <p>Google 시트 + Apps Script로 PC·폰이 같은 성적을 쓰게 만드는 한 번짜리 작업입니다. 아래 4단계를 순서대로 하면 끝납니다.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>이미 준비된 것</h2>
+    <ul class="plain">
+      <li>Google 시트: <a href="https://docs.google.com/spreadsheets/d/1dfrqMBjM1UDWh84A3TcHQQz8eHnVqQMEhme__g_TE-E/edit" target="_blank" rel="noopener">학년별 성적 관리 · Gradebook DB</a> — <code>GradebookData</code> 탭, 1행 헤더(<code>updated_at</code> / <code>device</code> / <code>payload_json</code>) 준비 완료</li>
+      <li>앱: 상단 <b>☁️ 동기화 설정</b>에 웹 앱 주소를 넣으면 자동 동기화가 켜집니다</li>
+    </ul>
+    <div class="note info">남은 일은 <b>Apps Script 프로젝트 생성 → 배포 → 주소 붙여넣기</b> 세 가지입니다. 배포는 그 Google 계정의 소유자만 할 수 있어 대신 눌러 줄 수 없습니다.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">1</span> 스크립트 편집기 열기</h2>
+    <ol class="steps">
+      <li>위 Google 시트를 엽니다.</li>
+      <li>메뉴에서 <span class="kbd">확장 프로그램</span> → <span class="kbd">Apps Script</span> 를 누릅니다.</li>
+      <li>새 탭에 <code>Code.gs</code> 편집기가 열립니다(기본 내용은 모두 지웁니다).</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">2</span> 코드 붙여넣기 · 점검</h2>
+    <p class="sub">아래 코드를 통째로 복사해 편집기에 붙여넣고 <span class="kbd">Ctrl</span>+<span class="kbd">S</span>(Mac은 <span class="kbd">⌘</span>+<span class="kbd">S</span>)로 저장하세요.</p>
+    <div class="copybar">
+      <b>Code.gs</b>
+      <button type="button" id="btnCopy">📋 코드 복사</button>
+    </div>
+    <pre id="codeGs">/*******************************************************************************
+ * 학년별 성적 관리 · Gradebook — 클라우드 동기화 API (Google Apps Script)
+ * -----------------------------------------------------------------------------
+ * 저장소      : https://docs.google.com/spreadsheets/d/1dfrqMBjM1UDWh84A3TcHQQz8eHnVqQMEhme__g_TE-E
+ * 앱          : https://tmdcjf1977.github.io/gradebook/
+ * 사용 시트    : GradebookData   (A1: updated_at / B1: device / C1: payload_json)
+ *
+ * 동작
+ *   GET  &lt;웹앱 URL&gt;?action=get   → { ok:true, updated_at, device, data }  (데이터 없으면 { ok:true, empty:true })
+ *   GET  &lt;웹앱 URL&gt;?action=ping  → { ok:true, ping:true, time }
+ *   POST &lt;웹앱 URL&gt;              → 본문 { data, client_updated_at, device } 를 저장하고 { ok:true, updated_at, bytes, chunks } 반환
+ *
+ * 저장 규칙
+ *   · 최신 스냅숏만 2행에 보관합니다(이전 값은 시트의 파일 &gt; 버전 기록에서 복구 가능).
+ *   · payload_json 이 45,000자(셀 한도 50,000자의 안전 여유)를 넘으면 C2, D2, E2 … 로 나눠 저장하고,
+ *     읽을 때 순서대로 이어 붙입니다. 3개 학년 전체 학생·회차를 넣어도 잘리지 않습니다(최대 1,800,000자).
+ *
+ * 설치 (자세한 화면 안내는 앱 &gt; ☁️ 동기화 설정 &gt; 설치 안내)
+ *   1) 시트에서 확장 프로그램 &gt; Apps Script → 이 파일 내용을 Code.gs 에 전부 붙여넣기 → 저장
+ *   2) 배포 &gt; 새 배포 &gt; 유형 &#x27;웹 앱&#x27;
+ *        - 설명: gradebook sync
+ *        - 다음 사용자로 실행: 나
+ *        - 액세스 권한: 모든 사용자
+ *      → 배포 → 권한 승인 → 웹 앱 URL(.../exec) 복사
+ *   3) 앱에서 ☁️ 동기화 설정 → URL 붙여넣기 → 저장하고 연결
+ ******************************************************************************/
+
+var SHEET_NAME = &#x27;GradebookData&#x27;;
+var SPREADSHEET_ID = &#x27;1dfrqMBjM1UDWh84A3TcHQQz8eHnVqQMEhme__g_TE-E&#x27;; // 시트에 붙인(컨테이너 바인딩) 스크립트면 비워도 됩니다
+var CELL_LIMIT = 45000;   // 셀당 저장 문자 수 (Google Sheets 한도 50,000자)
+var MAX_CHUNKS = 40;      // 청크 최대 개수 → 최대 1,800,000자
+var LOCK_WAIT_MS = 30000; // 동시 저장 대기 시간
+
+/* ─────────────────────────── 시트 접근 ─────────────────────────── */
+
+function getSpreadsheet_() {
+  if (SPREADSHEET_ID) return SpreadsheetApp.openById(SPREADSHEET_ID);
+  var active = SpreadsheetApp.getActiveSpreadsheet();
+  if (!active) throw new Error(&#x27;스프레드시트를 찾지 못했습니다. Code.gs의 SPREADSHEET_ID를 채워 주세요.&#x27;);
+  return active;
+}
+
+function getSheet_() {
+  var ss = getSpreadsheet_();
+  var sh = ss.getSheetByName(SHEET_NAME);
+  if (!sh) sh = ss.insertSheet(SHEET_NAME);
+  var head = sh.getRange(1, 1, 1, 3).getValues()[0];
+  if (!head[0]) sh.getRange(1, 1, 1, 3).setValues([[&#x27;updated_at&#x27;, &#x27;device&#x27;, &#x27;payload_json&#x27;]]);
+  return sh;
+}
+
+/* 2행에서 최신 스냅숏을 읽어 청크를 이어 붙입니다. */
+function readRow_(sh) {
+  var lastCol = Math.max(sh.getLastColumn(), 3);
+  var row = sh.getRange(2, 1, 1, lastCol).getValues()[0];
+  var updated = row[0];
+  if (updated instanceof Date) updated = updated.toISOString();
+  else updated = updated ? String(updated) : &#x27;&#x27;;
+  var device = row[1] ? String(row[1]) : &#x27;&#x27;;
+  var parts = [];
+  for (var i = 2; i &lt; row.length; i++) {
+    var v = row[i];
+    if (v === null || v === undefined || v === &#x27;&#x27;) continue;
+    parts.push(String(v));
+  }
+  return { updated_at: updated, device: device, payload: parts.join(&#x27;&#x27;) };
+}
+
+/* 2행에 스냅숏을 씁니다. 45,000자 단위로 나눠 C2 부터 오른쪽으로 채웁니다. */
+function writeRow_(sh, updatedAt, device, json) {
+  var chunks = [];
+  for (var i = 0; i &lt; json.length; i += CELL_LIMIT) chunks.push(json.substring(i, i + CELL_LIMIT));
+  if (!chunks.length) chunks.push(&#x27;&#x27;);
+  if (chunks.length &gt; MAX_CHUNKS) {
+    throw new Error(&#x27;데이터가 너무 큽니다(&#x27; + json.length + &#x27;자). 회차·학생 수를 줄이거나 백업(JSON)으로 보관하세요.&#x27;);
+  }
+  // 이전 청크가 남아 있으면 이어 붙일 때 섞이므로 2행 C 이후를 먼저 비웁니다.
+  var lastCol = Math.max(sh.getLastColumn(), 2 + chunks.length, 3);
+  if (lastCol &gt; 2) sh.getRange(2, 3, 1, lastCol - 2).clearContent();
+  var row = [updatedAt, device].concat(chunks);
+  sh.getRange(2, 1, 1, row.length).setValues([row]);
+  return chunks.length;
+}
+
+/* ─────────────────────────── 요청 처리 ─────────────────────────── */
+
+function doGet(e) {
+  try {
+    var action = (e &amp;&amp; e.parameter &amp;&amp; e.parameter.action) || &#x27;get&#x27;;
+    if (action === &#x27;ping&#x27;) return json_({ ok: true, ping: true, time: new Date().toISOString() });
+    var sh = getSheet_();
+    var r = readRow_(sh);
+    if (!r.payload) return json_({ ok: true, empty: true, updated_at: null, data: null });
+    var data;
+    try {
+      data = JSON.parse(r.payload);
+    } catch (err) {
+      return json_({ ok: false, error: &#x27;시트의 payload_json 을 해석하지 못했습니다. 앱에서 다시 저장해 주세요.&#x27; });
+    }
+    return json_({ ok: true, empty: false, updated_at: r.updated_at, device: r.device, data: data });
+  } catch (err) {
+    return json_({ ok: false, error: errorText_(err) });
+  }
+}
+
+function doPost(e) {
+  var lock = LockService.getScriptLock();
+  var locked = false;
+  try {
+    locked = lock.tryLock(LOCK_WAIT_MS);
+    if (!locked) return json_({ ok: false, error: &#x27;다른 기기가 저장 중입니다. 잠시 뒤 다시 시도해 주세요.&#x27; });
+
+    var body = parseBody_(e);
+    var data = body &amp;&amp; body.data;
+    if (typeof data === &#x27;string&#x27;) {
+      try { data = JSON.parse(data); } catch (err) { data = null; }
+    }
+    if (!data || typeof data !== &#x27;object&#x27;) return json_({ ok: false, error: &#x27;data 필드가 없습니다.&#x27; });
+
+    var json = JSON.stringify(data);
+    if (json.length &gt; CELL_LIMIT * MAX_CHUNKS) {
+      return json_({ ok: false, error: &#x27;데이터가 너무 큽니다(&#x27; + json.length + &#x27;자).&#x27; });
+    }
+
+    var sh = getSheet_();
+    var updatedAt = new Date().toISOString();
+    var chunks = writeRow_(sh, updatedAt, String((body &amp;&amp; body.device) || &#x27;&#x27;), json);
+    return json_({
+      ok: true,
+      updated_at: updatedAt,
+      bytes: json.length,
+      chunks: chunks,
+      client_updated_at: String((body &amp;&amp; body.client_updated_at) || &#x27;&#x27;)
+    });
+  } catch (err) {
+    return json_({ ok: false, error: errorText_(err) });
+  } finally {
+    if (locked) { try { lock.releaseLock(); } catch (err2) { } }
+  }
+}
+
+/* JSON(text/plain) 본문 우선, 없으면 폼 파라미터에서 읽습니다. */
+function parseBody_(e) {
+  if (!e) return null;
+  var raw = e.postData &amp;&amp; e.postData.contents ? e.postData.contents : &#x27;&#x27;;
+  if (raw) {
+    try { return JSON.parse(raw); } catch (err) { /* 폼 인코딩일 수 있음 */ }
+  }
+  if (e.parameter) {
+    if (e.parameter.payload) {
+      try { return JSON.parse(e.parameter.payload); } catch (err2) { }
+    }
+    if (e.parameter.data) {
+      return { data: e.parameter.data, device: e.parameter.device || &#x27;&#x27;, client_updated_at: e.parameter.client_updated_at || &#x27;&#x27; };
+    }
+  }
+  return null;
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function errorText_(err) {
+  return String(err &amp;&amp; err.message ? err.message : err);
+}
+
+/* ─────────────────────────── 편집기에서 직접 실행하는 점검 ─────────────────────────── */
+
+/* 편집기에서 이 함수를 한 번 실행하면 시트 연결·읽기·쓰기를 스스로 확인하고 로그를 남깁니다. */
+function checkSetup() {
+  var sh = getSheet_();
+  sh.getRange(1, 1, 1, 3).setFontWeight(&#x27;bold&#x27;).setBackground(&#x27;#E8EEF9&#x27;);
+  sh.setFrozenRows(1);
+  sh.setColumnWidth(1, 210);
+  sh.setColumnWidth(2, 130);
+
+  var stamp = new Date().toISOString();
+  var probe = { v: 2, grades: [{ id: &#x27;g1&#x27;, name: &#x27;1학년&#x27;, classes: [], rounds: [], comments: {}, classComments: {} }], _probe: stamp };
+  var before = readRow_(sh);
+  var chunks = writeRow_(sh, stamp, &#x27;checkSetup&#x27;, JSON.stringify(probe));
+  var back = readRow_(sh);
+  var ok = back.payload === JSON.stringify(probe);
+
+  // 점검용으로 덮어쓴 경우 이전 값 복구
+  if (before.payload) writeRow_(sh, before.updated_at, before.device, before.payload);
+  else sh.getRange(2, 1, 1, Math.max(sh.getLastColumn(), 3)).clearContent();
+
+  Logger.log(&#x27;시트: %s / 청크 %s개 / 읽기·쓰기 %s&#x27;, sh.getName(), chunks, ok ? &#x27;정상&#x27; : &#x27;불일치&#x27;);
+  if (!ok) throw new Error(&#x27;시트 읽기·쓰기 점검에 실패했습니다.&#x27;);
+  return ok;
+}</pre>
+    <ol class="steps">
+      <li>편집기 위쪽 함수 선택에서 <code>checkSetup</code> 을 고르고 <span class="kbd">실행</span> 을 누릅니다.</li>
+      <li>처음 한 번은 권한 승인 창이 뜹니다 → <b>권한 검토</b> → 계정 선택 → <b>고급</b> → <b>(안전하지 않음)으로 이동</b> → <b>허용</b>.</li>
+      <li>아래 <b>실행 로그</b>에 <code>시트: GradebookData / 청크 1개 / 읽기·쓰기 정상</code> 이 나오면 시트 연결이 정상입니다.</li>
+    </ol>
+    <div class="note ok">점검 기능은 시트에 쓰고 원래 값으로 되돌립니다. 성적 데이터는 바뀌지 않습니다.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">3</span> 웹 앱으로 배포</h2>
+    <ol class="steps">
+      <li>오른쪽 위 <span class="kbd">배포</span> → <span class="kbd">새 배포</span>.</li>
+      <li>유형 선택(톱니) → <span class="kbd">웹 앱</span>.</li>
+      <li>설명: <code>gradebook sync</code></li>
+      <li>다음 사용자로 실행: <span class="kbd">나</span></li>
+      <li>액세스 권한: <span class="kbd">모든 사용자</span></li>
+      <li><span class="kbd">배포</span> → 나온 <b>웹 앱 URL</b>(<code>https://script.google.com/macros/s/…/exec</code>)을 복사합니다.</li>
+    </ol>
+    <div class="note warn">액세스를 <b>모든 사용자</b>로 두어야 앱(브라우저)에서 로그인 없이 접속합니다. 대신 <b>URL을 아는 사람은 누구나 이 성적을 읽고 쓸 수 있으니</b> 주소를 남에게 보내거나 공개하지 마세요. 주소가 새면 배포를 삭제하고 새로 만들어 URL을 바꾸면 됩니다.</div>
+  </section>
+
+  <section class="card">
+    <h2><span class="num">4</span> 앱에 주소 넣고 연결</h2>
+    <ol class="steps">
+      <li>성적 관리 앱(<a href="index.html">index.html</a>)을 엽니다.</li>
+      <li>상단 <b>☁️ 동기화 설정</b> → 복사한 <code>…/exec</code> 주소를 붙여넣기 → <b>저장하고 연결</b>.</li>
+      <li>상태가 <b>연결됨 · HH:MM:SS 동기화</b> 로 바뀌면 끝입니다.</li>
+      <li>폰에서도 같은 주소를 한 번 넣으면 같은 성적이 보입니다.</li>
+    </ol>
+    <div class="note info">첫 연결 동작: 시트가 비어 있으면 이 기기의 데이터를 그대로 올립니다. 시트에 다른 데이터가 있으면 <b>덮어쓰지 않고</b> “클라우드 불러오기 / 이 기기 올리기”를 물어봅니다.</div>
+  </section>
+
+  <section class="card">
+    <h2>문제가 생기면</h2>
+    <table>
+      <tr><th>증상</th><th>원인 · 해결</th></tr>
+      <tr><td class="b">“동기화 주소에 연결하지 못했습니다”</td><td>URL 끝이 <code>/exec</code> 인지, 배포 액세스가 <b>모든 사용자</b>인지 확인. 코드를 고쳤다면 <b>배포 관리 → 수정 → 새 버전</b>으로 다시 배포해야 반영됩니다.</td></tr>
+      <tr><td class="b">“웹 앱이 HTML 오류 페이지를 보냈습니다”</td><td>액세스가 “나만”으로 배포됐거나 로그인 페이지로 넘어간 경우입니다. 액세스를 <b>모든 사용자</b>로 다시 배포하세요.</td></tr>
+      <tr><td class="b">상태가 “확인 대기”</td><td>시트와 이 기기 데이터가 달라 확인을 기다리는 중입니다. <b>☁️ 동기화 설정 → 🔄 지금 동기화</b>로 다시 띄우세요.</td></tr>
+      <tr><td class="b">동기화가 자주 끊김</td><td>Apps Script 무료 할당량(실행 시간·호출 수)을 넘겼을 수 있습니다. 잠시 뒤 자동으로 다시 저장됩니다. 실패한 변경은 이 브라우저에 그대로 남아 있습니다.</td></tr>
+      <tr><td class="b">값이 이상해짐</td><td>시트의 <b>파일 → 버전 기록</b>에서 이전 저장 시점으로 되돌릴 수 있고, 앱의 <b>⬇︎ 백업 파일(JSON)</b>도 함께 쓰세요.</td></tr>
+    </table>
+  </section>
+
+  <div class="foot">학년별 성적 관리 · Gradebook — 클라우드 동기화 안내<br>시트 · Apps Script · GitHub Pages</div>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('btnCopy');
+  var pre = document.getElementById('codeGs');
+  function fallback() {
+    var r = document.createRange();
+    r.selectNodeContents(pre);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(r);
+    try { document.execCommand('copy'); btn.textContent = '✅ 복사됨'; }
+    catch (e) { btn.textContent = '길게 눌러 직접 복사하세요'; }
+    setTimeout(function () { btn.textContent = '📋 코드 복사'; }, 2200);
+  }
+  btn.addEventListener('click', function () {
+    var text = pre.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () {
+        btn.textContent = '✅ 복사됨';
+        setTimeout(function () { btn.textContent = '📋 코드 복사'; }, 2200);
+      }).catch(fallback);
+    } else fallback();
+  });
+})();
+</script>
+</body>
+</html>
