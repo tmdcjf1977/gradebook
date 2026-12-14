@@ -3479,6 +3479,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function syncBoot() {
     syncReadCfg();
     paintSync();
+    paintSave();   // 기본/저장된 주소가 있으면 저장 상태 문구도 '구글 시트로 자동 백업'으로
     if (SYNC.url) syncPull({ boot: true, silent: true });
   }
 
