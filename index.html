@@ -689,6 +689,140 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   html.gb-locked body{overflow:hidden}
 
   @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+  /* ───────── 입력 연도 바 · 초기화 확인 모달 ───────── */
+  .yearbar{display:flex;align-items:center;gap:6px;margin:14px 0 0;padding:6px;border-radius:14px;
+    background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none}
+  .yearbar::-webkit-scrollbar{display:none}
+  .yearbar .yblabel{flex:0 0 auto;font-size:11px;font-weight:800;color:var(--muted);padding:0 6px 0 8px;white-space:nowrap}
+  .ychip{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:#F8FAFC;color:var(--ink2);font:inherit;
+    font-size:12.5px;font-weight:800;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .ychip:hover{border-color:#CBD5E1}
+  .ychip.on{background:linear-gradient(135deg,#2563EB,#1D4ED8);border-color:#1D4ED8;color:#fff;box-shadow:0 4px 12px rgba(37,99,235,.3)}
+  .ychip.add{color:var(--blue);background:var(--blue-soft);border-color:#BFDBFE}
+  .yearbar + .gradebar{margin-top:8px}
+  .modal-select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font:inherit;font-size:13px;
+    font-weight:700;color:var(--ink);background:#fff;outline:none;margin:6px 0 0}
+  .modal-select:focus{border-color:#93C5FD;box-shadow:0 0 0 3px rgba(59,130,246,.14)}
+  .modal-warn{margin:9px 0 0;font-size:11.5px;font-weight:700;color:#B91C1C;line-height:1.55;background:var(--red-soft);
+    border:1px solid #FECACA;border-radius:10px;padding:9px 11px}
+
+  /* ───────── [개선] 1등 프리미엄 골드 효과 & Shimmer 애니메이션 ───────── */
+  table.rank tr.top1 td {
+    background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 50%, #fffbeb 100%) !important;
+    border-top: 1.5px solid #f59e0b;
+    border-bottom: 1.5px solid #f59e0b;
+  }
+  table.rank tr.top1 td.name {
+    box-shadow: inset 4px 0 0 #d97706;
+    color: #78350f;
+  }
+  .medal.g1 {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    color: #ffffff;
+    border: 1px solid #b45309;
+    box-shadow: 0 3px 10px rgba(217, 119, 6, 0.35);
+  }
+  .medal.g1::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 70%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+    animation: medalShimmer 2.8s infinite;
+  }
+  @keyframes medalShimmer {
+    0% { left: -120%; }
+    45%, 100% { left: 160%; }
+  }
+  .crown {
+    display: inline-block;
+    font-size: 14px;
+    margin-left: 5px;
+    animation: crownBob 2.2s ease-in-out infinite;
+  }
+  @keyframes crownBob {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-2.5px) rotate(-6deg); }
+  }
+  .first-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 900;
+    color: #92400e;
+    background: #fde68a;
+    border: 1px solid #f59e0b;
+    border-radius: 999px;
+    padding: 2px 7px;
+    margin-left: 6px;
+    vertical-align: 1px;
+  }
+  .gap-tag {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #b45309;
+    margin-top: 2px;
+  }
+  .chip.top-class {
+    border-color: #fbbf24;
+    background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  }
+  .chip.top-class .crown {
+    margin-left: auto;
+    font-size: 15px;
+  }
+  .pt.high { color: #059669; font-weight: 900; }
+  .pt.low { color: #dc2626; font-weight: 800; }
+
+  /* 보조 입력 카드(음성/명단) 접기/펼치기 아코디언 */
+  details.tool-fold {
+    background: var(--card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  details.tool-fold > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--ink);
+    user-select: none;
+  }
+  details.tool-fold > summary::-webkit-details-marker { display: none; }
+  details.tool-fold > summary .fold-hint {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-soft);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  details.tool-fold[open] > summary {
+    border-bottom: 1px solid var(--line);
+    background: #f8fafc;
+  }
+  details.tool-fold .fold-body {
+    padding: 14px 16px 16px;
+  }
+  details.tool-fold.voice-fold {
+    border-color: #BFDBFE;
+    background: linear-gradient(180deg, #F8FBFF, #F3F8FF);
+  }
+
 </style>
 <script>
   /* PIN 잠금 — 잠긴 브라우저에서는 앱 화면을 처음부터 그리지 않도록 즉시 차단합니다. */
@@ -705,6 +839,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     <div class="hero-top">
       <h1>📊 학년별 성적 관리</h1>
       <span class="pill accent">Gradebook</span>
+      <span class="pill" id="pillYear">📅 2026년</span>
       <span class="pill">A4 성적표</span>
       <span class="pill" id="pillVoice">🎙️ 음성 입력</span>
       <div class="hero-lock" id="heroLock"></div>
@@ -741,6 +876,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     <button role="tab" id="tab-report" aria-selected="false" aria-controls="view-report" data-view="report">③ 성적표(PDF)</button>
   </nav>
 
+  <div class="yearbar" id="yearBar" role="group" aria-label="입력 연도 선택"></div>
+
   <div class="gradebar" id="gradeBar" role="tablist" aria-label="학년 선택"></div>
 
   <!-- ══════════ ① 입력 ══════════ -->
@@ -770,50 +907,6 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       <div class="roundbar" id="roundChips"></div>
     </div>
 
-    <div class="card voicebox" id="voiceCard">
-      <div class="chead">
-        <div>
-          <h2>🎙️ 음성으로 점수 입력</h2>
-          <div class="sub">“김민준 18, 이서연 16” 또는 “김민준 18개 이서연 19점”처럼 이름과 맞은 개수를 말하세요</div>
-        </div>
-        <select class="sel" id="voiceRound" aria-label="음성 입력 대상 회차"></select>
-      </div>
-      <div class="vb-row">
-        <button class="btn primary big" id="btnVoice" type="button">🎙️ 음성으로 점수 입력</button>
-        <button class="btn danger hidden" id="btnVoiceStop" type="button">■ 인식 중지</button>
-        <span class="vb-state" id="vbState">대기 중</span>
-      </div>
-      <div class="vb-transcript" id="vbTranscript" aria-live="polite"><span class="itm">인식된 문장이 여기에 표시됩니다.</span></div>
-      <div class="vb-results" id="vbResults"></div>
-      <div class="quickpanel" id="quickPanel">
-        <div class="qp-h"><b>⌨️ 빠른 텍스트 일괄 입력</b><span>모바일 키보드 🎤 로도 입력할 수 있어요</span></div>
-        <textarea id="quickText" placeholder="김민준 18, 이서연 16, 박지호 20"></textarea>
-        <div class="row mt">
-          <button class="btn primary small" id="btnQuickApply" type="button">일괄 입력 적용</button>
-          <button class="btn small" id="btnQuickClear" type="button">지우기</button>
-          <span class="muted" style="font-size:10.5px;font-weight:700">쉼표·줄바꿈 모두 인식</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="chead">
-        <div>
-          <h2 id="stuTitle">학생 명단</h2>
-          <div class="sub">한 줄에 한 명, 또는 쉼표로 구분해 붙여넣으세요</div>
-        </div>
-        <div class="hdright">
-          <button class="addbtn" id="btnNameVoice" type="button">🎙️ 음성으로 이름 추가</button>
-        </div>
-      </div>
-      <textarea class="area" id="stuInput" placeholder="김민준&#10;이서연&#10;박지호&#10;…  (또는 김민준, 이서연, 박지호)"></textarea>
-      <div class="row mt">
-        <button class="btn primary" id="btnStuAdd" type="button">학생 추가</button>
-        <button class="btn ghost" id="btnDemo" type="button">예시 데이터 넣기</button>
-        <button class="btn danger" id="btnClassDel" type="button">이 반 삭제</button>
-      </div>
-    </div>
-
     <div class="card">
       <div class="chead">
         <div>
@@ -828,6 +921,61 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       <div class="hint" id="scoreHint"></div>
     </div>
 
+    <details class="tool-fold voice-fold" id="voiceCard">
+      <summary>
+        <span>🎙️ 음성 · 빠른 텍스트 일괄 입력</span>
+        <span class="fold-hint">펼쳐서 입력 ▾</span>
+      </summary>
+      <div class="fold-body">
+        <div class="chead">
+          <div>
+            <h2>🎙️ 음성으로 점수 입력</h2>
+            <div class="sub">“김민준 18, 이서연 16” 또는 “김민준 18개 이서연 19점”처럼 이름과 맞은 개수를 말하세요</div>
+          </div>
+          <select class="sel" id="voiceRound" aria-label="음성 입력 대상 회차"></select>
+        </div>
+        <div class="vb-row">
+          <button class="btn primary big" id="btnVoice" type="button">🎙️ 음성으로 점수 입력</button>
+          <button class="btn danger hidden" id="btnVoiceStop" type="button">■ 인식 중지</button>
+          <span class="vb-state" id="vbState">대기 중</span>
+        </div>
+        <div class="vb-transcript" id="vbTranscript" aria-live="polite"><span class="itm">인식된 문장이 여기에 표시됩니다.</span></div>
+        <div class="vb-results" id="vbResults"></div>
+        <div class="quickpanel" id="quickPanel">
+          <div class="qp-h"><b>⌨️ 빠른 텍스트 일괄 입력</b><span>모바일 키보드 🎤 로도 입력할 수 있어요</span></div>
+          <textarea id="quickText" placeholder="김민준 18, 이서연 16, 박지호 20"></textarea>
+          <div class="row mt">
+            <button class="btn primary small" id="btnQuickApply" type="button">일괄 입력 적용</button>
+            <button class="btn small" id="btnQuickClear" type="button">지우기</button>
+            <span class="muted" style="font-size:10.5px;font-weight:700">쉼표·줄바꿈 모두 인식</span>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="tool-fold" open>
+      <summary>
+        <span id="stuTitle">학생 명단</span>
+        <span class="fold-hint">명단 추가 · 반 관리 ▾</span>
+      </summary>
+      <div class="fold-body">
+        <div class="chead">
+          <div>
+            <div class="sub" style="margin-top:0">한 줄에 한 명, 또는 쉼표로 구분해 붙여넣으세요</div>
+          </div>
+          <div class="hdright">
+            <button class="addbtn" id="btnNameVoice" type="button">🎙️ 음성으로 이름 추가</button>
+          </div>
+        </div>
+        <textarea class="area" id="stuInput" placeholder="김민준&#10;이서연&#10;박지호&#10;…  (또는 김민준, 이서연, 박지호)"></textarea>
+        <div class="row mt">
+          <button class="btn primary" id="btnStuAdd" type="button">학생 추가</button>
+          <button class="btn ghost" id="btnDemo" type="button">예시 데이터 넣기</button>
+          <button class="btn danger" id="btnClassDel" type="button">이 반 삭제</button>
+        </div>
+      </div>
+    </details>
+
     <div class="card">
       <div class="chead">
         <div>
@@ -840,6 +988,10 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         <button class="btn" id="btnRestore" type="button">⬆︎ 백업 불러오기</button>
         <input type="file" id="fileRestore" accept=".json,application/json" hidden>
       </div>
+      <div class="row mt">
+        <button class="btn danger" id="btnReset" type="button">🧹 성적 입력 초기화</button>
+      </div>
+      <div class="hint">백업 파일에는 <b>모든 입력 연도</b>가 함께 담깁니다. 초기화는 되돌릴 수 없으니 먼저 백업을 받아 두세요.</div>
     </div>
   </section>
 
@@ -1019,19 +1171,34 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   /* ══════════════════════════════════════════════════════════
      state
   ══════════════════════════════════════════════════════════ */
-  const LS_KEY = 'osaka-gradebook-v2';
+  const LS_KEY = 'osaka-gradebook-v2';          // 기존 키 그대로 — normalize()가 v3(연도 구조)로 옮깁니다
   const LEGACY_KEYS = ['osaka-gradebook-v1', 'gradebook-v1'];
+  const YEAR_KEY = 'gradebook-input-year';      // 선택한 입력 연도(기기별 설정 — 동기화·백업 대상 아님)
+  const STATE_VERSION = 3;
+  const DEFAULT_YEAR = 2026;                    // 연도 정보가 없던 기존 데이터는 2026년으로 보관
   const GRADE_DEFS = [
     { id: 'g1', name: '1학년' },
     { id: 'g2', name: '2학년' },
     { id: 'g3', name: '3학년' }
   ];
   const emptyGrade = (d) => ({ id: d.id, name: d.name, classes: [], rounds: [], comments: {}, classComments: {} });
-  const emptyState = () => ({ v: 2, grades: GRADE_DEFS.map(emptyGrade) });
+  const emptyYear = () => GRADE_DEFS.map(emptyGrade);
+  const emptyState = () => ({ v: STATE_VERSION, years: { [String(DEFAULT_YEAR)]: emptyYear() } });
   let S = emptyState();
+  let CY = DEFAULT_YEAR;                        // 현재 입력 연도
   let migratedLegacy = false;
-  const G = () => S.grades[U.gi] || S.grades[0];
-  const gradeByName = (name) => S.grades.find((g) => g.name === name) || S.grades[0];
+  const yKey = (y) => String(y);
+  const yearList = () => Object.keys(S.years || {}).map(Number).filter((y) => y >= 2000 && y <= 2100).sort((a, b) => a - b);
+  const grades = () => { const k = yKey(CY); if (!S.years) S.years = {}; if (!S.years[k]) S.years[k] = emptyYear(); return S.years[k]; };
+  const G = () => grades()[U.gi] || grades()[0];
+  const gradeByName = (name) => grades().find((g) => g.name === name) || grades()[0];
+  function loadYear() { try { const v = Number(localStorage.getItem(YEAR_KEY)); if (v >= 2000 && v <= 2100) CY = v; } catch (e) { } }
+  function saveYear() { try { localStorage.setItem(YEAR_KEY, String(CY)); } catch (e) { } }
+  function pinYear() {
+    const ys = yearList();
+    if (!ys.length) { S.years[yKey(DEFAULT_YEAR)] = S.years[yKey(DEFAULT_YEAR)] || emptyYear(); CY = DEFAULT_YEAR; return; }
+    if (!S.years[yKey(CY)]) CY = ys[ys.length - 1];
+  }
 
   function roundIn(g, rid) { return (g && g.rounds ? g.rounds : []).find((r) => r.id === rid) || null; }
 
@@ -1068,20 +1235,36 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     return g;
   }
 
+  // 학년 3개 묶음(한 해 데이터) 정규화 — id/순서 어느 쪽으로 저장돼 있어도 복원
+  function normalizeYearSet(arr) {
+    const out = emptyYear();
+    if (!Array.isArray(arr)) return out;
+    GRADE_DEFS.forEach((d, i) => {
+      const found = arr.find((x) => x && String(x.id) === d.id) || arr[i] || null;
+      out[i] = normalizeGrade(found, d);
+    });
+    return out;
+  }
+
   function normalize(o) {
-    const st = emptyState();
-    if (!o || typeof o !== 'object') return st;
-    if (Array.isArray(o.grades) && o.grades.length) {
-      // 학년 구조(v2) — 고정 3개 학년 순서 유지, id/순서 어느 쪽으로 저장돼 있어도 복원
-      GRADE_DEFS.forEach((d, i) => {
-        const found = o.grades.find((x) => x && String(x.id) === d.id) || o.grades[i] || null;
-        st.grades[i] = normalizeGrade(found, d);
+    const st = { v: STATE_VERSION, years: {} };
+    if (!o || typeof o !== 'object') { st.years[yKey(DEFAULT_YEAR)] = emptyYear(); return st; }
+    if (o.years && typeof o.years === 'object' && !Array.isArray(o.years)) {
+      // v3 — 연도별 보관
+      Object.keys(o.years).forEach((k) => {
+        const y = Number(k);
+        if (!(y >= 2000 && y <= 2100)) return;
+        st.years[yKey(y)] = normalizeYearSet(o.years[k]);
       });
-    } else {
+    } else if (Array.isArray(o.grades) && o.grades.length) {
+      // v2(학년 구조) → 2026년으로 이관
+      st.years[yKey(DEFAULT_YEAR)] = normalizeYearSet(o.grades);
+    } else if (Array.isArray(o.classes) && Array.isArray(o.rounds)) {
       // 구버전(v1: classes/rounds만 있음) → 1학년으로 이관, 2·3학년은 빈 구조
-      st.grades[0] = normalizeGrade(o, GRADE_DEFS[0]);
+      st.years[yKey(DEFAULT_YEAR)] = normalizeYearSet([o]);
       migratedLegacy = true;
     }
+    if (!Object.keys(st.years).length) st.years[yKey(DEFAULT_YEAR)] = emptyYear();
     return st;
   }
 
@@ -1291,7 +1474,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   }
 
   function ensure() {
-    if (U.gi < 0 || U.gi >= S.grades.length) U.gi = 0;
+    if (U.gi < 0 || U.gi >= grades().length) U.gi = 0;
     if (U.ci < 0 || U.ci >= G().classes.length) U.ci = 0;
     if (!G().rounds.find((r) => r.id === U.rid)) U.rid = G().rounds[0] ? G().rounds[0].id : null;
     if (!G().rounds.find((r) => r.id === U.vrid)) U.vrid = U.rid;
@@ -1312,7 +1495,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     gmem[G().id] = { ci: U.ci, rid: U.rid, vrid: U.vrid, sci: U.sci, rc: U.rc, rs: U.rs, rr: U.rr, rpFrom: U.rpFrom, rpTo: U.rpTo };
   }
   function setGrade(gi, silent) {
-    const next = clamp(Number(gi) || 0, 0, S.grades.length - 1);
+    const next = clamp(Number(gi) || 0, 0, grades().length - 1);
     if (next === U.gi) return;
     saveSel();
     U.gi = next;
@@ -1323,6 +1506,159 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     ensure();
     render();
     if (!silent) toast(G().name + ' 화면으로 전환했습니다.', 'ok');
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     입력 연도
+  ══════════════════════════════════════════════════════════ */
+  function renderYearBar() {
+    const host = $('#yearBar');
+    if (!host) return;
+    const ys = yearList();
+    host.innerHTML = '<span class="yblabel">📅 입력 연도</span>' + ys.map((y) =>
+      '<button class="ychip ' + (y === Number(CY) ? 'on' : '') + '" type="button" data-act="selYear" data-year="' + y + '" aria-pressed="' + (y === Number(CY)) + '">' + y + '년</button>'
+    ).join('') + '<button class="ychip add" type="button" data-act="addYear">＋ 연도</button>';
+    const pill = $('#pillYear');
+    if (pill) pill.textContent = '📅 ' + CY + '년';
+  }
+
+  function resetSelection() {
+    Object.keys(gmem).forEach((k) => { delete gmem[k]; });
+    U.gi = 0; U.ci = 0; U.rc = 0; U.rs = null; U.sci = 'all';
+    U.rpFrom = null; U.rpTo = null; U.pw = null; U.pm = null; U.py = null;
+    ensure();
+  }
+
+  function yearStats(y) {
+    const set = S.years[yKey(y)] || [];
+    let stu = 0;
+    set.forEach((g) => (g.classes || []).forEach((c) => { stu += c.students.length; }));
+    return { stu, rounds: set.reduce((p, g) => p + g.rounds.length, 0) };
+  }
+
+  function setYear(y, silent) {
+    y = Number(y);
+    if (!S.years[yKey(y)]) return;
+    if (y === Number(CY)) return;
+    if (rec) stopVoice();
+    CY = y;
+    saveYear();
+    resetSelection();
+    save(); render();
+    if (!silent) {
+      const st = yearStats(y);
+      toast(y + '년 데이터로 전환했습니다' + (st.stu ? ' · ' + st.stu + '명 · ' + st.rounds + '회차' : ' · 아직 비어 있습니다 — 반·학생·회차를 추가하세요.'), 'ok');
+    }
+  }
+
+  function openYearAdd() {
+    const ys = yearList();
+    const nextY = (ys.length ? Math.max.apply(null, ys) : DEFAULT_YEAR) + 1;
+    const { root, close } = mountModal(
+      '<h3>입력 연도 추가</h3>' +
+      '<div class="modal-sub">연도를 추가하면 그 해 성적을 따로 입력·관리합니다. 지금 연도(' + CY + '년) 데이터는 그대로 남고, 구글 시트와 백업 파일에도 <b>연도별로 함께</b> 저장됩니다.</div>' +
+      '<label for="yrNew">새 연도 (4자리)</label>' +
+      '<input id="yrNew" type="number" inputmode="numeric" min="2000" max="2100" step="1" maxlength="4" value="' + nextY + '">' +
+      '<label for="yrMode">시작 방식</label>' +
+      '<select class="modal-select" id="yrMode">' +
+        '<option value="copy">이전 연도(' + CY + '년)의 반·학생 명단 복사 — 점수·회차는 비움</option>' +
+        '<option value="empty">빈 상태로 시작</option>' +
+      '</select>' +
+      '<div class="modal-err" id="yrErr"></div>' +
+      '<div class="modal-btns"><button class="btn" data-yact="cancel" type="button">취소</button>' +
+      '<button class="btn primary" data-yact="ok" type="button">연도 추가</button></div>'
+    );
+    const err = root.querySelector('#yrErr');
+    const inp = root.querySelector('#yrNew');
+    const mode = root.querySelector('#yrMode');
+    root.querySelector('[data-yact="cancel"]').onclick = close;
+    root.querySelector('[data-yact="ok"]').onclick = () => {
+      const y = Number(String(inp.value || '').trim());
+      if (!(y >= 2000 && y <= 2100)) { err.textContent = '2000~2100 사이 4자리 연도를 입력하세요.'; return; }
+      if (S.years[yKey(y)]) { err.textContent = y + '년은 이미 있습니다. 위 연도 바에서 고르세요.'; return; }
+      let set = emptyYear();
+      if (mode.value === 'copy') {
+        set = grades().map((g) => ({
+          id: g.id, name: g.name, rounds: [], comments: {}, classComments: {},
+          classes: (g.classes || []).map((c) => ({
+            id: uid(), name: c.name,
+            students: (c.students || []).map((s) => ({ id: uid(), name: s.name, scores: {} }))
+          }))
+        }));
+      }
+      S.years[yKey(y)] = set;
+      CY = y;
+      saveYear();
+      resetSelection();
+      save(); render(); close();
+      toast(y + '년을 추가했습니다 — ' + (mode.value === 'copy' ? '반·학생 명단을 복사했고 점수·회차는 비어 있습니다.' : '빈 상태입니다. 반·학생·회차를 추가하세요.'), 'ok');
+    };
+    inp.focus();
+    try { inp.select(); } catch (e) { }
+  }
+
+  /* ── 성적 입력 초기화 ── */
+  function doReset(scope) {
+    const yr = Number(CY);
+    if (scope === 'year-scores') {
+      grades().forEach((g) => g.classes.forEach((c) => c.students.forEach((s) => { s.scores = {}; })));
+    } else if (scope === 'year-all') {
+      S.years[yKey(yr)] = emptyYear();
+    } else if (scope === 'class-scores') {
+      const c = grades()[U.gi].classes[U.ci];
+      if (c) c.students.forEach((s) => { s.scores = {}; });
+    } else if (scope === 'round-scores') {
+      const r = roundById(U.rid);
+      if (r) grades().forEach((g) => g.classes.forEach((c) => c.students.forEach((s) => { delete s.scores[r.id]; })));
+    } else if (scope === 'year-remove') {
+      const rest = yearList().filter((y) => y !== yr);
+      delete S.years[yKey(yr)];
+      if (!rest.length) { CY = DEFAULT_YEAR; S.years[yKey(DEFAULT_YEAR)] = emptyYear(); }
+      else CY = rest[rest.length - 1];
+      saveYear();
+    }
+    resetSelection();
+    save(); render();
+  }
+
+  function openReset() {
+    const c = activeClass(), r = roundById(U.rid);
+    const yr = Number(CY);
+    const ys = yearList();
+    let opts = '<option value="year-scores">' + yr + '년 점수만 지우기 (반·학생·회차 유지)</option>' +
+      '<option value="year-all">' + yr + '년 전체 비우기 (명단·회차까지)</option>';
+    if (c) opts += '<option value="class-scores">「' + esc(c.name) + '」 점수만 지우기 (' + c.students.length + '명)</option>';
+    if (r) opts += '<option value="round-scores">「' + esc(r.name) + '」 점수만 지우기 (' + yr + '년 전체 반)</option>';
+    if (ys.length > 1) opts += '<option value="year-remove">' + yr + '년을 목록에서 삭제 (다른 연도 유지)</option>';
+    const { root, close } = mountModal(
+      '<h3>성적 입력 초기화</h3>' +
+      '<div class="modal-sub">범위를 고르고 <b>초기화 실행</b>을 두 번 눌러야 지워집니다. 지운 데이터는 되돌릴 수 없으니 먼저 백업 파일을 받아 두세요.</div>' +
+      '<label for="rsScope">초기화 범위</label>' +
+      '<select class="modal-select" id="rsScope">' + opts + '</select>' +
+      '<p class="modal-warn">초기화는 이 브라우저와 구글 시트(연결된 경우)에 함께 반영됩니다.</p>' +
+      '<div class="modal-err" id="rsErr"></div>' +
+      '<div class="modal-btns"><button class="btn" data-ract="cancel" type="button">취소</button>' +
+      '<button class="btn danger" data-ract="go" type="button">초기화 실행</button></div>' +
+      '<div class="modal-btns" style="margin-top:8px"><button class="btn ghost" data-ract="backup" type="button">⬇︎ 백업 파일 먼저 받기</button></div>'
+    );
+    const sel = root.querySelector('#rsScope');
+    const err = root.querySelector('#rsErr');
+    const go = root.querySelector('[data-ract="go"]');
+    root.querySelector('[data-ract="cancel"]').onclick = close;
+    root.querySelector('[data-ract="backup"]').onclick = () => { backupJSON(); err.textContent = '백업 파일을 받았습니다. 확인한 뒤 초기화를 실행하세요.'; };
+    go.onclick = () => {
+      if (!go.dataset.armed) {
+        go.dataset.armed = '1';
+        go.textContent = '⚠️ 한 번 더 누르면 삭제';
+        err.textContent = '정말 지우려면 버튼을 한 번 더 누르세요.';
+        return;
+      }
+      const scope = sel.value;
+      const label = sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].text : scope;
+      doReset(scope);
+      close();
+      toast('초기화했습니다 · ' + label, 'ok');
+    };
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -1344,7 +1680,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function renderGradeBar() {
     const host = $('#gradeBar');
     if (!host) return;
-    host.innerHTML = S.grades.map((g, i) => {
+    host.innerHTML = grades().map((g, i) => {
       const stu = g.classes.reduce((p, c) => p + c.students.length, 0);
       return '<button class="gbtn ' + (i === U.gi ? 'on' : '') + '" type="button" role="tab" aria-selected="' + (i === U.gi) + '" data-act="selGrade" data-gi="' + i + '">' +
         '<b>' + esc(g.name) + '</b>' +
@@ -1353,14 +1689,14 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   }
 
   function renderHero() {
-    const sums = S.grades.map(gradeSummary);
+    const sums = grades().map(gradeSummary);
     const totalStu = sums.reduce((p, x) => p + x.stu, 0);
     const totalCls = sums.reduce((p, x) => p + x.cls, 0);
     const totalRounds = sums.reduce((p, x) => p + x.rounds, 0);
     const cur = sums[U.gi] || sums[0];
 
     $('#hsStu').innerHTML = totalStu + '<small>명</small>';
-    $('#hsStuSub').textContent = '반 ' + totalCls + '개 · 3개 학년 합산';
+    $('#hsStuSub').textContent = '반 ' + totalCls + '개 · ' + CY + '년 3개 학년 합산';
     $('#hsRound').innerHTML = totalRounds + '<small>회차</small>';
     $('#hsRoundSub').textContent = sums.map((x) => x.g.name + ' ' + x.rounds).join(' · ');
     if ($('#hsAvg')) {
@@ -1369,7 +1705,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     }
 
     const c = activeClass();
-    let line = '학년을 고르고 반·학생·회차를 만들면 점수·등수·성적표가 자동으로 만들어집니다';
+    let line = CY + '년 · 학년을 고르고 반·학생·회차를 만들면 점수·등수·성적표가 자동으로 만들어집니다';
     if (cur.stu) {
       line = cur.g.name + ' · ' + G().classes.length + '반 · ' + cur.stu + '명' +
         (cur.rounds ? ' · ' + cur.rounds + '회차' : '') +
@@ -1378,6 +1714,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         (cur.rounds ? ' · ' + cur.rounds + '회차' : '') + (cur.avg != null ? ' · 최근 평균 ' + fmt(cur.avg) + '점' : '');
     }
     $('#heroSub').textContent = line;
+    renderYearBar();
     renderGradeBar();
     paintSave();
     renderLockControl();
@@ -1401,12 +1738,16 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
   function renderClassChips() {
     const host = $('#classChips');
+    const avgs = G().classes.map((c) => classAvgAll(c));
+    const maxAvg = Math.max.apply(null, avgs.filter((v) => v != null).concat([-1]));
     let html = G().classes.map((c, i) => {
-      const avg = classAvgAll(c);
+      const avg = avgs[i];
+      const isTopClass = avg != null && avg === maxAvg && maxAvg > 0;
       const initial = (c.name.replace(/[0-9\s]/g, '').charAt(0) || c.name.charAt(0) || '반');
-      return '<button class="chip ' + (i === U.ci ? 'on' : '') + '" type="button" data-act="selClass" data-ci="' + i + '" aria-pressed="' + (i === U.ci) + '">' +
+      return '<button class="chip ' + (i === U.ci ? 'on ' : '') + (isTopClass ? 'top-class' : '') + '" type="button" data-act="selClass" data-ci="' + i + '" aria-pressed="' + (i === U.ci) + '">' +
         '<span class="av" aria-hidden="true">' + esc(initial) + '</span>' +
         '<span class="txt"><span class="nm">' + esc(c.name) + '</span><span class="cnt">' + c.students.length + '명' + (avg == null ? '' : ' · 평균 ' + fmt(avg)) + '</span></span>' +
+        (isTopClass ? '<span class="crown" title="반 평균 1위">👑</span>' : '') +
         '</button>';
     }).join('');
     html += '<button class="chip add" type="button" data-act="addClass">＋ 반 추가</button>';
@@ -1494,7 +1835,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
             '<input class="cell ' + (raw != null ? 'filled' : '') + '" type="text" inputmode="numeric" autocomplete="off" maxlength="3" ' +
             'data-sid="' + esc(s.id) + '" data-rid="' + esc(r.id) + '" value="' + (raw == null ? '' : raw) + '" placeholder="–" ' +
             'aria-label="' + esc(s.name + ' ' + r.name + ' 맞은 개수') + '">' +
-            '<span class="pt ' + (raw == null ? 'miss' : '') + '">' + (raw == null ? '미응시' : fmt(p) + '점') + '</span></td>';
+            '<span class="pt ' + (raw == null ? 'miss' : (p >= 90 ? 'high' : p < 60 ? 'low' : '')) + '">' + (raw == null ? '미응시' : fmt(p) + '점') + '</span></td>';
         }).join('') +
         '<td class="rowavg">' + (avg == null ? '–' : fmt(avg)) + '</td>' +
         '<td><button class="delx" type="button" data-act="delStu" data-sid="' + esc(s.id) + '">삭제</button></td></tr>';
@@ -1515,19 +1856,25 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const v = input.value.trim();
     if (v === '') {
       input.classList.remove('bad', 'filled');
-      if (pt) { pt.textContent = '미응시'; pt.classList.add('miss'); pt.style.color = ''; }
+      if (pt) { pt.textContent = '미응시'; pt.className = 'pt miss'; pt.style.color = ''; }
       return;
     }
     if (!/^\d{1,3}$/.test(v) || +v > r.total) {
       input.classList.add('bad'); input.classList.remove('filled');
       if (pt) {
         pt.textContent = /^\d{1,3}$/.test(v) ? '0~' + r.total + '만' : '숫자만';
-        pt.classList.remove('miss'); pt.style.color = '#B91C1C';
+        pt.className = 'pt'; pt.style.color = '#B91C1C';
       }
       return;
     }
+    const score = pct(+v, r.total);
     input.classList.remove('bad'); input.classList.add('filled');
-    if (pt) { pt.textContent = fmt(pct(+v, r.total)) + '점'; pt.classList.remove('miss'); pt.style.color = ''; }
+    if (pt) {
+      const tier = score >= 90 ? ' high' : score < 60 ? ' low' : '';
+      pt.textContent = fmt(score) + '점';
+      pt.className = 'pt' + tier;
+      pt.style.color = '';
+    }
   }
 
   function commitCell(input) {
@@ -1659,14 +2006,15 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
     g1.classComments[g1.classes[0].id + '|' + g1.rounds[0].id] = '첫 단원부터 고르게 출발했습니다. 오답은 다음 시간에 함께 정리합니다.';
 
-    S = { v: 2, grades: [g1, g2, g3] };
+    // 예시 데이터는 지금 입력 연도만 채웁니다(다른 연도 데이터는 그대로 둡니다).
+    S.years[yKey(CY)] = [g1, g2, g3];
     Object.keys(gmem).forEach((k) => { delete gmem[k]; });
     U.gi = 0; U.tab = 'input';
     U.ci = 0; U.rid = g1.rounds[0].id; U.vrid = U.rid; U.rc = 0; U.rs = g1.classes[0].students[0].id; U.rr = U.rid;
     U.rpFrom = null; U.rpTo = null;
     U.sci = 'all';
     save(); render();
-    toast('예시 데이터를 넣었습니다 — 1학년 2반·10명·3회차, 2학년 2반·8명·3회차, 3학년 1반·4명·2회차 (회차 시험일 포함 · 주·월·연 성적표 바로 확인)', 'ok');
+    toast(CY + '년 예시 데이터를 넣었습니다 — 1학년 2반·10명·3회차, 2학년 2반·8명·3회차, 3학년 1반·4명·2회차 (회차 시험일 포함 · 주·월·연 성적표 바로 확인)', 'ok');
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -2455,17 +2803,24 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (!sorted.length) {
       tbl.innerHTML = '<tbody><tr><td><div class="empty"><span class="big">✏️</span>이 회차에 입력된 점수가 없습니다.<br>① 입력 탭에서 점수를 먼저 입력하세요.</div></td></tr></tbody>';
     } else {
-      tbl.innerHTML = '<colgroup><col style="width:10%"><col style="width:12%"><col style="width:22%"><col style="width:24%"><col style="width:13%"><col style="width:19%"></colgroup><thead><tr><th style="width:74px">학년 등수</th><th style="width:64px">반</th><th class="name">이름</th><th>점수</th><th style="width:88px">반 등수</th><th style="width:98px">직전 대비</th></tr></thead><tbody>' +
+      const secondObj = sorted.find((x) => x.v < sorted[0].v);
+      const secondScore = secondObj ? secondObj.v : null;
+      tbl.innerHTML = '<colgroup><col style="width:12%"><col style="width:12%"><col style="width:24%"><col style="width:22%"><col style="width:13%"><col style="width:17%"></colgroup><thead><tr><th style="width:78px">학년 등수</th><th style="width:64px">반</th><th class="name">이름</th><th>점수</th><th style="width:88px">반 등수</th><th style="width:98px">직전 대비</th></tr></thead><tbody>' +
         sorted.map((x) => {
           const m = d.byStudent[x.s.id];
           const diff = diffOf(x.s, U.rid, x.v);
-          const medal = m.rankAll === 1 ? 'g1' : m.rankAll === 2 ? 'g2' : m.rankAll === 3 ? 'g3' : 'gn';
-          const crown = m.rankAll === 1 ? '<span class="crown">👑</span>' : '';
-          const badge = (m.rankAll === 2 || m.rankAll === 3) ? '<span class="rb">TOP 3</span>' : '';
-          return '<tr class="' + (m.rankAll === 1 ? 'top1' : m.rankAll <= 3 ? 'top3row' : '') + '">' +
+          const isFirst = m.rankAll === 1;
+          const medal = isFirst ? 'g1' : m.rankAll === 2 ? 'g2' : m.rankAll === 3 ? 'g3' : 'gn';
+          const crown = isFirst ? '<span class="crown">👑</span>' : '';
+          const badge = isFirst
+            ? '<span class="first-pill">1위</span>'
+            : (m.rankAll === 2 || m.rankAll === 3) ? '<span class="rb">TOP 3</span>' : '';
+          const gapHtml = (isFirst && secondScore != null)
+            ? '<span class="gap-tag">2위와 +' + fmt(x.v - secondScore) + '점</span>' : '';
+          return '<tr class="' + (isFirst ? 'top1' : m.rankAll <= 3 ? 'top3row' : '') + '">' +
             '<td class="rank"><span class="medal ' + medal + '">' + m.rankAll + '</span>' + crown + '</td>' +
             '<td>' + esc(G().classes[x.ci].name) + '</td>' +
-            '<td class="name">' + esc(x.s.name) + badge + '</td>' +
+            '<td class="name">' + esc(x.s.name) + badge + gapHtml + '</td>' +
             '<td class="scorecell">' + fmt(x.v) + '<small>(' + m.correct + '/' + d.total + ')</small></td>' +
             '<td>' + m.rankClass + ' <span class="muted" style="font-size:10px">/ ' + m.nc + '</span></td>' +
             '<td>' + diffHTML(diff) + '</td></tr>';
@@ -2498,7 +2853,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function renderGradeCompare() {
     const host = $('#stCompare');
     if (!host) return;
-    const sums = S.grades.map(gradeSummary);
+    const sums = grades().map(gradeSummary);
     const maxAvg = Math.max.apply(null, sums.map((x) => x.avg || 0).concat([1]));
     let html = '<thead><tr><th class="name" style="min-width:74px">학년</th><th>반</th><th>학생</th><th>등록 회차</th><th>최근 평균</th><th style="min-width:104px">평균 비교</th><th>최고 점수</th></tr></thead><tbody>';
     sums.forEach((x, i) => {
@@ -2893,7 +3248,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const ci = clamp(U.rc, 0, G().classes.length - 1);
     const c = G().classes[ci];
     const gradeSel = '<label class="field"><span>학년</span><select id="rpGrade">' +
-      S.grades.map((x, i) => '<option value="' + i + '"' + (i === U.gi ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
+      grades().map((x, i) => '<option value="' + i + '"' + (i === U.gi ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
 
     if (U.rm === 'stu') {
       if (!c.students.find((s) => s.id === U.rs)) U.rs = c.students[0] ? c.students[0].id : null;
@@ -3267,7 +3622,9 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function backupJSON() {
     const blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
     const d = new Date();
-    const name = '성적데이터백업_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
+    const ys = yearList();
+    const tag = ys.length ? '연도' + ys.join('-') : '연도없음';
+    const name = '성적데이터백업_' + tag + '_' + d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '.json';
     downloadBlob(blob, name);
     toast('백업 파일을 저장했습니다.', 'ok');
   }
@@ -3277,15 +3634,16 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     reader.onload = () => {
       try {
         const o = JSON.parse(String(reader.result));
-        const okV2 = Array.isArray(o && o.grades);
+        const okV2 = Array.isArray(o && o.grades) || !!(o && o.years && typeof o.years === 'object');
         const okV1 = Array.isArray(o && o.classes) && Array.isArray(o && o.rounds);
         if (!okV2 && !okV1) throw new Error('format');
         S = normalize(o);
+        pinYear();
         Object.keys(gmem).forEach((k) => { delete gmem[k]; });
         U.gi = 0; U.ci = 0; U.rs = null; U.rc = 0; U.rid = G().rounds[0] ? G().rounds[0].id : null; U.vrid = U.rid; U.rr = U.rid; U.sci = 'all'; U.rpFrom = null; U.rpTo = null; U.pw = null; U.pm = null; U.py = null;
         save(); render();
-        const stuAll = S.grades.reduce((p, g) => p + g.classes.reduce((q, c) => q + c.students.length, 0), 0);
-        toast('백업을 불러왔습니다 · 3개 학년 · ' + stuAll + '명 · ' + G().name + ' ' + G().rounds.length + '회차', 'ok');
+        const stuAll = grades().reduce((p, g) => p + g.classes.reduce((q, c) => q + c.students.length, 0), 0);
+        toast('백업을 불러왔습니다 · ' + yearList().length + '개 연도 · ' + CY + '년 3개 학년 · ' + stuAll + '명 · ' + G().name + ' ' + G().rounds.length + '회차', 'ok');
       } catch (e) {
         toast('올바른 백업 파일이 아닙니다.', 'err');
       }
@@ -3349,11 +3707,15 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
   function statsOf(st) {
     let students = 0, classes = 0, rounds = 0;
-    ((st && st.grades) || []).forEach((g) => {
+    const sets = (st && st.years && typeof st.years === 'object')
+      ? Object.keys(st.years).map((k) => st.years[k])
+      : ((st && st.grades) || []);
+    sets.forEach((set) => (set || []).forEach((g) => {
+      if (!g || !g.classes) return;
       classes += g.classes.length;
       rounds += g.rounds.length;
       g.classes.forEach((c) => { students += c.students.length; });
-    });
+    }));
     return { students, classes, rounds };
   }
   const localStats = () => statsOf(S);
@@ -3544,6 +3906,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
   function applyRemote(remote, at, o) {
     S = normalize(remote);
+    pinYear(); saveYear();
     Object.keys(gmem).forEach((k) => { delete gmem[k]; });
     U.ci = 0; U.rs = null; U.rc = 0;
     U.rid = G().rounds[0] ? G().rounds[0].id : null;
@@ -3716,6 +4079,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       const act = el.dataset.act;
       if (el.closest('#modalRoot')) return;
       if (act === 'selGrade') { setGrade(+el.dataset.gi); return; }
+      if (act === 'selYear') { setYear(+el.dataset.year); return; }
+      if (act === 'addYear') { openYearAdd(); return; }
       if (act === 'selClass') { U.ci = +el.dataset.ci; U.rs = null; U.rc = U.ci; render(); return; }
       if (act === 'selRound') { U.rid = el.dataset.rid; U.vrid = el.dataset.rid; render(); return; }
       if (act === 'editRound') {
@@ -3887,6 +4252,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
     // backup
     $('#btnBackup').addEventListener('click', backupJSON);
+    $('#btnReset').addEventListener('click', openReset);
     $('#btnRestore').addEventListener('click', () => $('#fileRestore').click());
 
     // cloud sync
@@ -3920,6 +4286,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (appStarted) return;
     appStarted = true;
     load();
+    loadYear();
+    pinYear();
     ensure();
     paintSave();
     if (!SR) {
@@ -3940,12 +4308,19 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     // expose for verification
     window.__gradebook = {
       get state() { return S; },
+      get gradeSet() { return grades(); },
       get U() { return U; },
       parse: parseScoreText,
       normalize: normalizeNumbers,
       compute: computeRound,
       summary: gradeSummary,
       setGrade,
+      setYear,
+      openYearAdd,
+      openReset,
+      resetScores: doReset,
+      get year() { return CY; },
+      years: yearList,
       demo: demoData,
       render,
       exportPDF,
