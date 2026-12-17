@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#EEF2F6">
 <title>학년별 성적 관리 · Gradebook</title>
 <meta name="description" content="1~3학년 학년별 성적 관리·성적표 — 맞은 개수만 입력하면 학년 등수·반 등수·A4 성적표가 자동으로 만들어집니다.">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -832,6 +832,550 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     }
   } catch (e) { }
 </script>
+<style id="gb-theme-b">
+/* 시안 B · 쿠퍼티노 + 글래스모피즘 + 벤토 그리드 (화면 전용) */
+/* ══════════════════════════════════════════════════════════════════════
+   시안 B · 쿠퍼티노(HIG) + 글래스모피즘 + 벤토 그리드
+   ──────────────────────────────────────────────────────────────────────
+   · 화면(@media screen) 전용. 인쇄(@media print)와 #printArea / #stage 의
+     A4 성적표 규격은 기존 규칙을 그대로 쓰이도록 손대지 않습니다.
+   · 기능·마크업·스크립트는 변경하지 않고 CSS만 덧입힙니다.
+   ══════════════════════════════════════════════════════════════════════ */
+@media screen {
+
+  /* ── 1. 팔레트 · 질감 토큰 ───────────────────────────────────────── */
+  :root {
+    --bg: #EEF2F6;
+    --card: #FFFFFF;
+    --navy: #1E3A5F;      /* 브레인리그 딥 네이비 = 포인트 */
+    --navy2: #16304F;
+    --navy3: #2B567F;
+    --blue: #1E3A5F;
+    --blue-soft: #E8EFF6;
+    --ink: #14253A;
+    --ink2: #33475E;
+    --muted: #6B7C91;
+    --line: #DCE4ED;
+    --radius: 20px;
+    --shadow: 0 1px 2px rgba(23, 42, 68, .05), 0 10px 30px rgba(23, 42, 68, .07);
+    --glass: rgba(255, 255, 255, .78);
+    --glass-line: rgba(255, 255, 255, .85);
+    --glass-shadow: 0 10px 30px rgba(23, 42, 68, .14), 0 2px 8px rgba(23, 42, 68, .06);
+  }
+
+  html { scroll-padding-bottom: 128px }
+
+  body {
+    background-color: #EEF2F6;
+    background-image:
+      radial-gradient(1200px 380px at 50% -170px, rgba(30, 58, 95, .13), rgba(30, 58, 95, 0) 72%),
+      radial-gradient(720px 420px at 104% 4%, rgba(43, 86, 127, .10), rgba(43, 86, 127, 0) 68%);
+    background-repeat: no-repeat;
+    color: var(--ink);
+    font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+    letter-spacing: -.01em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* 수치는 어느 화면에서도 흔들리지 않게 */
+  .hs .v, .kpi .v, .scorecell, td.tv, .rowavg, .rchip span, .ychip, .gbtn span,
+  input.cell, .sh-kpi .v, .bcol em, .pt { font-variant-numeric: tabular-nums }
+
+  :focus-visible { outline: 2px solid #1E3A5F; outline-offset: 2px }
+
+  /* ── 2. 상단 글래스 바 (쿠퍼티노 헤더 카드) ─────────────────────── */
+  .hero {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    overflow: visible;
+    color: var(--navy);
+    padding: 12px 12px 0;
+  }
+  .hero::before, .hero::after { display: none }
+
+  .hero > .wrap {
+    max-width: 976px;
+    padding: 15px 16px 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .64));
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
+    border: 1px solid var(--glass-line);
+    border-radius: 22px;
+    box-shadow: var(--glass-shadow);
+  }
+
+  .hero h1 { color: #1E3A5F; font-size: 21px; letter-spacing: -.035em; font-weight: 800 }
+  .hero p { color: #64748B; font-size: 12px; line-height: 1.5 }
+  .hero .pill {
+    background: rgba(30, 58, 95, .06);
+    border: 1px solid rgba(30, 58, 95, .10);
+    color: #3E5876;
+    font-weight: 700;
+  }
+  .hero .pill.accent {
+    background: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, .22);
+  }
+  .hero .pill.secure { background: rgba(5, 150, 105, .10); border-color: rgba(5, 150, 105, .22); color: #047857 }
+  .hero .pill.gate { background: rgba(217, 119, 6, .10); border-color: rgba(217, 119, 6, .22); color: #B45309 }
+
+  .hero .lockbtn {
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: #1E3A5F;
+    border: 1px solid #1E3A5F;
+    color: #fff;
+    font-size: 11.5px;
+    display: inline-flex;
+    align-items: center;
+    box-shadow: 0 6px 16px rgba(30, 58, 95, .22);
+  }
+  .hero .lockbtn:hover { background: #16304F; border-color: #16304F; color: #fff }
+
+  /* 벤토 타일 */
+  .hero .hs {
+    background: #fff;
+    border: 1px solid rgba(30, 58, 95, .07);
+    border-radius: 16px;
+    padding: 11px 13px;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .05), 0 8px 20px rgba(23, 42, 68, .05);
+  }
+  .hero .hs .k { color: #6B7C91 }
+  .hero .hs .v { color: #1E3A5F; font-size: 18px }
+  .hero .hs .v small { color: #7A8CA3 }
+  .hero .hs .s { color: #93A4B8 }
+  .hero .hs .v.ok { color: #047857 }
+  .hero .hs .v.warn { color: #B45309 }
+
+  /* ── 3. 동기화 바 (유리 스트립) ─────────────────────────────────── */
+  .syncbar {
+    background: rgba(255, 255, 255, .78);
+    -webkit-backdrop-filter: blur(14px) saturate(1.35);
+    backdrop-filter: blur(14px) saturate(1.35);
+    border: 1px solid var(--glass-line);
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin: 14px 0 0;
+    box-shadow: var(--glass-shadow);
+  }
+  .syncbar .sb-dot { width: 10px; height: 10px }
+  .syncbar .sb-dot.ok { background: #0E9F6E; box-shadow: 0 0 0 3px rgba(14, 159, 110, .14) }
+  .syncbar .sb-txt b { font-size: 13px; color: #1E3A5F }
+
+  /* ── 4. 세그먼트 컨트롤 (화면 전환) ─────────────────────────────── */
+  .tabs {
+    background: rgba(214, 222, 232, .80);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3);
+    backdrop-filter: blur(12px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, .75);
+    padding: 5px;
+    gap: 4px;
+    border-radius: 16px;
+    margin: 14px 0 12px;
+  }
+  .tabs button {
+    min-height: 44px;
+    padding: 9px 6px;
+    border-radius: 12px;
+    font-size: 12.8px;
+    font-weight: 700;
+    color: #4C5F75;
+    letter-spacing: -.02em;
+  }
+  .tabs button[aria-selected="true"] {
+    background: #fff;
+    color: #1E3A5F;
+    font-weight: 800;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .16), 0 3px 10px rgba(23, 42, 68, .07);
+  }
+
+  /* 폰: 플로팅 글래스 하단 바 */
+  @media (max-width: 640px) {
+    .tabs {
+      position: fixed;
+      left: 10px;
+      right: 10px;
+      bottom: calc(10px + env(safe-area-inset-bottom));
+      z-index: 120;
+      margin: 0;
+      padding: 6px;
+      gap: 4px;
+      background: rgba(255, 255, 255, .82);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      backdrop-filter: blur(20px) saturate(1.5);
+      border: 1px solid rgba(255, 255, 255, .92);
+      border-radius: 24px;
+      box-shadow: 0 14px 36px rgba(23, 42, 68, .20), 0 2px 8px rgba(23, 42, 68, .08);
+    }
+    .tabs button { min-height: 46px; border-radius: 18px; font-size: 12px }
+    .tabs button[aria-selected="true"] {
+      background: #1E3A5F;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(30, 58, 95, .28);
+    }
+    body { padding-bottom: calc(104px + env(safe-area-inset-bottom)) }
+    #toast { bottom: calc(96px + env(safe-area-inset-bottom)) }
+  }
+
+  /* ── 5. 입력 연도 바 · 학년 바 ─────────────────────────────────── */
+  .yearbar {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 6px;
+    padding: 8px;
+    margin: 12px 0 0;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, .78);
+    -webkit-backdrop-filter: blur(12px) saturate(1.3);
+    backdrop-filter: blur(12px) saturate(1.3);
+    border: 1px solid var(--glass-line);
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04), 0 8px 20px rgba(23, 42, 68, .05);
+  }
+  .yearbar .yblabel { padding: 0 4px 0 6px; color: #6B7C91 }
+  .ychip {
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #41556C;
+    font-size: 12.5px;
+  }
+  .ychip.on {
+    background: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(30, 58, 95, .24);
+  }
+  .ychip.add { color: #1E3A5F; background: #EEF3F9; border-color: #C9D6E4 }
+
+  .gradebar {
+    background: linear-gradient(135deg, #16283F 0%, #1E3A5F 56%, #2B567F 100%);
+    border-radius: 20px;
+    padding: 6px;
+    gap: 6px;
+    box-shadow: 0 12px 28px rgba(23, 42, 68, .20);
+  }
+  .gbtn {
+    min-height: 58px;
+    padding: 9px 8px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, .10);
+    background: rgba(255, 255, 255, .06);
+  }
+  .gbtn b { font-size: 13.5px }
+  .gbtn span { color: #9FB2C8 }
+  .gbtn:hover { background: rgba(255, 255, 255, .14); border-color: rgba(255, 255, 255, .28) }
+  .gbtn.on { background: #fff; border-color: #fff; box-shadow: 0 6px 18px rgba(6, 18, 32, .26) }
+  .gbtn.on b { color: #1E3A5F }
+  .gbtn.on span { color: #2B567F }
+
+  /* ── 6. 카드 · 아코디언 ────────────────────────────────────────── */
+  .card {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    background: #fff;
+    padding: 18px 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04), 0 14px 30px rgba(23, 42, 68, .06);
+  }
+  .card h2, .card h3 { font-size: 15.5px; color: #14253A; font-weight: 800; letter-spacing: -.025em }
+  .card .sub { color: #6B7C91; font-size: 11.5px }
+
+  details.tool-fold {
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04), 0 12px 26px rgba(23, 42, 68, .055);
+  }
+  details.tool-fold > summary { min-height: 54px; padding: 14px 16px; font-size: 14px; color: #14253A }
+  details.tool-fold > summary .fold-hint {
+    background: #EEF3F9;
+    color: #1E3A5F;
+    border: 1px solid #DCE6F0;
+    font-weight: 800;
+    padding: 5px 11px;
+  }
+  details.tool-fold[open] > summary { background: #F6F9FC; border-bottom: 1px solid #E7EDF4 }
+  details.tool-fold.voice-fold {
+    border-color: #D6E2EE;
+    background: linear-gradient(180deg, #F7FAFD, #F1F6FB);
+  }
+
+  /* ── 7. 버튼 · 칩 · 입력 ──────────────────────────────────────── */
+  .btn {
+    min-height: 44px;
+    padding: 10px 15px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: #fff;
+    color: #33475E;
+    font-size: 12.5px;
+    font-weight: 700;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04);
+  }
+  .btn:hover { background: #F5F8FB; border-color: #C9D6E4 }
+  .btn.primary {
+    background: #1E3A5F;
+    border-color: #1E3A5F;
+    color: #fff;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(30, 58, 95, .22);
+  }
+  .btn.primary:hover { background: #16304F; border-color: #16304F }
+  .btn.small { font-size: 11.5px; padding: 8px 12px; border-radius: 11px; min-height: 44px }
+  .btn.big { font-size: 13.5px; padding: 13px 18px; border-radius: 15px; min-height: 50px }
+  .btn.ghost { background: #F5F8FB }
+  .btn.danger { color: #B42318; border-color: #F2D0CC; background: #FFF8F7 }
+  .btn.danger:hover { background: #FEF2F2 }
+
+  .addbtn {
+    min-height: 44px;
+    padding: 8px 13px;
+    border-radius: 13px;
+    border: 1px dashed #B9CBDE;
+    background: #EEF3F9;
+    color: #1E3A5F;
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .addbtn:hover { background: #E4ECF5; border-color: #9DB6CD }
+
+  .field select, .field input, .sel, .modal-select {
+    min-height: 44px;
+    border-radius: 13px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .field select:focus, .field input:focus, .sel:focus, .modal-select:focus,
+  textarea.area:focus, .fieldblock textarea:focus, .quickpanel textarea:focus,
+  .modal-card input:focus {
+    border-color: #1E3A5F;
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, .13);
+  }
+  textarea.area, .fieldblock textarea, .quickpanel textarea { border-radius: 14px; border-color: var(--line) }
+
+  .chips { gap: 9px }
+  .chip {
+    min-height: 58px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04);
+  }
+  .chip .av { background: #E8EFF6; color: #1E3A5F }
+  .chip:hover { background: #F7FAFD; border-color: #C9D6E4 }
+  .chip.on {
+    border-color: #1E3A5F;
+    background: #F4F8FC;
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, .10), 0 8px 20px rgba(23, 42, 68, .06);
+  }
+  .chip.on .av { background: #1E3A5F; color: #fff }
+  .chip.on .nm { color: #1E3A5F }
+  .chip.on .cnt { color: #2B567F }
+  .chip.add {
+    border: 1px dashed #B9CBDE;
+    background: #F7FAFD;
+    color: #1E3A5F;
+    font-weight: 800;
+  }
+
+  /* 회차 칩 — 가로 스크롤 대신 줄바꿈 그리드 */
+  .roundbar {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 8px;
+    overflow: visible;
+    padding: 12px 0 2px;
+  }
+  .rchip {
+    min-width: 0;
+    min-height: 62px;
+    padding: 10px 12px 9px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04);
+  }
+  .rchip b { max-width: none; padding-right: 14px }
+  .rchip:hover { background: #F7FAFD; border-color: #C9D6E4 }
+  .rchip.on {
+    border-color: #1E3A5F;
+    background: #F4F8FC;
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, .10);
+  }
+  .rchip.on b { color: #1E3A5F }
+  .rchip.on span { color: #2B567F }
+  .rchip .edit { top: 8px; right: 7px; min-height: 28px; min-width: 28px; display: inline-flex; align-items: center; justify-content: center }
+  .rchip .avg { color: #0F766E }
+  .dtin { border-radius: 10px; border-color: var(--line) }
+  .dtin:focus { border-color: #1E3A5F; box-shadow: 0 0 0 3px rgba(30, 58, 95, .13) }
+
+  /* ── 8. 표 · 점수 셀 ──────────────────────────────────────────── */
+  .scroll { border-radius: 16px; border: 1px solid #E4EBF2; background: #fff }
+  table.tbl { font-size: 12.5px }
+  table.tbl th, table.tbl td { padding: 8px 8px; border-bottom: 1px solid #E9EFF5 }
+  table.tbl thead th { background: #F4F7FB; color: #6B7C91; font-size: 10.5px }
+  table.tbl thead th.name { background: #F4F7FB }
+  table.tbl tbody tr:hover td { background: #FAFCFE }
+  table.tbl th.act, table.tbl td.act { background: #F7FAFD; color: #1E3A5F }
+  table.tbl thead th.act { background: #E8EFF6; color: #1E3A5F }
+  input.cell {
+    min-height: 44px;
+    width: 62px;
+    border-radius: 12px;
+    border: 1.5px solid #DCE4ED;
+    font-size: 14.5px;
+  }
+  input.cell:focus { border-color: #1E3A5F; box-shadow: 0 0 0 3px rgba(30, 58, 95, .13) }
+  input.cell.filled { border-color: #C2D3E3; background: #F4F8FC; color: #1E3A5F }
+  input.cell.bad { border-color: #DC2626; background: #FEF2F2; color: #B42318 }
+  .delx {
+    min-height: 44px;
+    padding: 6px 11px;
+    border-radius: 11px;
+    border: 1px solid #F2D0CC;
+    background: #FFF8F7;
+    color: #B42318;
+    font-weight: 800;
+  }
+  .delx:hover { background: #FEF2F2 }
+  table.tbl tfoot td { background: #F6F9FC; color: #33475E; border-top: 1px solid #E4EBF2 }
+
+  /* ── 9. 통계 — 벤토 KPI ──────────────────────────────────────── */
+  .kpis { gap: 10px; margin-bottom: 14px; grid-template-columns: repeat(auto-fit, minmax(156px, 1fr)) }
+  .kpi {
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, .9);
+    padding: 13px 14px;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .04), 0 12px 26px rgba(23, 42, 68, .055);
+  }
+  .kpi .k { color: #6B7C91; font-size: 11px }
+  .kpi .v { color: #1E3A5F; font-size: 22px }
+  .kpi .s { color: #93A4B8 }
+  .kpi.blue {
+    background: linear-gradient(135deg, #EAF1F8, #DFE9F3);
+    border-color: #CBD9E6;
+  }
+  .kpi.blue .v { color: #1E3A5F }
+  .kpi.blue .k { color: #4C6C8C }
+  .scorecell { color: #1E3A5F }
+  .stbars i { background: linear-gradient(180deg, #8FB0CD, #2B567F) }
+  .stbars i.me { background: linear-gradient(180deg, #2B567F, #16304F) }
+  .gbar i { background: linear-gradient(90deg, #8FB0CD, #1E3A5F) }
+  .diff.up { background: #ECFDF5; color: #047857 }
+  .diff.down { background: #FEF2F2; color: #B42318 }
+  .diff.same { background: #F1F5F9; color: #8A99AB }
+
+  /* ── 10. 성적표 컨트롤 · A4 미리보기 ───────────────────────────── */
+  .seg {
+    background: rgba(214, 222, 232, .80);
+    border-radius: 14px;
+    padding: 4px;
+    gap: 4px;
+  }
+  .seg button {
+    min-height: 44px;
+    border-radius: 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #4C5F75;
+  }
+  .seg button[aria-selected="true"] {
+    background: #fff;
+    color: #1E3A5F;
+    font-weight: 800;
+    box-shadow: 0 1px 2px rgba(23, 42, 68, .16), 0 1px 6px rgba(23, 42, 68, .06);
+  }
+  .fieldblock > label { color: #6B7C91; font-size: 11.5px }
+  .rangesum .tag { background: #EEF3F9; border-color: #D2E0ED; color: #1E3A5F }
+  .rangesum .tag b { color: #16304F }
+
+  .prevwrap {
+    background-color: #24384F;
+    background-image:
+      radial-gradient(120% 100% at 50% 0%, rgba(43, 86, 127, .85) 0%, rgba(19, 33, 49, 0) 62%),
+      radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .12) 1px, transparent 0);
+    background-size: auto, 14px 14px;
+    border-radius: 22px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 14px 34px rgba(23, 42, 68, .16);
+  }
+  .prevwrap .sheet { box-shadow: 0 22px 54px rgba(6, 18, 32, .48) }
+
+  /* ── 11. 오버레이(토스트 · 모달 · 잠금) ────────────────────────── */
+  #toast { background: #1E3A5F; box-shadow: 0 12px 30px rgba(23, 42, 68, .32) }
+  #toast.ok { background: #0B7A5B }
+  #toast.err { background: #8C1D18 }
+  #toast.ing { background: #2B567F }
+
+  .modal { background: rgba(16, 30, 48, .46); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px) }
+  .modal-card {
+    border-radius: 22px;
+    box-shadow: 0 26px 64px rgba(6, 18, 32, .34);
+    border: 1px solid rgba(255, 255, 255, .9);
+  }
+  .modal-card h3 { color: #14253A }
+  .modal-card input { border-radius: 13px; border-color: var(--line) }
+  .modal-btns .btn { min-height: 46px }
+
+  #lockScreen {
+    background:
+      radial-gradient(circle at 100% 0%, rgba(43, 86, 127, .55), rgba(43, 86, 127, 0) 55%),
+      radial-gradient(circle at 0% 100%, rgba(30, 58, 95, .40), rgba(30, 58, 95, 0) 58%),
+      linear-gradient(150deg, #132840 0%, #1E3A5F 58%, #2B567F 100%);
+  }
+  .lockcard { border-radius: 24px; border-color: rgba(255, 255, 255, .18) }
+  .lock-submit {
+    border-radius: 14px;
+    min-height: 52px;
+    background: linear-gradient(135deg, #3D7CB4 0%, #24507E 100%);
+    border: 1px solid rgba(255, 255, 255, .18);
+    box-shadow: 0 14px 30px rgba(6, 18, 32, .45);
+  }
+  .lock-input { border-radius: 14px; min-height: 56px }
+
+  /* ── 12. 한글 줄바꿈 · 잔손질 ──────────────────────────────────── */
+  h1, h2, h3, h4, summary, .sh-h h3, .lockcard h2, .modal-card h3,
+  .fieldblock > label, .card .sub, .empty, .hint {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+  .foot { color: #8A99AB; font-size: 10.5px }
+  .foot b { color: #64748B }
+  .hint { color: #6B7C91 }
+  .hint b { color: #33475E }
+  .empty { color: #6B7C91 }
+  .rempty { color: #6B7C91 }
+  .vb-transcript { border-radius: 14px; border-color: #D2E0ED }
+  .vb-state.rec { color: #B42318 }
+  .quickpanel { border-top-color: #DCE7F1 }
+  .quickpanel .qp-h b { color: #1E3A5F }
+  .quickpanel.recommend { border-top-color: #EBD9A8 }
+  .quickpanel.recommend textarea { border-color: #E3C583; background: #FFFDF6 }
+  .vbadge.info { background: #EEF3F9; border-color: #D2E0ED; color: #1E3A5F }
+  .medal.gn { background: #F4F7FB; border-color: #E4EBF2; color: #33475E }
+  .rb { background: #FFF8E8; border-color: #F2DFB2; color: #8A6A1F }
+  .pt.high { color: #047857 }
+
+  /* glass 미지원 브라우저(구형 웹뷰) 폴백: 불투명도만 올린다 */
+  @supports not ((backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))) {
+    .hero > .wrap, .syncbar, .yearbar { background: #FBFCFE }
+    .tabs { background: #DFE6EF }
+    .modal { background: rgba(16, 30, 48, .72) }
+    @media (max-width: 640px) {
+      .tabs { background: #FFFFFF }
+    }
+  }
+}
+
+</style>
 </head>
 <body>
 <header class="hero">
