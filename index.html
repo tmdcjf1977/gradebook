@@ -823,6 +823,27 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     background: linear-gradient(180deg, #F8FBFF, #F3F8FF);
   }
 
+  /* ───────── 성적표: 출석·과제 요약(개인 스트립 · 반별 열) ───────── */
+  .sh-att{display:flex;gap:8px;margin-top:9px}
+  .sh-att .cell{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:7px;border:1px solid #DDE5F0;
+    border-radius:9px;background:#F8FAFC;padding:6px 10px;line-height:1.2}
+  .sh-att .lab{flex:0 0 auto;font-size:9.5px;font-weight:800;color:#475569;letter-spacing:0;white-space:nowrap}
+  .sh-att .val{flex:0 0 auto;font-size:13.5px;font-weight:850;color:#1E3A8A;letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .sh-att .val.na{color:#94A3B8}
+  .sh-att .det{font-size:9px;font-weight:700;color:#64748B;font-variant-numeric:tabular-nums;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis;min-width:0;letter-spacing:0}
+  .sheet[data-kind="personal"].pcompact .sh-att{margin-top:6px}
+  .sheet[data-kind="personal"].pcompact .sh-att .cell{padding:4px 8px}
+  .sheet[data-kind="personal"].pcompact .sh-att .val{font-size:12px}
+  .sheet[data-kind="personal"].pxs .sh-att{margin-top:5px;gap:6px}
+  .sheet[data-kind="personal"].pxs .sh-att .cell{padding:3px 7px;gap:5px}
+  .sheet[data-kind="personal"].pxs .sh-att .lab{font-size:8.5px}
+  .sheet[data-kind="personal"].pxs .sh-att .val{font-size:11px}
+  .sheet[data-kind="personal"].pxs .sh-att .det{font-size:8px}
+  #printArea .sh-att .cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sheet[data-kind="class"] table.sht td.sh-attc{font-weight:800;color:#1E3A8A}
+
 </style>
 <script>
   /* PIN 잠금 — 잠긴 브라우저에서는 앱 화면을 처음부터 그리지 않도록 즉시 차단합니다. */
@@ -1376,6 +1397,125 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 }
 
 </style>
+<style id="gb-attend-css">
+/* ④ 출석·과제 — 시안 B(딥 네이비 #1E3A5F) 토큰 · 터치 타겟 44px · 가로 스크롤 0 */
+@media screen {
+  /* 탭 4개: 폰 하단 바에서 글자가 잘리지 않게 줄바꿈 허용 */
+  @media (max-width: 640px) {
+    .tabs { gap: 3px; padding: 5px }
+    .tabs button { font-size: 11px; letter-spacing: -.045em; padding: 6px 2px; white-space: normal;
+      line-height: 1.18; word-break: keep-all; text-wrap: balance }
+  }
+  @media (max-width: 370px) {
+    .tabs button { font-size: 10px; letter-spacing: -.05em }
+  }
+
+  .att-ctrl{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:12px}
+  @media (min-width:700px){.att-ctrl{grid-template-columns:minmax(0,1fr) 230px;align-items:end}}
+  .att-datebar{display:flex;align-items:flex-end;gap:6px;min-width:0}
+  .att-datebar .att-nav{flex:0 0 auto;min-width:44px;padding-left:0;padding-right:0;font-size:12px}
+  .att-datefield{flex:1 1 auto;min-width:0}
+  .att-datefield input{width:100%;min-width:0}
+  .att-clsfld select{width:100%}
+  .att-recent{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px;min-width:0}
+  .att-rlab{font-size:11px;font-weight:800;color:#6B7C91;margin-right:2px}
+  .att-ryr{font-size:9px;font-weight:800;opacity:.72;margin-left:2px}
+  .att-rmore{font-size:10px;font-weight:700;color:#93A4B8}
+  .att-rchip{appearance:none;min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #D5DFEA;
+    background:#fff;color:#41556C;font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;
+    font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .att-rchip:hover{background:#F5F8FB;border-color:#C2D1E0}
+  .att-rchip.on{background:#1E3A5F;border-color:#1E3A5F;color:#fff;box-shadow:0 4px 12px rgba(30,58,95,.22)}
+  .att-rchip.on .att-ryr{color:#DBE7F4}
+
+  .att-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .att-kpi{border-radius:18px;border:1px solid rgba(255,255,255,.9);padding:13px 14px;min-width:0;
+    background:#fff;box-shadow:0 1px 2px rgba(23,42,68,.04),0 12px 26px rgba(23,42,68,.055)}
+  .att-kpi-a{background:linear-gradient(135deg,#EAF1F8,#DFE9F3);border-color:#CBD9E6}
+  .att-kpi-h{background:linear-gradient(135deg,#EAF6F1,#DFF0E8);border-color:#C6E0D3}
+  .att-kpi .k{font-size:11px;font-weight:800;color:#52708F;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .att-kpi .v{font-size:26px;font-weight:850;color:#1E3A5F;letter-spacing:-.03em;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums}
+  .att-kpi-h .v{color:#0B6B4F}
+  .att-kpi .v small{font-size:12px;font-weight:800;color:#6B7C91;margin-left:1px}
+  .att-kpi .s{font-size:10.5px;font-weight:700;color:#7A8CA3;margin-top:5px;font-variant-numeric:tabular-nums}
+  .att-kpi .bd{display:flex;flex-wrap:wrap;gap:4px 9px;margin-top:7px;font-size:11px;font-weight:800;color:#41556C;font-variant-numeric:tabular-nums}
+  .att-kpi .bd span{white-space:nowrap}
+  .att-kpi .bd b{color:#14253A}
+  .att-dot{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:4px;vertical-align:0}
+  @media (max-width:420px){
+    .att-kpi{padding:11px 11px;border-radius:16px}
+    .att-kpi .v{font-size:23px}
+    .att-kpi .bd{gap:3px 7px;font-size:10.5px}
+  }
+
+  .att-bulkcard{padding-top:14px;padding-bottom:14px}
+  .att-bulk{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+  @media (min-width:620px){.att-bulk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .att-bulkbtn{width:100%}
+  .att-bulkbtn.armed{background:#8C1D18 !important;border-color:#8C1D18 !important;color:#fff !important}
+
+  .att-list{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+  .att-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 11px;border:1px solid #E1E9F1;
+    border-radius:16px;background:#FBFCFE;min-width:0}
+  @media (min-width:760px){
+    .att-row{grid-template-columns:minmax(110px,150px) minmax(0,1fr) minmax(0,.82fr) 150px;align-items:center;gap:10px;padding:8px 12px}
+  }
+  .att-who{display:flex;align-items:center;gap:6px;min-width:0}
+  .att-who b{font-size:13.5px;font-weight:800;color:#14253A;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .att-badge{flex:0 0 auto;font-size:10px;font-weight:800;color:#1E3A5F;background:#E8EFF6;border:1px solid #CBD9E6;
+    padding:2px 7px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .att-grp{display:flex;align-items:center;gap:6px;min-width:0}
+  .att-glab{flex:0 0 auto;width:22px;font-size:10px;font-weight:800;color:#6B7C91;letter-spacing:-.02em}
+  .att-pills{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;flex:1 1 auto;min-width:0}
+  .att-pill{appearance:none;min-height:44px;min-width:0;width:100%;border:1.5px solid #D5DFEA;border-radius:12px;
+    background:#fff;color:#465A70;font:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.03em;cursor:pointer;
+    padding:4px 2px;white-space:nowrap;transition:background .12s,border-color .12s,color .12s,transform .08s}
+  .att-pill:hover{background:#F5F8FB;border-color:#C2D1E0}
+  .att-pill:active{transform:scale(.97)}
+  .att-pill[aria-pressed="true"]{color:#fff;border-color:transparent;box-shadow:0 4px 10px rgba(23,42,68,.2)}
+  .att-pill[data-att="a"][data-v="P"][aria-pressed="true"]{background:#1E3A5F}
+  .att-pill[data-att="a"][data-v="L"][aria-pressed="true"]{background:#B45309}
+  .att-pill[data-att="a"][data-v="A"][aria-pressed="true"]{background:#B42318}
+  .att-pill[data-att="a"][data-v="M"][aria-pressed="true"]{background:#5B46B8}
+  .att-pill[data-att="h"][data-v="D"][aria-pressed="true"]{background:#047857}
+  .att-pill[data-att="h"][data-v="P"][aria-pressed="true"]{background:#B45309}
+  .att-pill[data-att="h"][data-v="N"][aria-pressed="true"]{background:#B42318}
+  .att-note{min-width:0}
+  .att-note input{width:100%;min-height:44px;border:1.5px solid #DCE4ED;border-radius:12px;padding:8px 10px;font:inherit;
+    font-size:12px;font-weight:600;color:var(--ink);background:#fff;outline:none}
+  .att-note input:focus{border-color:#1E3A5F;box-shadow:0 0 0 3px rgba(30,58,95,.13)}
+
+  details.att-sumcard > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    min-height:44px;cursor:pointer;user-select:none}
+  details.att-sumcard > summary::-webkit-details-marker{display:none}
+  details.att-sumcard > summary h2{margin:0;display:inline}
+  details.att-sumcard > summary .fold-hint{font-size:11px;font-weight:800;color:#1E3A5F;background:#EEF3F9;
+    border:1px solid #DCE6F0;padding:4px 10px;border-radius:999px;white-space:nowrap}
+  details.att-sumcard[open] > summary .fold-hint{background:#1E3A5F;border-color:#1E3A5F;color:#fff}
+  details.att-sumcard .fold-hint .fh-open{display:none}
+  details.att-sumcard[open] .fold-hint .fh-closed{display:none}
+  details.att-sumcard[open] .fold-hint .fh-open{display:inline}
+  .att-sumctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 6px}
+  .att-sumseg{display:inline-flex;gap:4px;padding:4px;border-radius:14px;background:rgba(214,222,232,.8)}
+  .att-sumpill{appearance:none;min-height:44px;padding:8px 14px;border:0;border-radius:11px;background:transparent;
+    color:#4C5F75;font:inherit;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+  .att-sumpill.on{background:#fff;color:#1E3A5F;box-shadow:0 1px 2px rgba(23,42,68,.16),0 1px 6px rgba(23,42,68,.06)}
+  .att-sumnote{font-size:10.5px;font-weight:700;color:#6B7C91}
+  .att-sumlist{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+  .att-sumrow{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:8px 11px;border:1px solid #E3EAF2;
+    border-radius:14px;background:#FBFCFE;min-width:0}
+  @media (min-width:760px){
+    .att-sumrow{grid-template-columns:minmax(110px,150px) minmax(0,1fr) minmax(0,1fr);align-items:center;gap:10px}
+  }
+  .att-sname{display:flex;align-items:center;gap:6px;min-width:0}
+  .att-sname b{font-size:12.5px;font-weight:800;color:#14253A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .att-smetric{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;min-width:0}
+  .att-smetric .k{flex:0 0 auto;font-size:10px;font-weight:800;color:#6B7C91}
+  .att-smetric b{font-size:13px;font-weight:850;color:#1E3A5F;font-variant-numeric:tabular-nums}
+  .att-smetric b.na{color:#94A3B8}
+  .att-smetric .d{font-size:10.5px;font-weight:700;color:#6B7C91;font-variant-numeric:tabular-nums}
+}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -1418,6 +1558,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     <button role="tab" id="tab-input" aria-selected="true" aria-controls="view-input" data-view="input">① 점수·음성 입력</button>
     <button role="tab" id="tab-stats" aria-selected="false" aria-controls="view-stats" data-view="stats">② 통계·등수</button>
     <button role="tab" id="tab-report" aria-selected="false" aria-controls="view-report" data-view="report">③ 성적표(PDF)</button>
+    <button role="tab" id="tab-attend" aria-selected="false" aria-controls="view-attend" data-view="attend">④ 출석·과제</button>
   </nav>
 
   <div class="yearbar" id="yearBar" role="group" aria-label="입력 연도 선택"></div>
@@ -1617,6 +1758,55 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     <div class="prevwrap" id="prevWrap"><div class="previn" id="repPreview"></div></div>
   </section>
 
+  <!-- ══════════ ④ 출석·과제 ══════════ -->
+  <section id="view-attend" role="tabpanel" aria-labelledby="tab-attend" hidden>
+    <div class="card att-top">
+      <div class="chead">
+        <div>
+          <h2>출석·과제 체크</h2>
+          <div class="sub">날짜와 반을 고르고 학생별 <b>출석·과제</b>를 눌러 기록합니다 · 누르면 바로 이 기기에 저장되고 구글 시트와 자동 동기화됩니다 · 이미 켜진 버튼을 다시 누르면 해제됩니다</div>
+        </div>
+      </div>
+      <div class="att-ctrl">
+        <div class="att-datebar">
+          <button class="btn small att-nav" type="button" data-act="attPrev" aria-label="이전 날">◀</button>
+          <label class="field att-datefield"><span>날짜</span><input id="attDate" type="date" aria-label="출석·과제 날짜"></label>
+          <button class="btn small att-nav" type="button" data-act="attNext" aria-label="다음 날">▶</button>
+          <button class="btn small" type="button" data-act="attToday">오늘</button>
+        </div>
+        <label class="field att-clsfld"><span>반</span><select id="attClass" aria-label="출석·과제 반 선택"></select></label>
+      </div>
+      <div class="att-recent" id="attRecent" aria-label="기록한 날짜 바로가기"></div>
+    </div>
+
+    <div class="att-kpis" id="attKpis"></div>
+
+    <div class="card att-bulkcard">
+      <div class="att-bulk" id="attBulk">
+        <button class="btn primary att-bulkbtn" type="button" data-act="attAllP">✓ 반 전체 출석</button>
+        <button class="btn primary att-bulkbtn" type="button" data-act="attAllD">✓ 반 전체 완료</button>
+        <button class="btn danger att-bulkbtn" type="button" data-act="attClear">선택 날짜 초기화</button>
+      </div>
+      <div class="sub" id="attBulkSub" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card att-listcard">
+      <div class="chead">
+        <div>
+          <h2>학생별 체크</h2>
+          <div class="sub" id="attListSub"></div>
+        </div>
+      </div>
+      <div class="att-list" id="attList"></div>
+    </div>
+
+    <details class="card att-sumcard" id="attSumCard">
+      <summary><h2>기간 요약 · 학생별 출석률·과제율</h2><span class="fold-hint"><span class="fh-closed">펼쳐 보기</span><span class="fh-open">접기</span></span></summary>
+      <div class="att-sumctl" id="attSumCtl"></div>
+      <div class="att-sumlist" id="attSumList"></div>
+    </details>
+  </section>
+
   <div class="foot">made for <b>학년별 성적 관리</b> · <span id="footCloud">데이터는 이 기기의 브라우저에만 저장됩니다</span> · <b>osaka-challenge</b> 디자인</div>
 </main>
 
@@ -1725,7 +1915,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     { id: 'g2', name: '2학년' },
     { id: 'g3', name: '3학년' }
   ];
-  const emptyGrade = (d) => ({ id: d.id, name: d.name, classes: [], rounds: [], comments: {}, classComments: {} });
+  const emptyGrade = (d) => ({ id: d.id, name: d.name, classes: [], rounds: [], comments: {}, classComments: {}, attendance: {} });
   const emptyYear = () => GRADE_DEFS.map(emptyGrade);
   const emptyState = () => ({ v: STATE_VERSION, years: { [String(DEFAULT_YEAR)]: emptyYear() } });
   let S = emptyState();
@@ -1776,6 +1966,32 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     });
     g.comments = Object.assign({}, src.comments || {});
     g.classComments = Object.assign({}, src.classComments || {});
+    // 출석·과제: attendance[YYYY-MM-DD][studentId] = { a:'P'|'L'|'A'|'M'|'', h:'D'|'P'|'N'|'', note? }
+    // 없던 payload(구버전·v3 attendance 없음)는 빈 객체로 올라온다.
+    const att = {};
+    const sids = new Set();
+    g.classes.forEach((c) => c.students.forEach((s) => sids.add(s.id)));
+    const srcAtt = src.attendance && typeof src.attendance === 'object' && !Array.isArray(src.attendance) ? src.attendance : {};
+    Object.keys(srcAtt).forEach((d) => {
+      if (!DATE_RE.test(d)) return;
+      const day = srcAtt[d];
+      if (!day || typeof day !== 'object' || Array.isArray(day)) return;
+      const out = {};
+      Object.keys(day).forEach((sid) => {
+        if (!sids.has(sid)) return;
+        const r = day[sid];
+        if (!r || typeof r !== 'object') return;
+        const rec = {
+          a: ATT_KEYS.indexOf(r.a) >= 0 ? r.a : '',
+          h: HW_KEYS.indexOf(r.h) >= 0 ? r.h : ''
+        };
+        const note = String(r.note == null ? '' : r.note).trim().slice(0, 80);
+        if (note) rec.note = note;
+        if (rec.a || rec.h || rec.note) out[sid] = rec;
+      });
+      if (Object.keys(out).length) att[d] = out;
+    });
+    g.attendance = att;
     return g;
   }
 
@@ -1866,7 +2082,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
      model helpers
   ══════════════════════════════════════════════════════════ */
   const U = { tab: 'input', gi: 0, ci: 0, rid: null, vrid: null, sci: 'all', rm: 'stu', rc: 0, rs: null, rr: null, rpFrom: null, rpTo: null,
-    pw: null, pm: null, py: null };   // 주간 설정(주 시작일) · 월간(YYYY-MM) · 연간(연도)
+    pw: null, pm: null, py: null,
+    attDate: '', attClass: 'all', attPeriod: 'month' };   // 주간 설정(주 시작일) · 월간(YYYY-MM) · 연간(연도) · ④ 출석·과제
   const gmem = {};
 
   const activeClass = () => G().classes[U.ci] || null;
@@ -1936,6 +2153,232 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (d > 0) return '<span class="diff up">▲ +' + fmt(d) + '</span>';
     if (d < 0) return '<span class="diff down">▼ −' + fmt(Math.abs(d)) + '</span>';
     return '<span class="diff same">– 0.0</span>';
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     ④ 출석·과제 — attendance[YYYY-MM-DD][studentId] = { a, h, note? }
+     a: 출석 P · 지각 L · 결석 A · 보강 M    h: 완료 D · 미완 P · 미제출 N
+  ══════════════════════════════════════════════════════════ */
+  const ATT_KEYS = ['P', 'L', 'A', 'M'];
+  const HW_KEYS = ['D', 'P', 'N'];
+  const ATT_LABEL = { P: '출석', L: '지각', A: '결석', M: '보강' };
+  const HW_LABEL = { D: '완료', P: '미완', N: '미제출' };
+  const ATT_COLOR = { P: '#1E3A5F', L: '#B45309', A: '#B42318', M: '#5B46B8' };
+  const HW_COLOR = { D: '#047857', P: '#B45309', N: '#B42318' };
+
+  const attOf = (g) => { const gg = g || G(); if (!gg.attendance || typeof gg.attendance !== 'object') gg.attendance = {}; return gg.attendance; };
+  const attDateOf = () => { if (!DATE_RE.test(String(U.attDate || ''))) U.attDate = todayISO(); return U.attDate; };
+  function attDay(dateStr, g) { const map = attOf(g); return (map[dateStr] && typeof map[dateStr] === 'object') ? map[dateStr] : null; }
+  function attRec(sid, dateStr, g) { const d = attDay(dateStr, g); return (d && d[sid]) || null; }
+  function attSet(sid, dateStr, patch) {
+    const map = attOf(G());
+    const day = (map[dateStr] && typeof map[dateStr] === 'object') ? map[dateStr] : {};
+    const cur = Object.assign({ a: '', h: '' }, day[sid] || {});
+    if ('a' in patch) cur.a = ATT_KEYS.indexOf(patch.a) >= 0 ? patch.a : '';
+    if ('h' in patch) cur.h = HW_KEYS.indexOf(patch.h) >= 0 ? patch.h : '';
+    if ('note' in patch) {
+      const n = String(patch.note == null ? '' : patch.note).trim().slice(0, 80);
+      if (n) cur.note = n; else delete cur.note;
+    }
+    if (cur.a || cur.h || cur.note) day[sid] = cur; else delete day[sid];
+    if (Object.keys(day).length) map[dateStr] = day; else delete map[dateStr];
+  }
+  function attClassList() {
+    const g = G();
+    if (U.attClass !== 'all') {
+      const c = g.classes.find((x) => x.id === U.attClass);
+      if (c) return [c];
+      U.attClass = 'all';
+    }
+    return g.classes;
+  }
+  function attStudents() {
+    const out = [];
+    attClassList().forEach((c) => c.students.forEach((s) => out.push({ s, c })));
+    return out;
+  }
+  function attScopeName() {
+    const c = G().classes.find((x) => x.id === U.attClass);
+    return c ? c.name : '전체';
+  }
+  function attDatesFor(g) {
+    const gg = g || G();
+    const map = attOf(gg), set = {};
+    const ids = new Set();
+    attClassList().forEach((c) => c.students.forEach((s) => ids.add(s.id)));
+    Object.keys(map).forEach((d) => {
+      if (!DATE_RE.test(d) || !map[d] || typeof map[d] !== 'object') return;
+      if (Object.keys(map[d]).some((sid) => ids.has(sid))) set[d] = 1;
+    });
+    return Object.keys(set).sort().reverse();
+  }
+  function attDayStats(dateStr, list) {
+    const day = attDay(dateStr) || {};
+    const a = { P: 0, L: 0, A: 0, M: 0, total: 0, rate: null };
+    const h = { D: 0, P: 0, N: 0, total: 0, rate: null };
+    (list || attStudents()).forEach((x) => {
+      const r = day[x.s.id]; if (!r) return;
+      if (ATT_KEYS.indexOf(r.a) >= 0) { a[r.a]++; a.total++; }
+      if (HW_KEYS.indexOf(r.h) >= 0) { h[r.h]++; h.total++; }
+    });
+    a.rate = a.total ? Math.round(((a.P + a.L + a.M) / a.total) * 1000) / 10 : null;
+    h.rate = h.total ? Math.round((h.D / h.total) * 1000) / 10 : null;
+    return { att: a, hw: h };
+  }
+
+  /* 성적표용: 학생 1명의 기간별 출석률·과제율 — 기록이 없으면 rate = null
+     출석률 = (출석+지각+보강) / 기록일수    과제율 = 완료 / 기록일수 */
+  function calcAttendanceStats(studentId, g, startDate, endDate) {
+    const gg = g || G();
+    const map = (gg && gg.attendance && typeof gg.attendance === 'object') ? gg.attendance : {};
+    const att = { P: 0, L: 0, A: 0, M: 0, total: 0, rate: null };
+    const hw = { D: 0, P: 0, N: 0, total: 0, rate: null };
+    Object.keys(map).forEach((d) => {
+      if (!DATE_RE.test(d)) return;
+      if (startDate && d < startDate) return;
+      if (endDate && d > endDate) return;
+      const rec = map[d] && map[d][studentId];
+      if (!rec) return;
+      if (ATT_KEYS.indexOf(rec.a) >= 0) { att[rec.a]++; att.total++; }
+      if (HW_KEYS.indexOf(rec.h) >= 0) { hw[rec.h]++; hw.total++; }
+    });
+    att.rate = att.total ? Math.round(((att.P + att.L + att.M) / att.total) * 1000) / 10 : null;
+    hw.rate = hw.total ? Math.round((hw.D / hw.total) * 1000) / 10 : null;
+    return { att, hw };
+  }
+  /* 성적표 기간: 주·월·연은 그 기간, 개인·반별은 선택한 단원 범위의 시험일이 있을 때만 그 범위, 없으면 전체 기록 */
+  function attBounds(R, per) {
+    if (per && per.start && per.end) return { start: per.start, end: per.end };
+    const ds = (R || []).map(dateOf).filter(Boolean).sort();
+    if (ds.length) return { start: ds[0], end: ds[ds.length - 1] };
+    return { start: '', end: '' };
+  }
+  const fmtRatePct = (v) => {
+    if (v == null || !isFinite(v)) return '–';
+    const r = Math.round(v * 10) / 10;
+    return (Math.abs(r - Math.round(r)) < 1e-9 ? String(Math.round(r)) : r.toFixed(1)) + '%';
+  };
+  function attStripHTML(st) {
+    const a = st.att, h = st.hw;
+    const aHTML = a.total
+      ? '<span class="val">' + fmtRatePct(a.rate) + '</span><span class="det">출 ' + a.P + ' · 지 ' + a.L + ' · 결 ' + a.A + ' · 보 ' + a.M + '</span>'
+      : '<span class="val na">—</span><span class="det">출석 기록 없음</span>';
+    const hHTML = h.total
+      ? '<span class="val">' + fmtRatePct(h.rate) + '</span><span class="det">완 ' + h.D + ' · 미완 ' + h.P + ' · 미제출 ' + h.N + '</span>'
+      : '<span class="val na">—</span><span class="det">과제 기록 없음</span>';
+    return '<div class="sh-att">' +
+      '<div class="cell"><span class="lab">출석률</span>' + aHTML + '</div>' +
+      '<div class="cell"><span class="lab">과제 수행률</span>' + hHTML + '</div></div>';
+  }
+
+  function renderAttend() {
+    const g = G();
+    const dateStr = attDateOf();
+    const dEl = $('#attDate'); if (dEl) dEl.value = dateStr;
+
+    // 반 선택
+    const clsSel = attClassList();          // 없는 반이면 'all' 로 교정
+    const list = attStudents();
+    const sel = $('#attClass');
+    if (sel) {
+      const opts = '<option value="all">전체 (' + g.classes.reduce((p, c) => p + c.students.length, 0) + '명)</option>' +
+        g.classes.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + ' (' + c.students.length + '명)</option>').join('');
+      if (sel.dataset.opts !== opts) { sel.innerHTML = opts; sel.dataset.opts = opts; }
+      sel.value = U.attClass;
+    }
+
+    // 기록한 날짜 바로가기
+    const dates = attDatesFor(g);
+    const recHost = $('#attRecent');
+    if (recHost) {
+      recHost.innerHTML = '<span class="att-rlab">기록한 날짜</span>' + (dates.length
+        ? dates.slice(0, 10).map((d) => '<button class="att-rchip' + (d === dateStr ? ' on' : '') + '" type="button" data-act="attPickDate" data-date="' + esc(d) + '" title="' + esc(d) + '" aria-pressed="' + (d === dateStr) + '">' + esc(mdOf(d)) + '<span class="att-ryr">' + esc(d.slice(2, 4)) + '</span></button>').join('')
+        : '<span class="muted" style="font-size:11px;font-weight:700">아직 기록한 날짜가 없습니다 — 아래에서 체크하면 날짜가 여기에 쌓입니다</span>') +
+        (dates.length > 10 ? '<span class="att-rmore">최근 10일 · 전체 ' + dates.length + '일</span>' : '');
+    }
+
+    // KPI
+    const st = attDayStats(dateStr, list);
+    const kpi = $('#attKpis');
+    if (kpi) {
+      const a = st.att, h = st.hw;
+      const dv = (v) => (v == null ? '–' : fmtRatePct(v).replace('%', '') + '<small>%</small>');
+      kpi.innerHTML =
+        '<div class="att-kpi att-kpi-a"><div class="k">출석률 · ' + esc(mdOf(dateStr)) + '</div>' +
+        '<div class="v">' + dv(a.rate) + '</div>' +
+        '<div class="bd"><span><i class="att-dot" style="background:' + ATT_COLOR.P + '"></i>출석 <b>' + a.P + '</b></span>' +
+        '<span><i class="att-dot" style="background:' + ATT_COLOR.L + '"></i>지각 <b>' + a.L + '</b></span>' +
+        '<span><i class="att-dot" style="background:' + ATT_COLOR.A + '"></i>결석 <b>' + a.A + '</b></span>' +
+        '<span><i class="att-dot" style="background:' + ATT_COLOR.M + '"></i>보강 <b>' + a.M + '</b></span></div>' +
+        '<div class="s">기록 ' + a.total + ' / ' + list.length + '명 · 출석률 = (출석+지각+보강) ÷ 기록</div></div>' +
+        '<div class="att-kpi att-kpi-h"><div class="k">과제 수행률 · ' + esc(mdOf(dateStr)) + '</div>' +
+        '<div class="v">' + dv(h.rate) + '</div>' +
+        '<div class="bd"><span><i class="att-dot" style="background:' + HW_COLOR.D + '"></i>완료 <b>' + h.D + '</b></span>' +
+        '<span><i class="att-dot" style="background:' + HW_COLOR.P + '"></i>미완 <b>' + h.P + '</b></span>' +
+        '<span><i class="att-dot" style="background:' + HW_COLOR.N + '"></i>미제출 <b>' + h.N + '</b></span></div>' +
+        '<div class="s">기록 ' + h.total + ' / ' + list.length + '명 · 과제율 = 완료 ÷ 기록</div></div>';
+    }
+
+    const bulkSub = $('#attBulkSub');
+    if (bulkSub) bulkSub.textContent = '「' + attScopeName() + '」 ' + list.length + '명 · ' + dateStr + ' 기준 · 반 전체 버튼은 이미 다른 값이 있는 칸을 덮어쓰기 전에 한 번 묻습니다 · 초기화는 두 번 눌러야 실행됩니다';
+
+    const listSub = $('#attListSub');
+    if (listSub) listSub.textContent = g.name + ' · ' + attScopeName() + ' · ' + list.length + '명 · ' + dateStr + ' (저장됨: 출석 ' + st.att.total + '명 · 과제 ' + st.hw.total + '명)';
+
+    // 학생별 체크
+    const host = $('#attList');
+    if (host) {
+      if (!list.length) {
+        host.innerHTML = '<div class="empty"><span class="big">👥</span>' + esc(g.name) + '에 학생이 없습니다.<br>① 점수·음성 입력 탭에서 반·학생을 먼저 등록하세요.</div>';
+      } else {
+        const day = attDay(dateStr) || {};
+        host.innerHTML = list.map(({ s, c }) => {
+          const r = day[s.id] || { a: '', h: '' };
+          const aBtn = ATT_KEYS.map((k) => '<button class="att-pill" type="button" data-att="a" data-v="' + k + '" data-sid="' + esc(s.id) + '" aria-pressed="' + (r.a === k) + '" aria-label="' + esc(s.name + ' 출석 ' + ATT_LABEL[k]) + '">' + ATT_LABEL[k] + '</button>').join('');
+          const hBtn = HW_KEYS.map((k) => '<button class="att-pill" type="button" data-att="h" data-v="' + k + '" data-sid="' + esc(s.id) + '" aria-pressed="' + (r.h === k) + '" aria-label="' + esc(s.name + ' 과제 ' + HW_LABEL[k]) + '">' + HW_LABEL[k] + '</button>').join('');
+          return '<div class="att-row" data-sid="' + esc(s.id) + '">' +
+            '<div class="att-who"><b>' + esc(s.name) + '</b><span class="att-badge">' + esc(c.name) + '</span></div>' +
+            '<div class="att-grp" data-att="a" role="group" aria-label="' + esc(s.name + ' 출석') + '"><span class="att-glab">출석</span><div class="att-pills">' + aBtn + '</div></div>' +
+            '<div class="att-grp" data-att="h" role="group" aria-label="' + esc(s.name + ' 과제') + '"><span class="att-glab">과제</span><div class="att-pills">' + hBtn + '</div></div>' +
+            '<div class="att-note"><input type="text" maxlength="40" data-note="' + esc(s.id) + '" value="' + esc(r.note || '') + '" placeholder="메모(선택)" aria-label="' + esc(s.name + ' 메모') + '"></div>' +
+            '</div>';
+        }).join('');
+      }
+    }
+
+    // 기간 요약 (이번 달 / 전체)
+    if (U.attPeriod !== 'all') U.attPeriod = 'month';
+    const month = dateStr.slice(0, 7);
+    const mm = monthMeta(month);
+    const start = U.attPeriod === 'month' ? mm.start : '';
+    const end = U.attPeriod === 'month' ? mm.end : '';
+    const ctl = $('#attSumCtl');
+    if (ctl) {
+      ctl.innerHTML = '<div class="att-sumseg" role="group" aria-label="요약 기간">' +
+        '<button type="button" class="att-sumpill' + (U.attPeriod === 'month' ? ' on' : '') + '" data-act="attPeriod" data-p="month" aria-pressed="' + (U.attPeriod === 'month') + '">이번 달 (' + mm.month + '월)</button>' +
+        '<button type="button" class="att-sumpill' + (U.attPeriod === 'all' ? ' on' : '') + '" data-act="attPeriod" data-p="all" aria-pressed="' + (U.attPeriod === 'all') + '">전체</button></div>' +
+        '<span class="att-sumnote">' + (U.attPeriod === 'month' ? esc(month) + ' 기록 기준' : '이 학년 전체 기록 날짜 기준') + ' · 출석률=(출+지+보)÷기록일 · 과제율=완÷기록일</span>';
+    }
+    const sumList = $('#attSumList');
+    if (sumList) {
+      if (!list.length) {
+        sumList.innerHTML = '<div class="empty">표시할 학생이 없습니다.</div>';
+      } else {
+        let anyRec = false;
+        const rows = list.map(({ s, c }) => {
+          const q = calcAttendanceStats(s.id, g, start, end);
+          if (q.att.total || q.hw.total) anyRec = true;
+          return '<div class="att-sumrow" data-sid="' + esc(s.id) + '"><div class="att-sname"><b>' + esc(s.name) + '</b><span class="att-badge">' + esc(c.name) + '</span></div>' +
+            '<div class="att-smetric"><span class="k">출석률</span>' + (q.att.total
+              ? '<b>' + fmtRatePct(q.att.rate) + '</b><span class="d">출 ' + q.att.P + ' · 지 ' + q.att.L + ' · 결 ' + q.att.A + ' · 보 ' + q.att.M + '</span>'
+              : '<b class="na">–</b><span class="d">기록 없음</span>') + '</div>' +
+            '<div class="att-smetric"><span class="k">과제율</span>' + (q.hw.total
+              ? '<b>' + fmtRatePct(q.hw.rate) + '</b><span class="d">완 ' + q.hw.D + ' · 미완 ' + q.hw.P + ' · 미제출 ' + q.hw.N + '</span>'
+              : '<b class="na">–</b><span class="d">기록 없음</span>') + '</div></div>';
+        }).join('');
+        sumList.innerHTML = rows + (anyRec ? '' : '<div class="muted" style="font-size:11px;font-weight:700;padding:4px 2px">선택한 기간에는 아직 기록이 없습니다.</div>');
+      }
+    }
   }
 
   /* ── ③ 성적표 단원 범위 ──
@@ -2124,7 +2567,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       let set = emptyYear();
       if (mode.value === 'copy') {
         set = grades().map((g) => ({
-          id: g.id, name: g.name, rounds: [], comments: {}, classComments: {},
+          id: g.id, name: g.name, rounds: [], comments: {}, classComments: {}, attendance: {},
           classes: (g.classes || []).map((c) => ({
             id: uid(), name: c.name,
             students: (c.students || []).map((s) => ({ id: uid(), name: s.name, scores: {} }))
@@ -2149,6 +2592,17 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       grades().forEach((g) => g.classes.forEach((c) => c.students.forEach((s) => { s.scores = {}; })));
     } else if (scope === 'year-all') {
       S.years[yKey(yr)] = emptyYear();
+    } else if (scope === 'att-year') {
+      grades().forEach((g) => { g.attendance = {}; });
+    } else if (scope === 'att-class') {
+      const gg = grades()[U.gi], cc = gg && gg.classes[U.ci];
+      if (cc && gg.attendance) {
+        const ids = new Set(cc.students.map((s) => s.id));
+        Object.keys(gg.attendance).forEach((d) => {
+          Object.keys(gg.attendance[d]).forEach((sid) => { if (ids.has(sid)) delete gg.attendance[d][sid]; });
+          if (!Object.keys(gg.attendance[d]).length) delete gg.attendance[d];
+        });
+      }
     } else if (scope === 'class-scores') {
       const c = grades()[U.gi].classes[U.ci];
       if (c) c.students.forEach((s) => { s.scores = {}; });
@@ -2171,8 +2625,10 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const yr = Number(CY);
     const ys = yearList();
     let opts = '<option value="year-scores">' + yr + '년 점수만 지우기 (반·학생·회차 유지)</option>' +
-      '<option value="year-all">' + yr + '년 전체 비우기 (명단·회차까지)</option>';
-    if (c) opts += '<option value="class-scores">「' + esc(c.name) + '」 점수만 지우기 (' + c.students.length + '명)</option>';
+      '<option value="year-all">' + yr + '년 전체 비우기 (명단·회차까지)</option>' +
+      '<option value="att-year">' + yr + '년 출석·과제 기록만 지우기 (점수·명단 유지)</option>';
+    if (c) opts += '<option value="class-scores">「' + esc(c.name) + '」 점수만 지우기 (' + c.students.length + '명)</option>' +
+      '<option value="att-class">「' + esc(c.name) + '」 출석·과제 기록만 지우기 (' + c.students.length + '명)</option>';
     if (r) opts += '<option value="round-scores">「' + esc(r.name) + '」 점수만 지우기 (' + yr + '년 전체 반)</option>';
     if (ys.length > 1) opts += '<option value="year-remove">' + yr + '년을 목록에서 삭제 (다른 연도 유지)</option>';
     const { root, close } = mountModal(
@@ -3524,6 +3980,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function personalSheet(ci, s, per) {
     const c = G().classes[ci];
     const R = per ? per.rounds : rpRange();
+    const attB = attBounds(R, per);
+    const attSt = calcAttendanceStats(s.id, G(), attB.start, attB.end);
     const rowsAll = R.map((r) => {
       const d = computeRound(r.id);
       return { r, d, m: d.byStudent[s.id] || null };
@@ -3615,6 +4073,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '<small>' + (recent ? ' / ' + recent.m.nc + '명' : '') + '</small></div>' +
       '<div class="s">' + recentSub + '</div></div>' +
       '</div>' +
+      attStripHTML(attSt) +
 
       '<div class="sh-h"><h3>회차별 성적</h3><span>' + headSub + '</span></div>' +
       '<table class="sht"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:13%">' +
@@ -3650,6 +4109,16 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function classSheet(ci, rid) {
     const c = G().classes[ci];
     const R = rpRange();
+    const attB = attBounds(R, null);
+    const attCell = (v) => (v == null ? '–' : fmtRatePct(v));
+    let cAttOk = 0, cAttN = 0, cHwOk = 0, cHwN = 0;
+    c.students.forEach((s) => {
+      const q = calcAttendanceStats(s.id, G(), attB.start, attB.end);
+      cAttOk += q.att.P + q.att.L + q.att.M; cAttN += q.att.total;
+      cHwOk += q.hw.D; cHwN += q.hw.total;
+    });
+    const cAttRate = cAttN ? Math.round((cAttOk / cAttN) * 1000) / 10 : null;
+    const cHwRate = cHwN ? Math.round((cHwOk / cHwN) * 1000) / 10 : null;
     const r = roundById(rid);
     const d = computeRound(rid);
     const list = c.students.map((s) => ({ s, m: d.byStudent[s.id] || null }))
@@ -3662,12 +4131,14 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const comment = (G().classComments[c.id + '|' + rid] || '').trim();
 
     const resultRows = list.map((x) => {
-      if (!x.m) return '<tr><td class="num">–</td><td class="nm">' + esc(x.s.name) + '</td><td class="num">–</td><td class="big">미응시</td><td class="num">–</td><td class="num">–</td></tr>';
+      const q = calcAttendanceStats(x.s.id, G(), attB.start, attB.end);
+      const ac = '<td class="num sh-attc">' + attCell(q.att.rate) + '</td><td class="num sh-attc">' + attCell(q.hw.rate) + '</td>';
+      if (!x.m) return '<tr><td class="num">–</td><td class="nm">' + esc(x.s.name) + '</td><td class="num">–</td><td class="big">미응시</td><td class="num">–</td><td class="num">–</td>' + ac + '</tr>';
       const diff = diffOf(x.s, rid, x.m.v);
       const dtxt = diff == null ? '–' : diff > 0 ? '▲ +' + fmt(diff) : diff < 0 ? '▼ −' + fmt(Math.abs(diff)) : '– 0.0';
       return '<tr><td class="num">' + (x.m.rankClass) + '</td><td class="nm">' + esc(x.s.name) + '</td>' +
         '<td class="num">' + x.m.correct + ' / ' + r.total + '</td><td class="big">' + fmt(x.m.v) + '</td>' +
-        '<td class="num">' + x.m.rankAll + ' / ' + x.m.na + '</td><td class="num">' + dtxt + '</td></tr>';
+        '<td class="num">' + x.m.rankAll + ' / ' + x.m.na + '</td><td class="num">' + dtxt + '</td>' + ac + '</tr>';
     }).join('');
 
     const matrixHead = '<tr><th style="width:22%">이름</th>' + R.map((rr) => '<th>' + esc(rr.name) + '</th>').join('') + '<th>범위 평균</th></tr>';
@@ -3716,11 +4187,13 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '</div>' +
 
       '<div class="sh-h"><h3>' + esc(r ? r.name : '') + ' 결과</h3><span>반 등수 기준 정렬 · 동점은 같은 등수</span></div>' +
-      '<table class="sht"><thead><tr><th style="width:13%">반 등수</th><th style="width:25%">이름</th><th style="width:19%">맞은 개수</th>' +
-      '<th style="width:13%">점수</th><th style="width:17%">학년 등수</th><th style="width:17%">직전 대비</th></tr></thead>' +
+      '<table class="sht"><thead><tr><th style="width:10%">반 등수</th><th style="width:21%">이름</th><th style="width:14%">맞은 개수</th>' +
+      '<th style="width:11%">점수</th><th style="width:13%">학년 등수</th><th style="width:11%">직전 대비</th>' +
+      '<th style="width:10%">출석률</th><th style="width:10%">과제율</th></tr></thead>' +
       '<tbody>' + resultRows + '</tbody>' +
       '<tfoot><tr><td colspan="2" class="nm">반 평균 / 학년 평균</td><td class="num">' + fmt(avg) + '점 (응시 ' + taken.length + '명)</td>' +
-      '<td class="num">' + fmt(allAvg) + '점</td><td colspan="2" class="num">학년 응시 ' + d.na + '명</td></tr></tfoot></table>' +
+      '<td class="num">' + fmt(allAvg) + '점</td><td colspan="2" class="num">학년 응시 ' + d.na + '명</td>' +
+      '<td class="num sh-attc">' + attCell(cAttRate) + '</td><td class="num sh-attc">' + attCell(cHwRate) + '</td></tr></tfoot></table>' +
 
       '<div class="sh-h"><h3>회차별 점수 일람</h3><span>' + esc(rpLabel()) + ' · 단원별 점수 · 평균</span></div>' +
       '<table class="sht"><thead>' + matrixHead + '</thead><tbody>' + matrixBody + '</tbody>' + matrixFoot + '</table>' +
@@ -4185,7 +4658,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         S = normalize(o);
         pinYear();
         Object.keys(gmem).forEach((k) => { delete gmem[k]; });
-        U.gi = 0; U.ci = 0; U.rs = null; U.rc = 0; U.rid = G().rounds[0] ? G().rounds[0].id : null; U.vrid = U.rid; U.rr = U.rid; U.sci = 'all'; U.rpFrom = null; U.rpTo = null; U.pw = null; U.pm = null; U.py = null;
+        U.gi = 0; U.ci = 0; U.rs = null; U.rc = 0; U.rid = G().rounds[0] ? G().rounds[0].id : null; U.vrid = U.rid; U.rr = U.rid; U.sci = 'all'; U.rpFrom = null; U.rpTo = null; U.pw = null; U.pm = null; U.py = null; U.attClass = 'all'; U.attPeriod = 'month';
         save(); render();
         const stuAll = grades().reduce((p, g) => p + g.classes.reduce((q, c) => q + c.students.length, 0), 0);
         toast('백업을 불러왔습니다 · ' + yearList().length + '개 연도 · ' + CY + '년 3개 학년 · ' + stuAll + '명 · ' + G().name + ' ' + G().rounds.length + '회차', 'ok');
@@ -4594,12 +5067,15 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     $('#tab-input').setAttribute('aria-selected', U.tab === 'input');
     $('#tab-stats').setAttribute('aria-selected', U.tab === 'stats');
     $('#tab-report').setAttribute('aria-selected', U.tab === 'report');
+    $('#tab-attend').setAttribute('aria-selected', U.tab === 'attend');
     $('#view-input').hidden = U.tab !== 'input';
     $('#view-stats').hidden = U.tab !== 'stats';
     $('#view-report').hidden = U.tab !== 'report';
+    $('#view-attend').hidden = U.tab !== 'attend';
     renderHero();
     if (U.tab === 'input') renderInput();
     else if (U.tab === 'stats') renderStats();
+    else if (U.tab === 'attend') renderAttend();
     else renderReport();
   }
 
@@ -4671,6 +5147,53 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       if (act === 'pinSet') { openPinSet(); return; }
       if (act === 'pinLockNow') { lockNow(); return; }
       if (act === 'pinManage') { openPinManage(); return; }
+      if (act === 'attPrev' || act === 'attNext') { U.attDate = addDays(attDateOf(), act === 'attPrev' ? -1 : 1); renderAttend(); return; }
+      if (act === 'attToday') { U.attDate = todayISO(); renderAttend(); return; }
+      if (act === 'attPickDate') { if (DATE_RE.test(String(el.dataset.date || ''))) { U.attDate = el.dataset.date; renderAttend(); } return; }
+      if (act === 'attPeriod') { U.attPeriod = el.dataset.p === 'all' ? 'all' : 'month'; renderAttend(); return; }
+      if (act === 'attAllP' || act === 'attAllD') {
+        const kind = act === 'attAllP' ? 'a' : 'h', val = act === 'attAllP' ? 'P' : 'D';
+        const list = attStudents(), dateStr = attDateOf(), day = attDay(dateStr) || {};
+        if (!list.length) return;
+        const diff = list.filter((x) => day[x.s.id] && day[x.s.id][kind] && day[x.s.id][kind] !== val).length;
+        if (diff && !armConfirm(el, '⚠️ ' + diff + '명 덮어쓰기')) return;
+        list.forEach((x) => { const patch = {}; patch[kind] = val; attSet(x.s.id, dateStr, patch); });
+        save(); renderAttend();
+        toast('「' + attScopeName() + '」 ' + list.length + '명 ' + (kind === 'a' ? '출석' : '과제 완료') + '로 채웠습니다 · ' + dateStr, 'ok');
+        return;
+      }
+      if (act === 'attClear') {
+        const list = attStudents(), dateStr = attDateOf(), day = attDay(dateStr);
+        if (!list.length) return;
+        const has = day && list.some((x) => day[x.s.id]);
+        if (!has) { toast('선택한 날짜에 초기화할 기록이 없습니다.', 'err'); return; }
+        if (!armConfirm(el, '⚠️ 한 번 더 누르면 초기화')) return;
+        const map = attOf(G());
+        list.forEach((x) => { if (map[dateStr]) delete map[dateStr][x.s.id]; });
+        if (map[dateStr] && !Object.keys(map[dateStr]).length) delete map[dateStr];
+        save(); renderAttend();
+        toast('「' + attScopeName() + '」 ' + dateStr + ' 기록을 초기화했습니다.', 'ok');
+        return;
+      }
+    });
+
+    // ④ 출석·과제 — 상태 버튼 토글(이미 켜진 값을 다시 누르면 해제) · 메모 · 날짜/반 선택
+    document.addEventListener('click', (e) => {
+      const pill = e.target.closest('.att-pill');
+      if (!pill || pill.closest('#modalRoot')) return;
+      const sid = pill.dataset.sid, kind = pill.dataset.att, v = pill.dataset.v;
+      if (ATT_KEYS.indexOf(v) < 0 && HW_KEYS.indexOf(v) < 0) return;
+      const cur = attRec(sid, attDateOf()) || { a: '', h: '' };
+      const patch = {}; patch[kind] = cur[kind] === v ? '' : v;
+      attSet(sid, attDateOf(), patch);
+      save(); renderAttend();
+    });
+    document.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t && t.dataset && t.dataset.note) {
+        attSet(t.dataset.note, attDateOf(), { note: t.value });
+        save();
+      }
     });
 
     // class / round headers
@@ -4814,6 +5337,13 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       openSyncSettings();
     });
 
+    const attDateEl = $('#attDate');
+    if (attDateEl) attDateEl.addEventListener('change', () => {
+      if (DATE_RE.test(String(attDateEl.value || ''))) { U.attDate = attDateEl.value; renderAttend(); }
+    });
+    const attClsEl = $('#attClass');
+    if (attClsEl) attClsEl.addEventListener('change', () => { U.attClass = attClsEl.value || 'all'; renderAttend(); });
+
     // resize
     let rt = null;
     window.addEventListener('resize', () => {
@@ -4877,6 +5407,9 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       weekMeta,
       dateOf,
       personalSheet,
+      calcAttendanceStats,
+      attDayStats,
+      renderAttend,
       fitBarLabels,
       fitSheet,
       printSheets,
