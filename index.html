@@ -1516,6 +1516,45 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   .att-smetric .d{font-size:10.5px;font-weight:700;color:#6B7C91;font-variant-numeric:tabular-nums}
 }
 </style>
+<style id="gb-round-order-css">
+/* 회차 순서 이동(↑/↓) · 자동 정렬(단원명순·날짜순) — 회차 관리 모달
+   시안 B(#1E3A5F) · 터치 44px · 가로 스크롤 0 · 화면(@media screen) 전용(인쇄 영향 없음) */
+@media screen {
+  .modal-card.rmanage { max-width: min(460px, 100%) }
+  .modal:focus { outline: none }
+  .rord-sort { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 2px 0 6px }
+  .rord-sbtn { appearance: none; min-height: 44px; padding: 6px 4px; border: 1.5px solid #D5DFEA; border-radius: 12px;
+    background: #fff; color: #33475E; font: inherit; font-size: 12px; font-weight: 800; letter-spacing: -.02em; cursor: pointer;
+    line-height: 1.15; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; white-space: nowrap }
+  .rord-sbtn span { font-size: 9.5px; font-weight: 800; color: #6B7C91 }
+  .rord-sbtn:hover { background: #F5F8FB; border-color: #C2D1E0 }
+  .rord-sbtn.on { background: #1E3A5F; border-color: #1E3A5F; color: #fff; box-shadow: 0 4px 12px rgba(30, 58, 95, .22) }
+  .rord-sbtn.on span { color: #DBE7F4 }
+  .rord-note { font-size: 10.5px; font-weight: 700; color: #6B7C91; margin: 0 0 10px 2px; line-height: 1.45 }
+  .rord-list { display: flex; flex-direction: column; gap: 8px }
+  .rord-item { border: 1px solid #DCE4ED; border-radius: 16px; padding: 10px 11px; background: #FBFCFE; min-width: 0 }
+  .rord-head { display: flex; align-items: flex-start; gap: 8px; min-width: 0 }
+  .rord-no { flex: 0 0 auto; min-width: 24px; height: 24px; padding: 0 6px; border-radius: 999px; background: #E8EFF6; color: #1E3A5F;
+    font-size: 11px; font-weight: 850; display: inline-flex; align-items: center; justify-content: center; font-variant-numeric: tabular-nums; margin-top: 1px }
+  .rord-name { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 800; color: #14253A; letter-spacing: -.02em;
+    overflow-wrap: anywhere; line-height: 1.35; padding-top: 2px }
+  .rord-mv { flex: 0 0 auto; display: flex; gap: 5px }
+  .rord-btn { appearance: none; width: 44px; height: 44px; border: 1.5px solid #D5DFEA; border-radius: 12px; background: #fff;
+    color: #1E3A5F; font: inherit; font-size: 17px; font-weight: 800; line-height: 1; cursor: pointer; display: inline-flex;
+    align-items: center; justify-content: center; padding: 0 }
+  .rord-btn:hover:not(:disabled) { background: #EEF3F9; border-color: #B9CBDE }
+  .rord-btn:active:not(:disabled) { transform: scale(.96) }
+  .rord-btn:disabled { opacity: .34; cursor: default; color: #93A4B8; border-color: #E3EAF2; background: #F5F7FA }
+  .rord-meta { font-size: 10.5px; font-weight: 700; color: #6B7C91; margin: 4px 0 8px 32px; line-height: 1.45 }
+  .rord-foot { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0 }
+  .rord-foot .dtin { flex: 1 1 150px; width: auto; min-width: 0; min-height: 44px; font-size: 13px; padding: 8px 10px; background: #fff }
+  .rord-foot .btn { flex: 0 0 auto; min-height: 44px; margin: 0 }
+  @media (max-width: 370px) {
+    .rord-sbtn { font-size: 11px }
+    .rord-meta { margin-left: 0 }
+  }
+}
+</style>
 </head>
 <body>
 <header class="hero">
@@ -3148,32 +3187,139 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     });
   }
 
-  function openRoundManage() {
+  /* 회차 순서 — ↑/↓ 수동 이동 · 단원명순·날짜순 자동 정렬.
+     회차를 참조하는 값(학생 scores[roundId], 반별 코멘트 classId|roundId, U.rid/rpFrom/rpTo)은
+     모두 회차 id 기반이라 G().rounds 배열 순서만 바꾸면 점수·시험일·문항수는 그대로 보존된다. */
+  function sortedRounds(mode) {
+    const g = G();
+    const idx = {};
+    g.rounds.forEach((r, i) => { idx[r.id] = i; });
+    const byIdx = (a, b) => idx[a.id] - idx[b.id];
+    if (mode === 'name') {
+      // 자연 정렬: '6. 태양계' < '10. 은하'
+      return g.rounds.slice().sort((a, b) =>
+        String(a.name || '').localeCompare(String(b.name || ''), 'ko', { numeric: true }) || byIdx(a, b));
+    }
+    const desc = mode === 'dateDesc';
+    return g.rounds.slice().sort((a, b) => {
+      const da = dateOf(a), db = dateOf(b);
+      if (da && db) {
+        if (da !== db) return desc ? (da < db ? 1 : -1) : (da < db ? -1 : 1);
+        return byIdx(a, b);          // 같은 시험일은 기존 순서 유지
+      }
+      if (da) return -1;             // 시험일이 있는 회차가 앞으로
+      if (db) return 1;
+      return byIdx(a, b);            // 둘 다 시험일이 없으면 기존 순서 유지
+    });
+  }
+  function roundSortModeNow() {
+    const g = G();
+    if (g.rounds.length < 2) return '';
+    const ids = g.rounds.map((r) => r.id).join('|');
+    const modes = ['name', 'dateAsc', 'dateDesc'];
+    for (let i = 0; i < modes.length; i++) {
+      if (sortedRounds(modes[i]).map((r) => r.id).join('|') === ids) return modes[i];
+    }
+    return '';
+  }
+  function applyRoundSort(mode) {
+    const g = G();
+    const next = sortedRounds(mode);
+    const before = g.rounds.map((r) => r.id).join('|');
+    const after = next.map((r) => r.id).join('|');
+    if (after === before) {
+      toast(mode === 'name' ? '이미 단원명순입니다.' : (mode === 'dateDesc' ? '이미 날짜 최신순입니다.' : '이미 날짜 오래된 순입니다.'), 'ok');
+      return false;
+    }
+    g.rounds = next;
+    save(); render();
+    toast(mode === 'name' ? '단원명순으로 정렬했습니다.' : (mode === 'dateDesc' ? '시험일 최신순으로 정렬했습니다.' : '시험일 오래된 순으로 정렬했습니다.'), 'ok');
+    return true;
+  }
+  function moveRoundBy(rid, dir) {
+    const g = G();
+    const i = g.rounds.findIndex((r) => r.id === rid);
+    const j = i + dir;
+    if (i < 0 || j < 0 || j >= g.rounds.length) return false;
+    const t = g.rounds[i]; g.rounds[i] = g.rounds[j]; g.rounds[j] = t;
+    save(); render();
+    return true;
+  }
+
+  function openRoundManage(focusSel) {
+    if (typeof focusSel !== 'string') focusSel = '';   // 클릭 이벤트 객체가 들어와도 안전하게
     const root = $('#modalRoot');
     if (!G().rounds.length) { toast('회차가 없습니다.', 'err'); return; }
-    root.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-label="회차 관리"><div class="modal-card">' +
-      '<h3>' + esc(G().name) + ' 회차 관리</h3><div class="modal-sub">시험일을 바꾸면 주간·월간·연간 성적표에 바로 반영됩니다. 이름·문항수 수정은 <b>수정</b> 버튼을 누르세요.</div>' +
-      '<div class="roundbar" style="padding-top:0;flex-direction:column;gap:6px;overflow:visible">' +
-      G().rounds.map((r) => {
-        const st = computeRound(r.id);
-        return '<div class="row" style="justify-content:space-between;gap:8px;border:1px solid #E2E8F0;border-radius:11px;padding:8px 10px">' +
-          '<div style="min-width:104px;flex:1 1 116px"><b style="font-size:12.5px">' + esc(r.name) + '</b>' +
-          '<div class="muted" style="font-size:10.5px;font-weight:700">총 ' + r.total + '문항 · 응시 ' + st.na + '명 · 평균 ' + fmt(st.avgAll) + '</div></div>' +
-          '<div class="row" style="gap:5px;justify-content:flex-end">' +
-          '<input class="dtin" type="date" data-rid="' + esc(r.id) + '" value="' + dateOf(r) + '" aria-label="' + esc(r.name + ' 시험일') + '">' +
-          '<button class="btn small" data-act="editRound" data-rid="' + esc(r.id) + '" type="button">수정</button></div></div>';
-      }).join('') + '</div>' +
+    const rounds = G().rounds, last = rounds.length - 1;
+    const active = roundSortModeNow();
+    const sbtn = (mode, label, sub) =>
+      '<button class="rord-sbtn' + (active === mode ? ' on' : '') + '" type="button" data-act="sortRound" data-mode="' + mode + '" aria-pressed="' + (active === mode) + '">' +
+      label + (sub ? '<span>' + sub + '</span>' : '') + '</button>';
+    const items = rounds.map((r, i) => {
+      const st = computeRound(r.id);
+      const nm = esc(r.name);
+      return '<div class="rord-item">' +
+        '<div class="rord-head">' +
+          '<span class="rord-no" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<b class="rord-name">' + nm + '</b>' +
+          '<div class="rord-mv">' +
+            '<button class="rord-btn" type="button" data-act="moveRound" data-dir="-1" data-rid="' + esc(r.id) + '" aria-label="' + nm + ' 위로 이동"' + (i === 0 ? ' disabled' : '') + '>↑</button>' +
+            '<button class="rord-btn" type="button" data-act="moveRound" data-dir="1" data-rid="' + esc(r.id) + '" aria-label="' + nm + ' 아래로 이동"' + (i === last ? ' disabled' : '') + '>↓</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rord-meta">총 ' + r.total + '문항 · 응시 ' + st.na + '명 · 평균 ' + fmt(st.avgAll) + ' · 시험일 ' + (dateOf(r) || '미지정') + '</div>' +
+        '<div class="rord-foot">' +
+          '<input class="dtin" type="date" data-rid="' + esc(r.id) + '" value="' + dateOf(r) + '" aria-label="' + nm + ' 시험일">' +
+          '<button class="btn small" data-act="editRound" data-rid="' + esc(r.id) + '" type="button">수정</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    root.innerHTML = '<div class="modal" role="dialog" aria-modal="true" aria-label="회차 관리"><div class="modal-card rmanage">' +
+      '<h3>' + esc(G().name) + ' 회차 관리</h3>' +
+      '<div class="modal-sub">↑ ↓ 로 회차 순서를 바꾸거나 단원명·시험일 기준으로 정렬하세요. 바꾼 순서는 입력표·통계·성적표·단원 범위에 바로 반영되고 저장됩니다. 이름·문항수 수정은 <b>수정</b> 버튼을 누르세요.</div>' +
+      '<div class="rord-sort" role="group" aria-label="회차 자동 정렬">' +
+        sbtn('name', '단원명순', '가나다·숫자') +
+        sbtn('dateAsc', '날짜순', '오래된 순') +
+        sbtn('dateDesc', '날짜순', '최신순') +
+      '</div>' +
+      '<div class="rord-note">시험일이 없는 회차는 날짜순에서 맨 뒤로 갑니다.</div>' +
+      '<div class="rord-list">' + items + '</div>' +
       '<div class="modal-btns" style="margin-top:12px"><button class="btn" data-act="closeModal" type="button">닫기</button></div>' +
       '</div></div>';
     const modal = root.querySelector('.modal');
     const close = () => { root.innerHTML = ''; render(); };
     modal.addEventListener('click', (e) => {
-      if (e.target === modal) close();
+      if (e.target === modal) { close(); return; }
       const b = e.target.closest('[data-act]');
       if (!b) return;
-      if (b.dataset.act === 'closeModal') close();
-      if (b.dataset.act === 'editRound') { root.innerHTML = ''; openRoundEdit(b.dataset.rid); }
+      const act = b.dataset.act;
+      if (act === 'closeModal') { close(); return; }
+      if (act === 'editRound') { root.innerHTML = ''; openRoundEdit(b.dataset.rid); return; }
+      if (act === 'moveRound') {
+        const dir = b.dataset.dir, rid = b.dataset.rid;
+        if (moveRoundBy(rid, Number(dir))) {
+          openRoundManage('[data-act="moveRound"][data-rid="' + rid + '"][data-dir="' + dir + '"]');
+        }
+        return;
+      }
+      if (act === 'sortRound') {
+        applyRoundSort(b.dataset.mode);
+        openRoundManage('[data-act="sortRound"][data-mode="' + b.dataset.mode + '"]');
+        return;
+      }
     });
+    modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); close(); } });
+    if (focusSel) {
+      let f = root.querySelector(focusSel);
+      if (!f || f.disabled) {
+        const m = focusSel.match(/data-rid="([^"]+)"/);
+        f = m ? root.querySelector('[data-act="moveRound"][data-rid="' + m[1] + '"]:not([disabled])') : null;
+      }
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) { } }
+    } else {
+      modal.setAttribute('tabindex', '-1');
+      try { modal.focus({ preventScroll: true }); } catch (e) { }
+    }
   }
 
   function armConfirm(btn, label) {
@@ -5200,7 +5346,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     $('#btnClassAdd').addEventListener('click', openClassAdd);
     $('#btnRoundAdd').addEventListener('click', openRoundAdd);
     const btnRoundManage = $('#btnRoundManage');
-    if (btnRoundManage) btnRoundManage.addEventListener('click', openRoundManage);
+    if (btnRoundManage) btnRoundManage.addEventListener('click', () => openRoundManage());
 
     // students
     $('#btnStuAdd').addEventListener('click', () => {
