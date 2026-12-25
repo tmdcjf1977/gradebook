@@ -844,6 +844,160 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   #printArea .sh-att .cell{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .sheet[data-kind="class"] table.sht td.sh-attc{font-weight:800;color:#1E3A8A}
 
+  /* ───────── [Phase 0] 등수표 배지 겹침 수정 — 배지가 이름 칸 안에서 줄바꿈 ───────── */
+  table.rank td.name{white-space:normal;line-height:1.32;overflow-wrap:anywhere}
+  table.rank td.name .first-pill,table.rank td.name .rb{display:inline-block;white-space:nowrap;margin-left:4px;vertical-align:middle}
+  table.rank td.name .gap-tag{display:block;margin-top:2px}
+  @media (max-width:620px){ table.rank{min-width:560px} }   /* 좁은 화면: 등수표는 카드 안에서 가로 스크롤(열·점수 잘림 방지) */
+  .syncbar .sb-dot.warn{background:#CA8A04}
+
+  /* ───────── [Phase 1] 개인 성적표 1쪽 — KPI 6칸 · 한줄 요약 · 강약 칩 · 분포 히스토그램 ───────── */
+  .sheet[data-kind="personal"] .sh-kpis.sh-kpi6{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  .sheet[data-kind="personal"] .sh-kpi6 .sh-kpi{min-height:72px;padding:7px 9px}
+  .sheet[data-kind="personal"] .sh-kpi6 .sh-kpi .k{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet[data-kind="personal"] .sh-kpi6 .sh-kpi .v{font-size:18px;letter-spacing:-.04em}
+  .sheet[data-kind="personal"] .sh-kpi6 .sh-kpi .v small{font-size:9.5px}
+  .sheet[data-kind="personal"] .sh-kpi6 .sh-kpi .s{font-size:8.5px}
+  .sh-summary{display:flex;align-items:flex-start;gap:7px;margin-top:8px;padding:6px 10px;border-radius:9px;background:#F0F7FF;
+    border:1px solid #DBEAFE;font-size:10.5px;font-weight:700;color:#1E3A8A;line-height:1.5}
+  .sh-summary .lb{flex:0 0 auto;font-size:9px;font-weight:900;letter-spacing:.02em;color:#fff;background:#1E3A8A;border-radius:4px;padding:1px 6px;margin-top:1px}
+  .sh-chips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:7px}
+  .sh-chip-lb{flex:0 0 auto;font-size:9px;font-weight:900;color:#475569;letter-spacing:.02em}
+  .sh-chip{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;padding:2px 8px;border-radius:999px;
+    border:1px solid #D5DFEA;background:#F8FAFC;color:#334155;white-space:nowrap}
+  .sh-chip em{font-style:normal;font-size:8.5px;font-weight:800;opacity:.85}
+  .sh-chip.up{background:#ECFDF5;border-color:#A7F3D0;color:#047857}
+  .sh-chip.down{background:#FEF2F2;border-color:#FECACA;color:#B91C1C}
+  .sh-chip.none{color:#94A3B8;font-weight:700}
+  .sh-hist{display:flex;align-items:flex-end;gap:4px;height:56px;padding:0 2px;border-bottom:1.5px solid #CBD5E1;margin-top:5px}
+  .sh-hist .hb{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+  .sh-hist .hb em{font-style:normal;font-size:7.5px;font-weight:800;color:#64748B;line-height:1.1;margin-bottom:1px}
+  .sh-hist .hb i{display:block;width:100%;max-width:46px;background:#CBD5E1;border-radius:2px 2px 0 0;min-height:1px}
+  .sh-hist .hb.me i{background:#2563EB}
+  .sh-hist .hb.me em{color:#1D4ED8}
+  .sh-hist-labels{display:flex;gap:4px;padding:2px 2px 0}
+  .sh-hist-labels span{flex:1 1 0;min-width:0;text-align:center;font-size:7.5px;color:#64748B;font-weight:700;white-space:nowrap}
+  .sheet[data-kind="personal"].pcompact .sh-kpi6 .sh-kpi{min-height:56px;padding:5px 7px}
+  .sheet[data-kind="personal"].pcompact .sh-kpi6 .sh-kpi .v{font-size:15.5px}
+  .sheet[data-kind="personal"].pcompact .sh-summary{margin-top:6px;padding:5px 9px;font-size:9.5px}
+  .sheet[data-kind="personal"].pcompact .sh-hist{height:40px}
+  .sheet[data-kind="personal"].pxs .sh-kpi6 .sh-kpi{min-height:46px;padding:4px 6px}
+  .sheet[data-kind="personal"].pxs .sh-kpi6 .sh-kpi .k{font-size:8px}
+  .sheet[data-kind="personal"].pxs .sh-kpi6 .sh-kpi .v{font-size:13.5px}
+  .sheet[data-kind="personal"].pxs .sh-kpi6 .sh-kpi .s{font-size:7.5px}
+  .sheet[data-kind="personal"].pxs .sh-summary{margin-top:5px;padding:4px 8px;font-size:8.5px}
+  .sheet[data-kind="personal"].pxs .sh-chip{font-size:8.5px;padding:1px 6px}
+  .sheet[data-kind="personal"].pxs .sh-hist{height:30px}
+  .sheet[data-kind="personal"].pxs .sh-hist .hb em{font-size:6.5px}
+  .sheet[data-kind="personal"].pxs .sh-hist-labels span{font-size:6.5px}
+  #printArea .sh-summary,#printArea .sh-chip,#printArea .sh-hist .hb i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* ───────── [Phase 2] 개인 성적표 2쪽 — 문항 분석 & 학습 처방 (A4 1장) ───────── */
+  .sheet[data-kind="personal2"]{padding:30px 44px 24px}
+  .sheet[data-kind="personal2"] .sh-band{padding:14px 20px;border-radius:12px;background:linear-gradient(120deg,#12305F 0%,#1E3A8A 58%,#2456B8 100%);color:#fff}
+  .sheet[data-kind="personal2"] .sh-band h1{font-size:24px;margin:3px 0 0;letter-spacing:-.03em;color:#fff}
+  .sheet[data-kind="personal2"] .sh-band .kick{font-size:8.5px;letter-spacing:.18em;color:#9FC2FF;font-weight:800}
+  .sheet[data-kind="personal2"] .sh-band .bandsub{font-size:10.5px;margin-top:3px;color:#CBD9F2;font-weight:700}
+  .sheet[data-kind="personal2"] .sh-meta{margin:9px 0 0;padding:7px 13px;gap:3px 15px;border-radius:10px;background:#F4F7FC;border:1px solid #E2E8F2}
+  .sheet[data-kind="personal2"] .sh-meta span{font-size:10px;color:#64748B;font-weight:700}
+  .sheet[data-kind="personal2"] .sh-meta span b{font-size:11px;margin-left:4px;color:#0F172A}
+  .sheet[data-kind="personal2"] .sh-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:9px}
+  .sheet[data-kind="personal2"] .sh-kpi{min-height:62px;padding:7px 10px;border-radius:10px;border:1px solid #E5EAF2;background:#fff;border-left:3px solid #94A3B8;display:flex;flex-direction:column;justify-content:center}
+  .sheet[data-kind="personal2"] .sh-kpi .k{font-size:9.5px;font-weight:800;color:#475569}
+  .sheet[data-kind="personal2"] .sh-kpi .v{font-size:20px;font-weight:850;color:#1E293B;margin-top:1px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.12}
+  .sheet[data-kind="personal2"] .sh-kpi .v small{font-size:10.5px;font-weight:800;color:#64748B}
+  .sheet[data-kind="personal2"] .sh-kpi .s{font-size:8.5px;font-weight:700;color:#64748B;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sheet[data-kind="personal2"] .sh-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:13px 0 6px}
+  .sheet[data-kind="personal2"] .sh-h h3{margin:0;font-size:12.5px;font-weight:850;color:#0F172A;letter-spacing:-.02em}
+  .sheet[data-kind="personal2"] .sh-h span{font-size:8.5px;color:#94A3B8;font-weight:700}
+  .sheet[data-kind="personal2"] table.sht{width:100%;border-collapse:separate;border-spacing:0;font-size:10px}
+  .sheet[data-kind="personal2"] table.sht th{background:#1E3A8A;color:#fff;border:0;font-size:8.5px;padding:5px 4px;font-weight:800}
+  .sheet[data-kind="personal2"] table.sht td{padding:5px 4px;text-align:center;border-bottom:1px solid #E5EAF2;color:#334155;white-space:nowrap}
+  .sheet[data-kind="personal2"] table.sht td.nm{text-align:left;padding-left:8px;font-weight:800;color:#1E293B}
+  .sheet[data-kind="personal2"] table.sht tr.wrong td{background:#FEF7F7}
+  .sheet[data-kind="personal2"] table.sht td.num{font-variant-numeric:tabular-nums;font-weight:700}
+  .sheet[data-kind="personal2"] table.sht td.lo{color:#B91C1C;font-weight:900}
+  .sheet-sp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}
+  .sp-card{border:1px solid #E5EAF2;border-radius:10px;padding:8px 10px;background:#FBFCFE;display:flex;gap:8px;align-items:flex-start;min-width:0}
+  .sp-card.on{background:#F0FDF4;border-color:#A7F3D0}
+  .sp-body{flex:1 1 auto;min-width:0}
+  .sp-title{font-size:10.5px;font-weight:850;color:#0F172A;line-height:1.3}
+  .sp-title em{font-style:normal;color:#64748B;font-weight:700;font-size:9px;margin-left:4px}
+  .sp-act{font-size:9.5px;font-weight:700;color:#334155;line-height:1.45;margin-top:2px;word-break:keep-all}
+  .sp-meta{font-size:8.5px;font-weight:700;color:#64748B;margin-top:2px;font-variant-numeric:tabular-nums}
+  .sp-chk{flex:0 0 auto;width:20px;height:20px;border-radius:5px;border:1.5px solid #94A3B8;background:#fff;color:transparent;font-size:12px;font-weight:900;line-height:1;display:inline-flex;align-items:center;justify-content:center;padding:0;margin-top:1px;cursor:pointer}
+  .sp-chk[aria-pressed="true"]{background:#16A34A;border-color:#16A34A;color:#fff}
+  .sp-goal{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px;padding:8px 10px;border:1px solid #E5EAF2;border-radius:10px;background:#FFFBEB}
+  .sp-goal .lb{font-size:10px;font-weight:850;color:#475569}
+  .sp-goal input{width:72px;border:1.5px solid #E2C66B;border-radius:7px;padding:4px 6px;font:inherit;font-size:13px;font-weight:850;text-align:center;color:#0F172A;background:#fff;outline:none;-moz-appearance:textfield}
+  .sp-goal input::-webkit-outer-spin-button,.sp-goal input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .sp-goal .hint2{font-size:9px;font-weight:700;color:#92400E}
+  .sp-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:6px}
+  .sp-item{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:700;color:#334155;line-height:1.35;min-width:0}
+  .sp-item.done span{text-decoration:line-through;color:#94A3B8}
+  .sp-item .sp-chk{width:16px;height:16px;font-size:10px;border-radius:4px}
+  .sheet[data-kind="personal2"] .sh-foot{margin-top:9px;padding-top:6px;border-top:1px solid #E5EAF2;font-size:8.5px;color:#94A3B8;display:flex;justify-content:space-between;font-weight:700}
+  .sheet[data-kind="personal2"].pcompact{padding:22px 44px 18px}
+  .sheet[data-kind="personal2"].pcompact .sh-band{padding:10px 16px}
+  .sheet[data-kind="personal2"].pcompact .sh-band h1{font-size:20px}
+  .sheet[data-kind="personal2"].pcompact .sh-kpi{min-height:50px;padding:5px 9px}
+  .sheet[data-kind="personal2"].pcompact .sh-kpi .v{font-size:16px}
+  .sheet[data-kind="personal2"].pcompact .sh-h{margin:9px 0 4px}
+  .sheet[data-kind="personal2"].pcompact table.sht td{padding:3.5px 4px}
+  .sheet[data-kind="personal2"].pcompact .sp-card{padding:6px 8px}
+  .sheet[data-kind="personal2"].pxs{padding:16px 44px 14px}
+  .sheet[data-kind="personal2"].pxs .sh-band{padding:8px 14px}
+  .sheet[data-kind="personal2"].pxs .sh-band h1{font-size:17px}
+  .sheet[data-kind="personal2"].pxs .sh-kpi{min-height:42px;padding:4px 8px}
+  .sheet[data-kind="personal2"].pxs .sh-kpi .v{font-size:14px}
+  .sheet[data-kind="personal2"].pxs .sh-h{margin:7px 0 3px}
+  .sheet[data-kind="personal2"].pxs table.sht td{padding:3px 4px;font-size:9px}
+  .sheet[data-kind="personal2"].pxs .sp-card{padding:5px 7px}
+  .sheet[data-kind="personal2"].pxs .sp-act{font-size:8.5px}
+  .sheet[data-kind="personal2"].pxs .sp-goal{padding:5px 8px}
+  .sheet[data-kind="personal2"].pxs .sp-list{gap:2px 8px}
+  #printArea .sheet[data-kind="personal2"]{width:794px;min-height:1122px;padding:30px 44px 24px}
+  #printArea .sheet[data-kind="personal2"].pcompact{padding:22px 44px 18px}
+  #printArea .sheet[data-kind="personal2"].pxs{padding:16px 44px 14px}
+  #printArea .sheet[data-kind="personal2"] .sh-band,#printArea .sheet[data-kind="personal2"] .sp-chk[aria-pressed="true"],
+  #printArea .sheet[data-kind="personal2"] .sh-kpi.pk-blue,#printArea .sp-goal{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+  /* ───────── [Phase 2] ⑤ 문항 분석 탭 — 블루프린트 모달 · O/X 매트릭스 · 정답률 막대 ───────── */
+  .an-bulk{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px;margin-top:10px}
+  .an-bulk .field{flex:1 1 150px;min-width:0;margin:0}
+  .an-bulk .btn{flex:0 0 auto;min-height:44px}
+  .an-scroll{margin-top:10px}
+  table.an-matrix{table-layout:auto;border-collapse:separate;border-spacing:0;font-size:12px}
+  table.an-matrix th,table.an-matrix td{padding:4px 4px;text-align:center;border-bottom:1px solid var(--line);white-space:nowrap}
+  table.an-matrix thead th{background:#F8FAFC;font-size:10.5px;font-weight:800;color:var(--muted);position:sticky;top:0;z-index:3}
+  table.an-matrix thead th small{display:block;font-size:9px;font-weight:700;color:#94A3B8}
+  table.an-matrix th.an-name,table.an-matrix td.an-name{position:sticky;left:0;background:#fff;z-index:2;text-align:left;min-width:78px;max-width:108px;
+    border-right:1px solid var(--line);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:8px}
+  table.an-matrix thead th.an-name{background:#F8FAFC;z-index:4}
+  table.an-matrix td.an-name small{display:block;font-size:9px;font-weight:700;color:#94A3B8}
+  .oxcell{appearance:none;min-width:44px;height:44px;padding:0 2px;border:1px solid #E2E8F0;border-radius:8px;background:#fff;
+    color:#94A3B8;font:inherit;font-size:13px;font-weight:900;cursor:pointer;line-height:1}
+  .oxcell.ok{background:#ECFDF5;border-color:#6EE7B7;color:#047857}
+  .oxcell.no{background:#FEF2F2;border-color:#FCA5A5;color:#B91C1C}
+  .oxcell:active{transform:scale(.96)}
+  .an-score{font-weight:900;font-variant-numeric:tabular-nums;color:#1E3A8A;font-size:12.5px}
+  .an-score small{display:block;font-size:9px;color:#64748B;font-weight:700}
+  .an-itemlist{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+  .an-item{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:6px 8px;border:1px solid #E5EAF2;border-radius:8px;background:#FBFCFE}
+  .an-item.top{border-color:#FCA5A5;background:#FEF7F7}
+  .an-item .lbl{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:11.5px;font-weight:800;color:#1E293B}
+  .an-item .lbl small{font-size:10px;font-weight:700;color:#64748B}
+  .an-item .lbl .tw{font-size:9.5px;font-weight:900;color:#B91C1C;background:#FEE2E2;border-radius:4px;padding:0 5px}
+  .an-bar{height:9px;border-radius:999px;background:#EEF2F7;overflow:hidden;margin-top:4px}
+  .an-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#34D399,#059669)}
+  .an-item.top .an-bar i{background:linear-gradient(90deg,#F87171,#DC2626)}
+  .an-rate{font-size:10.5px;font-weight:800;color:#334155;font-variant-numeric:tabular-nums;margin-left:auto;white-space:nowrap}
+  table.an-cat td.lo{color:#B91C1C;font-weight:900}
+  .bp-prev{font-size:11px;font-weight:700;color:#334155;margin-top:8px;line-height:1.6;max-height:110px;overflow:auto;border:1px solid #E5EAF2;border-radius:8px;padding:7px 9px;background:#F8FAFC}
+  .bp-prev.err{color:#B91C1C;border-color:#FECACA;background:#FEF2F2}
+  .modal-card textarea.area{min-height:120px;font-size:12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  @media (max-width:420px){ .sheet-sp,.sp-list{grid-template-columns:1fr} }
+
 </style>
 <script>
   /* PIN 잠금 — 잠긴 브라우저에서는 앱 화면을 처음부터 그리지 않도록 즉시 차단합니다. */
@@ -2062,6 +2216,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     <button role="tab" id="tab-stats" aria-selected="false" aria-controls="view-stats" data-view="stats">② 통계·등수</button>
     <button role="tab" id="tab-report" aria-selected="false" aria-controls="view-report" data-view="report">③ 성적표(PDF)</button>
     <button role="tab" id="tab-attend" aria-selected="false" aria-controls="view-attend" data-view="attend">④ 출석·과제</button>
+    <button role="tab" id="tab-analyze" aria-selected="false" aria-controls="view-analyze" data-view="analyze">⑤ 문항 분석</button>
   </nav>
 
   <div class="yearbar" id="yearBar" role="group" aria-label="입력 연도 선택"></div>
@@ -2310,6 +2465,60 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     </details>
   </section>
 
+  <!-- ══════════ ⑤ 문항·유형 분석 (Phase 2) ══════════ -->
+  <section id="view-analyze" role="tabpanel" aria-labelledby="tab-analyze" hidden>
+    <div class="card">
+      <div class="chead">
+        <div>
+          <h2>문항·유형 분석</h2>
+          <div class="sub">회차를 고르고 <b>정답·문항 정보(블루프린트)</b>와 학생별 <b>문항 O/X</b>를 입력하면 문항 정답률·유형별 정답률·오답 Top 5·1~4순위 학습 처방이 자동으로 계산됩니다</div>
+        </div>
+        <div class="hdright">
+          <button class="btn small" id="btnBlueprint" type="button">✎ 정답·문항 정보</button>
+        </div>
+      </div>
+      <div class="row2 mt">
+        <label class="field"><span>회차</span><select id="anRound" aria-label="문항 분석 회차"></select></label>
+        <label class="field"><span>반 필터</span><select id="anClass" aria-label="문항 분석 반 필터"></select></label>
+      </div>
+      <div class="hint" id="anHint"></div>
+    </div>
+    <div class="kpis" id="anKpis"></div>
+    <div class="card" id="anMatrixCard" hidden>
+      <div class="chead">
+        <div>
+          <h2>학생 × 문항 정오 매트릭스</h2>
+          <div class="sub">칸을 누르면 <b>미입력 → O → X</b> 순으로 바뀌고 바로 저장·회차 점수에 반영됩니다 · 왼쪽 이름 열 고정</div>
+        </div>
+      </div>
+      <div class="an-bulk" id="anBulkBar">
+        <label class="field"><span>일괄 적용 문항</span><select id="anBulkItem" aria-label="일괄 적용 문항"></select></label>
+        <button class="btn small" type="button" data-act="oxBulk" data-v="1">✓ 모두 O</button>
+        <button class="btn small" type="button" data-act="oxBulk" data-v="0">✗ 모두 X</button>
+        <button class="btn small" type="button" data-act="oxBulk" data-v="">비우기</button>
+      </div>
+      <div class="scroll an-scroll"><table class="tbl an-matrix" id="anMatrix"></table></div>
+    </div>
+    <div class="card" id="anItemsCard" hidden>
+      <div class="chead">
+        <div>
+          <h2>문항별 정답률 · 오답 Top 5</h2>
+          <div class="sub" id="anItemsSub">정답률이 낮은 문항(오답률 상위 5개)을 빨간색으로 표시합니다</div>
+        </div>
+      </div>
+      <div class="an-itemlist" id="anItems"></div>
+    </div>
+    <div class="card" id="anCatCard" hidden>
+      <div class="chead">
+        <div>
+          <h2>유형별 정답률</h2>
+          <div class="sub">배점 가중 정답률 · 유형별 취약 정도를 비교합니다</div>
+        </div>
+      </div>
+      <div class="scroll"><table class="tbl an-cat" id="anCatTable"></table></div>
+    </div>
+  </section>
+
   <div class="foot">made for <b>학년별 성적 관리</b> · <span id="footCloud">데이터는 이 기기의 브라우저에만 저장됩니다</span> · <b>코넬 노트북 &amp; 형광펜</b> 디자인</div>
 </main>
 
@@ -2411,14 +2620,14 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   const LS_KEY = 'osaka-gradebook-v2';          // 기존 키 그대로 — normalize()가 v3(연도 구조)로 옮깁니다
   const LEGACY_KEYS = ['osaka-gradebook-v1', 'gradebook-v1'];
   const YEAR_KEY = 'gradebook-input-year';      // 선택한 입력 연도(기기별 설정 — 동기화·백업 대상 아님)
-  const STATE_VERSION = 3;
+  const STATE_VERSION = 4;
   const DEFAULT_YEAR = 2026;                    // 연도 정보가 없던 기존 데이터는 2026년으로 보관
   const GRADE_DEFS = [
     { id: 'g1', name: '1학년' },
     { id: 'g2', name: '2학년' },
     { id: 'g3', name: '3학년' }
   ];
-  const emptyGrade = (d) => ({ id: d.id, name: d.name, classes: [], rounds: [], comments: {}, classComments: {}, attendance: {} });
+  const emptyGrade = (d) => ({ id: d.id, name: d.name, classes: [], rounds: [], comments: {}, classComments: {}, attendance: {}, blueprints: {}, itemResponses: {}, studyPlans: {} });
   const emptyYear = () => GRADE_DEFS.map(emptyGrade);
   const emptyState = () => ({ v: STATE_VERSION, years: { [String(DEFAULT_YEAR)]: emptyYear() } });
   let S = emptyState();
@@ -2439,6 +2648,129 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
   function roundIn(g, rid) { return (g && g.rounds ? g.rounds : []).find((r) => r.id === rid) || null; }
 
+  /* ── v4 정규화: blueprints · itemResponses · studyPlans (없던 v3 payload 는 빈 객체) ── */
+  function normalizeBlueprints(src) {
+    const out = {};
+    if (!src || typeof src !== 'object' || Array.isArray(src)) return out;
+    Object.keys(src).forEach((id) => {
+      const bp = src[id];
+      if (!bp || typeof bp !== 'object' || Array.isArray(bp)) return;
+      const items = (Array.isArray(bp.items) ? bp.items : []).map((it) => {
+        if (!it || typeof it !== 'object') return null;
+        const no = Math.floor(Number(it.no));
+        if (!(no >= 1)) return null;
+        const pts = Number(it.points);
+        return {
+          no,
+          answer: it.answer == null ? '' : String(it.answer).trim(),
+          points: (isFinite(pts) && pts > 0) ? pts : 1,
+          unit: String(it.unit == null ? '' : it.unit).trim() || '미분류',
+          category: String(it.category == null ? '' : it.category).trim() || '기타',
+          difficulty: String(it.difficulty == null ? '' : it.difficulty).trim()
+        };
+      }).filter(Boolean).sort((a, b) => a.no - b.no);
+      const seen = {};
+      const uniq = [];
+      items.forEach((it) => { if (seen[it.no]) return; seen[it.no] = 1; uniq.push(it); });
+      if (!uniq.length) return;
+      out[String(id)] = {
+        roundId: bp.roundId ? String(bp.roundId) : '',
+        sheetType: bp.sheetType ? String(bp.sheetType) : 'manual',
+        totalQuestions: uniq.length,
+        updatedAt: bp.updatedAt ? String(bp.updatedAt) : '',
+        items: uniq
+      };
+    });
+    return out;
+  }
+
+  function normAns(v) {
+    if (v == null) return null;
+    if (Array.isArray(v)) {
+      if (v.length < 2) return null;
+      return { raw: v[0] == null ? '' : String(v[0]), ok: !!Number(v[1]), conf: isFinite(Number(v[2])) ? Number(v[2]) : 1, edited: !!Number(v[3]) };
+    }
+    if (typeof v === 'boolean') return { raw: v ? 'O' : 'X', ok: v, conf: 1, edited: false };
+    if (typeof v === 'object') {
+      if (!('ok' in v)) return null;
+      const okV = v.ok === true || v.ok === 1 || v.ok === '1' || v.ok === 'true';
+      return { raw: v.raw == null ? '' : String(v.raw), ok: okV, conf: isFinite(Number(v.conf)) ? Number(v.conf) : 1, edited: !!v.edited };
+    }
+    return null;
+  }
+
+  function normalizeItemResponses(src, sids, rids) {
+    const out = {};
+    if (!src || typeof src !== 'object' || Array.isArray(src)) return out;
+    Object.keys(src).forEach((rid) => {
+      if (!rids || !rids.has(rid)) return;
+      const byStu = src[rid];
+      if (!byStu || typeof byStu !== 'object' || Array.isArray(byStu)) return;
+      const m = {};
+      Object.keys(byStu).forEach((sid) => {
+        if (sids && !sids.has(sid)) return;
+        const rec = byStu[sid];
+        if (!rec || typeof rec !== 'object') return;
+        const ansSrc = (rec.answers && typeof rec.answers === 'object' && !Array.isArray(rec.answers)) ? rec.answers : rec;
+        const answers = {};
+        Object.keys(ansSrc || {}).forEach((k) => {
+          const no = Math.floor(Number(k));
+          if (!(no >= 1)) return;
+          const a = normAns(ansSrc[k]);
+          if (a) answers[String(no)] = a;
+        });
+        if (!Object.keys(answers).length) return;
+        m[sid] = {
+          source: rec.source ? String(rec.source) : 'manual',
+          jobId: rec.jobId ? String(rec.jobId) : '',
+          verifiedAt: rec.verifiedAt ? String(rec.verifiedAt) : '',
+          verifiedBy: rec.verifiedBy ? String(rec.verifiedBy) : '',
+          updatedAt: rec.updatedAt ? String(rec.updatedAt) : '',
+          answers
+        };
+      });
+      if (Object.keys(m).length) out[rid] = m;
+    });
+    return out;
+  }
+
+  function normalizeStudyPlans(src, sids, rids) {
+    const out = {};
+    if (!src || typeof src !== 'object' || Array.isArray(src)) return out;
+    Object.keys(src).forEach((rid) => {
+      if (rids && !rids.has(rid)) return;
+      const byStu = src[rid];
+      if (!byStu || typeof byStu !== 'object' || Array.isArray(byStu)) return;
+      const m = {};
+      Object.keys(byStu).forEach((sid) => {
+        if (sids && !sids.has(sid)) return;
+        const p = byStu[sid];
+        if (!p || typeof p !== 'object') return;
+        const goal = (p.goalScore == null || p.goalScore === '') ? null : Number(p.goalScore);
+        m[sid] = {
+          goalScore: (goal == null || !isFinite(goal)) ? null : clamp(Math.round(goal), 0, 100),
+          priorities: (Array.isArray(p.priorities) ? p.priorities : []).map((x, i) => ({
+            rank: Math.floor(Number(x && x.rank)) || (i + 1),
+            category: x && x.category ? String(x.category) : '기타',
+            unit: x && x.unit ? String(x.unit) : '',
+            action: x && x.action ? String(x.action) : '',
+            wrong: Math.floor(Number(x && x.wrong)) || 0,
+            pointsLost: isFinite(Number(x && x.pointsLost)) ? Number(x.pointsLost) : 0,
+            weight: isFinite(Number(x && x.weight)) ? Number(x.weight) : 0,
+            done: !!(x && x.done)
+          })),
+          checklist: (Array.isArray(p.checklist) ? p.checklist : []).map((x) => ({
+            text: String(x && x.text != null ? x.text : '').slice(0, 120),
+            done: !!(x && x.done)
+          })).filter((x) => x.text),
+          updatedAt: p.updatedAt ? String(p.updatedAt) : ''
+        };
+      });
+      if (Object.keys(m).length) out[rid] = m;
+    });
+    return out;
+  }
+
   function normalizeGrade(o, d) {
     const g = emptyGrade(d);
     const src = o && typeof o === 'object' ? o : {};
@@ -2446,7 +2778,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       id: r && r.id ? String(r.id) : uid(),
       name: (r && r.name ? String(r.name) : '').trim() || (i + 1) + '회차',
       total: clamp(Math.floor(Number(r && r.total)) || 100, 1, 999),
-      date: r && DATE_RE.test(String(r.date || '')) ? String(r.date) : ''   // 시험일(없던 회차는 빈 값)
+      date: r && DATE_RE.test(String(r.date || '')) ? String(r.date) : '',   // 시험일(없던 회차는 빈 값)
+      blueprintId: r && r.blueprintId ? String(r.blueprintId) : ''         // v4: 정답·문항 정보 연결(없으면 빈 값)
     }));
     const rids = new Set(g.rounds.map((r) => r.id));
     g.classes = (Array.isArray(src.classes) ? src.classes : []).map((c, i) => {
@@ -2495,6 +2828,10 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       if (Object.keys(out).length) att[d] = out;
     });
     g.attendance = att;
+    // v4 선택 필드 — blueprints(정답·문항 정보) · itemResponses(문항 O/X) · studyPlans(2쪽 목표·체크)
+    g.blueprints = normalizeBlueprints(src.blueprints);
+    g.itemResponses = normalizeItemResponses(src.itemResponses, sids, rids);
+    g.studyPlans = normalizeStudyPlans(src.studyPlans, sids, rids);
     return g;
   }
 
@@ -2512,6 +2849,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function normalize(o) {
     const st = { v: STATE_VERSION, years: {} };
     if (!o || typeof o !== 'object') { st.years[yKey(DEFAULT_YEAR)] = emptyYear(); return st; }
+    if (o.demo === true) st.demo = true;          // 예시·테스트 데이터 표시 — 실제 시트 자동 업로드 차단(DEV/PROD 보호)
     if (o.years && typeof o.years === 'object' && !Array.isArray(o.years)) {
       // v3 — 연도별 보관
       Object.keys(o.years).forEach((k) => {
@@ -2530,6 +2868,49 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (!Object.keys(st.years).length) st.years[yKey(DEFAULT_YEAR)] = emptyYear();
     return st;
   }
+
+  /* ── 직렬화(저장·동기화·백업): v4 문항 응답은 압축 배열 [raw, okInt, conf, editedInt] 로 ──
+     시트 1,800,000자 한도와 localStorage 용량을 아끼기 위해서다. normalize()가 다시 펼친다. */
+  function packAnswers(answers) {
+    const out = {};
+    Object.keys(answers || {}).forEach((no) => {
+      const a = answers[no];
+      if (!a) return;
+      out[no] = [a.raw == null ? '' : String(a.raw), a.ok ? 1 : 0, isFinite(Number(a.conf)) ? Number(a.conf) : 1, a.edited ? 1 : 0];
+    });
+    return out;
+  }
+  function packState(st) {
+    const src = st || S;
+    const out = { v: STATE_VERSION, years: {} };
+    if (src.demo === true) out.demo = true;
+    Object.keys(src.years || {}).forEach((y) => {
+      out.years[y] = (src.years[y] || []).map((g) => {
+        const gg = {
+          id: g.id, name: g.name, classes: g.classes, rounds: g.rounds,
+          comments: g.comments || {}, classComments: g.classComments || {}, attendance: g.attendance || {},
+          blueprints: g.blueprints || {}, studyPlans: g.studyPlans || {}, itemResponses: {}
+        };
+        Object.keys(g.itemResponses || {}).forEach((rid) => {
+          const byStu = g.itemResponses[rid] || {};
+          const m = {};
+          Object.keys(byStu).forEach((sid) => {
+            const rec = byStu[sid];
+            if (!rec) return;
+            m[sid] = {
+              source: rec.source || 'manual', jobId: rec.jobId || '', verifiedAt: rec.verifiedAt || '',
+              verifiedBy: rec.verifiedBy || '', updatedAt: rec.updatedAt || '',
+              answers: packAnswers(rec.answers || {})
+            };
+          });
+          if (Object.keys(m).length) gg.itemResponses[rid] = m;
+        });
+        return gg;
+      });
+    });
+    return out;
+  }
+  function stateJson(st) { return canon(packState(st)); }
 
   function load() {
     try {
@@ -2559,7 +2940,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   function writeState() {
     clearTimeout(saveTimer); saveTimer = null;
     try {
-      localStorage.setItem(LS_KEY, JSON.stringify(S));
+      localStorage.setItem(LS_KEY, JSON.stringify(packState(S)));
       saveState = 'saved';
       lastSaved = new Date();
     } catch (e) {
@@ -2586,7 +2967,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   ══════════════════════════════════════════════════════════ */
   const U = { tab: 'input', gi: 0, ci: 0, rid: null, vrid: null, sci: 'all', rm: 'stu', rc: 0, rs: null, rr: null, rpFrom: null, rpTo: null,
     pw: null, pm: null, py: null,
-    attDate: '', attClass: 'all', attPeriod: 'month' };   // 주간 설정(주 시작일) · 월간(YYYY-MM) · 연간(연도) · ④ 출석·과제
+    attDate: '', attClass: 'all', attPeriod: 'month',                // 주간 설정(주 시작일) · 월간(YYYY-MM) · 연간(연도) · ④ 출석·과제
+    arid: null, acl: 'all', anBulk: 'all' };                           // ⑤ 문항 분석: 회차 · 반 필터 · 일괄 문항
   const gmem = {};
 
   const activeClass = () => G().classes[U.ci] || null;
@@ -2977,6 +3359,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (!G().rounds.find((r) => r.id === U.rr)) U.rr = G().rounds[0] ? G().rounds[0].id : null;
     if (U.rpFrom && !G().rounds.find((r) => r.id === U.rpFrom)) U.rpFrom = null;
     if (U.rpTo && !G().rounds.find((r) => r.id === U.rpTo)) U.rpTo = null;
+    if (U.arid && !G().rounds.find((r) => r.id === U.arid)) U.arid = null;
+    if (U.acl !== 'all' && !G().classes.find((c) => c.id === U.acl)) U.acl = 'all';
   }
 
   /* ══════════════════════════════════════════════════════════
@@ -3119,6 +3503,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       else CY = rest[rest.length - 1];
       saveYear();
     }
+    delete S.demo;   // 초기화 후에는 예시 데이터 표시 해제 — 새로 입력한 실제 데이터는 동기화된다
     resetSelection();
     save(); render();
   }
@@ -3512,6 +3897,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
 
     // 예시 데이터는 지금 입력 연도만 채웁니다(다른 연도 데이터는 그대로 둡니다).
     S.years[yKey(CY)] = [g1, g2, g3];
+    S.demo = true;   // 예시 데이터 표시 — 실제(기본) 시트로 자동 업로드하지 않는다(DEV/PROD 보호)
     Object.keys(gmem).forEach((k) => { delete gmem[k]; });
     U.gi = 0; U.tab = 'input';
     U.ci = 0; U.rid = g1.rounds[0].id; U.vrid = U.rid; U.rc = 0; U.rs = g1.classes[0].students[0].id; U.rr = U.rid;
@@ -4372,6 +4758,637 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   /* ══════════════════════════════════════════════════════════
      ② stats view
   ══════════════════════════════════════════════════════════ */
+  /* ══════════════════════════════════════════════════════════
+     GB_ANALYTICS — 1쪽 개인 분석(Phase 1) · 문항·유형 분석(Phase 2)
+       · 피클 미니앱: POST api/analytics/student · api/analytics/round → app.py 가 계산(정본)
+       · GitHub Pages(정적 호스팅): 같은 주소가 없으므로(404) 아래 CLIENT-SIDE FALLBACK 이 같은 규칙으로 계산
+         규칙은 mini-apps/gradebook/app.py 의 compute_student_analytics / compute_round_analytics 와 1:1 유지한다.
+  ══════════════════════════════════════════════════════════ */
+  const AN = { cache: {}, inflight: {}, backend: 'unknown', backendDown: false, onUpdate: null };
+  // api/analytics/* 백엔드는 피클 미니앱(app.py)에만 있다.
+  // · GitHub Pages 정적 호스팅(index.html): 표시가 없어 로컬 폴백만 계산 → 404 콘솔 오류 0
+  // · 피클 미니앱 빌드(_cmp/build_mini_app.py): <html data-analytics-api> 를 심어 app.py 라우트를 먼저 부른다
+  const GB_ANALYTICS_API = document.documentElement.hasAttribute('data-analytics-api');
+
+  function anHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+    return h.toString(16);
+  }
+  function anR1(x) { if (x == null) return null; const v = Math.round(x * 10) / 10; return v === 0 ? 0 : v; }
+  function anPct(raw, total) { return (total > 0) ? Math.round((raw / total) * 1000) / 10 : 0; }
+  function anMean(vals) {
+    const xs = (vals || []).filter((v) => v != null && isFinite(v));
+    if (!xs.length) return null;
+    return xs.reduce((p, q) => p + q, 0) / xs.length;
+  }
+  function anFmt1(x) { if (x == null) return '–'; return anR1(x).toFixed(1); }
+  function anCmp(a, b) { a = String(a); b = String(b); return a < b ? -1 : a > b ? 1 : 0; }
+
+  /* ── CLIENT-SIDE FALLBACK (GitHub Pages 정적 호스팅 전용) — app.py compute_student_analytics 미러 ── */
+  function localStudentAnalytics(body) {
+    body = body || {};
+    const student = (body.student && typeof body.student === 'object') ? body.student : {};
+    const sid = String(student.id || '');
+    const rounds = (Array.isArray(body.rounds) ? body.rounds : []).filter((r) => r && typeof r === 'object' && r.id).map((r) => {
+      const total = Number(r.total);
+      return { id: String(r.id), name: String(r.name || ''), total: (isFinite(total) && total > 0) ? Math.floor(total) : 100, date: String(r.date || '') };
+    });
+    const students = [];
+    let myClass = null;
+    (Array.isArray(body.classes) ? body.classes : []).forEach((c) => {
+      if (!c || typeof c !== 'object') return;
+      const cid = String(c.id || ''); const cname = String(c.name || '');
+      (Array.isArray(c.students) ? c.students : []).forEach((s) => {
+        if (!s || typeof s !== 'object') return;
+        const scores = {};
+        const srcSc = (s.scores && typeof s.scores === 'object') ? s.scores : {};
+        rounds.forEach((r) => { const v = Number(srcSc[r.id]); if (srcSc[r.id] != null && isFinite(v) && v >= 0) scores[r.id] = v; });
+        const sd = { id: String(s.id || ''), name: String(s.name || ''), classId: cid, className: cname, scores };
+        students.push(sd);
+        if (sd.id === sid && !myClass) myClass = { id: cid, name: cname };
+      });
+    });
+    const me = students.find((s) => s.id === sid);
+    if (!me) return { ok: false, code: 'student_not_found', error: '학생을 찾지 못했습니다.' };
+    const smat = {};
+    students.forEach((s) => { smat[s.id] = rounds.map((r) => (s.scores[r.id] == null ? null : anPct(s.scores[r.id], r.total))); });
+    const classIds = students.filter((s) => myClass && s.classId === myClass.id).map((s) => s.id);
+    const myCol = smat[me.id];
+    const takenIdx = myCol.map((v, i) => (v != null ? i : -1)).filter((i) => i >= 0);
+    const avg = takenIdx.length ? anR1(anMean(myCol)) : null;
+    const best = takenIdx.length ? anR1(Math.max.apply(null, takenIdx.map((i) => myCol[i]))) : null;
+    const latestI = takenIdx.length ? takenIdx[takenIdx.length - 1] : null;
+    const latestRound = latestI != null ? rounds[latestI] : null;
+    const latestV = latestI != null ? myCol[latestI] : null;
+    let delta = null;
+    if (latestI != null && latestI > 0 && myCol[latestI - 1] != null) delta = anR1(myCol[latestI] - myCol[latestI - 1]);
+    const ranked = [];
+    students.forEach((s) => { const a = anMean(smat[s.id]); if (a != null) ranked.push({ s, a }); });
+    const classRanked = ranked.filter((x) => myClass && x.s.classId === myClass.id);
+    let rankAll = null, rankClass = null, percentile = null;
+    const myRaw = anMean(myCol);
+    if (myRaw != null) {
+      rankAll = 1 + ranked.filter((x) => x.a > myRaw).length;
+      rankClass = 1 + classRanked.filter((x) => x.a > myRaw).length;
+      if (ranked.length) percentile = Math.max(1, Math.round(rankAll / ranked.length * 100));
+    }
+    let classAvgLatest = null, gradeAvgLatest = null, gapClassLatest = null;
+    if (latestI != null) {
+      const cmean = anMean(classIds.map((id) => smat[id][latestI]));
+      const gmean = anMean(students.map((s) => smat[s.id][latestI]));
+      classAvgLatest = cmean == null ? null : anR1(cmean);
+      gradeAvgLatest = gmean == null ? null : anR1(gmean);
+      if (classAvgLatest != null) gapClassLatest = anR1(latestV - classAvgLatest);
+    }
+    const binWidth = 10;
+    const bins = [];
+    for (let i = 0; i < 10; i++) bins.push({ from: i * binWidth, to: (i + 1) * binWidth, count: 0 });
+    let studentBin = null;
+    const popLabel = myClass ? myClass.name : (String(body.gradeName || '') || '전체');
+    if (latestI != null) {
+      const pop = myClass ? classIds : students.map((s) => s.id);
+      pop.forEach((id) => { const v = smat[id][latestI]; if (v == null) return; const bi = Math.max(0, Math.min(9, Math.floor(v / binWidth))); bins[bi].count++; });
+      studentBin = Math.max(0, Math.min(9, Math.floor(latestV / binWidth)));
+    }
+    const trend = rounds.map((r, i) => {
+      const cmean = anMean(classIds.map((id) => smat[id][i]));
+      const gmean = anMean(students.map((s) => smat[s.id][i]));
+      return {
+        roundId: r.id, name: r.name, date: r.date,
+        score: myCol[i] == null ? null : anR1(myCol[i]),
+        classAvg: cmean == null ? null : anR1(cmean),
+        gradeAvg: gmean == null ? null : anR1(gmean)
+      };
+    });
+    const threshold = 5;
+    let strengths = [], weaknesses = [];
+    if (avg != null) {
+      takenIdx.forEach((i) => {
+        const v = myCol[i];
+        const d = anR1(v - avg);
+        const item = { label: rounds[i].name, score: anR1(v), delta: d, roundId: rounds[i].id };
+        if (d >= threshold) strengths.push(item);
+        else if (d <= -threshold) weaknesses.push(item);
+      });
+      strengths.sort((a, b) => anCmp(a.label, b.label)); strengths.sort((a, b) => b.delta - a.delta); strengths = strengths.slice(0, 3);
+      weaknesses.sort((a, b) => anCmp(a.label, b.label)); weaknesses.sort((a, b) => a.delta - b.delta); weaknesses = weaknesses.slice(0, 3);
+    }
+    const att = { P: 0, L: 0, A: 0, M: 0, total: 0, rate: null };
+    const hw = { D: 0, P: 0, N: 0, total: 0, rate: null };
+    (Array.isArray(body.attendance) ? body.attendance : []).forEach((rec) => {
+      if (!rec || typeof rec !== 'object') return;
+      if (ATT_KEYS.indexOf(rec.a) >= 0) { att[rec.a]++; att.total++; }
+      if (HW_KEYS.indexOf(rec.h) >= 0) { hw[rec.h]++; hw.total++; }
+    });
+    if (att.total) att.rate = anR1((att.P + att.L + att.M) / att.total * 100);
+    if (hw.total) hw.rate = anR1(hw.D / hw.total * 100);
+
+    const parts = [];
+    if (latestI != null) {
+      parts.push('최근 ' + anFmt1(latestV) + '점');
+      if (delta == null) parts.push('직전 회차 기록 없음');
+      else if (delta > 0) parts.push('직전 대비 ▲ +' + anFmt1(delta) + '점');
+      else if (delta < 0) parts.push('직전 대비 ▼ −' + anFmt1(-delta) + '점');
+      else parts.push('직전 대비 – 0.0점');
+      if (gapClassLatest != null) {
+        if (gapClassLatest > 0) parts.push('반 평균 +' + anFmt1(gapClassLatest) + '점');
+        else if (gapClassLatest < 0) parts.push('반 평균 −' + anFmt1(-gapClassLatest) + '점');
+        else parts.push('반 평균과 같은 점수');
+      }
+    } else parts.push('아직 응시 기록이 없습니다');
+    parts.push('출석률 ' + (att.total ? anFmt1(att.rate) + '%' : '기록 없음'));
+    parts.push('과제율 ' + (hw.total ? anFmt1(hw.rate) + '%' : '기록 없음'));
+    const summary = parts.join(' · ');
+
+    return {
+      ok: true, engine: 'local-fallback', version: '4.0',
+      gradeName: String(body.gradeName || ''),
+      className: myClass ? myClass.name : String(body.className || ''),
+      student: { id: me.id, name: me.name },
+      kpis: {
+        avg, max: best, percentile, rank: rankAll, of: ranked.length, classRank: rankClass, classOf: classRanked.length,
+        attended: takenIdx.length, total: rounds.length, delta,
+        latest: latestRound == null ? null : { roundId: latestRound.id, name: latestRound.name, date: latestRound.date, score: anR1(latestV) },
+        classAvgLatest, gradeAvgLatest, gapClassLatest
+      },
+      summary,
+      histogram: {
+        source: 'latest',
+        roundId: latestRound ? latestRound.id : null,
+        roundName: latestRound ? latestRound.name : null,
+        binWidth, bins,
+        studentValue: latestI != null ? anR1(latestV) : null,
+        studentBin,
+        population: bins.reduce((p, b) => p + b.count, 0),
+        populationLabel: popLabel
+      },
+      trend,
+      chips: { basis: 'round', mean: avg, threshold, strengths, weaknesses },
+      attendance: { att, hw }
+    };
+  }
+
+  /* ── CLIENT-SIDE FALLBACK — app.py compute_round_analytics 미러 ── */
+  function localPickOk(entry) {
+    if (entry == null) return null;
+    if (typeof entry === 'boolean') return entry;
+    if (Array.isArray(entry)) {
+      if (entry.length < 2) return null;
+      const v = entry[1];
+      if (typeof v === 'boolean') return v;
+      if (typeof v === 'number') return v !== 0;
+      return null;
+    }
+    if (typeof entry === 'object') {
+      if (!('ok' in entry)) return null;
+      const v = entry.ok;
+      if (typeof v === 'boolean') return v;
+      if (typeof v === 'number') return v !== 0;
+      if (typeof v === 'string') {
+        const l = v.toLowerCase();
+        if (l === 'true' || l === '1' || l === 'o' || l === 'ok') return true;
+        if (l === 'false' || l === '0' || l === 'x') return false;
+      }
+    }
+    return null;
+  }
+
+  function localNormItems(bp) {
+    const raw = (bp && Array.isArray(bp.items)) ? bp.items : [];
+    const seen = {};
+    raw.forEach((it) => {
+      if (!it || typeof it !== 'object') return;
+      const noNum = Number(it.no);
+      if (!isFinite(noNum) || noNum < 1 || Math.floor(noNum) !== noNum) return;
+      const no = Math.floor(noNum);
+      if (seen[no]) return;
+      const pts = Number(it.points);
+      seen[no] = {
+        no,
+        answer: it.answer == null ? '' : String(it.answer).trim(),
+        points: (isFinite(pts) && pts > 0) ? pts : 1,
+        unit: (it.unit == null ? '' : String(it.unit).trim()) || '미분류',
+        category: (it.category == null ? '' : String(it.category).trim()) || '기타',
+        difficulty: it.difficulty == null ? '' : String(it.difficulty).trim()
+      };
+    });
+    return Object.keys(seen).map((k) => seen[k]).sort((a, b) => a.no - b.no);
+  }
+
+  function localRoundAnalytics(body) {
+    body = body || {};
+    const roundIn = (body.round && typeof body.round === 'object') ? body.round : {};
+    const items = localNormItems(body.blueprint);
+    if (!items.length) return { ok: false, code: 'no_blueprint', error: '정답·문항 정보(블루프린트)가 없습니다.' };
+    const fltRaw = body.filterClassId == null ? 'all' : String(body.filterClassId).trim();
+    const flt = (fltRaw === '' || fltRaw === 'all') ? 'all' : fltRaw;
+    const students = [];
+    (Array.isArray(body.classes) ? body.classes : []).forEach((c) => {
+      if (!c || typeof c !== 'object') return;
+      const cid = String(c.id || ''); const cname = String(c.name || '');
+      if (flt !== 'all' && cid !== flt) return;
+      (Array.isArray(c.students) ? c.students : []).forEach((s) => {
+        if (s && typeof s === 'object') students.push({ id: String(s.id || ''), name: String(s.name || ''), classId: cid, className: cname });
+      });
+    });
+    const responses = (body.responses && typeof body.responses === 'object') ? body.responses : {};
+    const totalPoints = items.reduce((p, it) => p + it.points, 0);
+    const stats = {};
+    items.forEach((it) => { stats[it.no] = { answered: 0, correct: 0 }; });
+    const rows = students.map((st) => {
+      const rec = responses[st.id];
+      let ans = {};
+      if (rec && typeof rec === 'object') ans = (rec.answers && typeof rec.answers === 'object' && !Array.isArray(rec.answers)) ? rec.answers : rec;
+      let correct = 0, answered = 0, earned = 0;
+      const wrongNos = [];
+      const cells = items.map((it) => {
+        const ok = localPickOk(ans[String(it.no)]);
+        if (ok === null) return null;
+        answered++; stats[it.no].answered++;
+        if (ok) { correct++; earned += it.points; stats[it.no].correct++; return 1; }
+        wrongNos.push(it.no); return 0;
+      });
+      const score = (totalPoints > 0 && answered > 0) ? anR1(earned / totalPoints * 100) : null;
+      return { studentId: st.id, name: st.name, classId: st.classId, className: st.className, cells, correct, answered, score, wrongNos };
+    });
+    const itemOut = items.map((it) => {
+      const stt = stats[it.no];
+      const cr = stt.answered ? anR1(stt.correct / stt.answered * 100) : null;
+      const wr = cr == null ? null : anR1(100 - cr);
+      return {
+        no: it.no, answer: it.answer, points: it.points, unit: it.unit, category: it.category, difficulty: it.difficulty,
+        answered: stt.answered, correct: stt.correct, correctRate: cr, wrongRate: wr, topWrong: false
+      };
+    });
+    const byNo = {};
+    itemOut.forEach((x) => { byNo[x.no] = x; });
+    const cands = itemOut.filter((x) => x.answered > 0 && (x.wrongRate || 0) > 0);
+    cands.sort((a, b) => ((b.wrongRate || 0) - (a.wrongRate || 0)) || (b.points - a.points) || (a.no - b.no));
+    const top = cands.slice(0, 5);
+    top.forEach((x) => { byNo[x.no].topWrong = true; });
+    const topOut = top.map((x) => Object.assign({}, byNo[x.no]));
+
+    function groupBy(keyName) {
+      const groups = {};
+      items.forEach((it) => {
+        const stt = stats[it.no];
+        const key = it[keyName];
+        if (!groups[key]) groups[key] = { name: key, items: 0, points: 0, answered: 0, correct: 0, answeredPoints: 0, correctPoints: 0 };
+        const g = groups[key];
+        g.items++; g.points += it.points; g.answered += stt.answered; g.correct += stt.correct;
+        g.answeredPoints += stt.answered * it.points; g.correctPoints += stt.correct * it.points;
+      });
+      const out = Object.keys(groups).map((k) => {
+        const g = groups[k];
+        const cr = g.answeredPoints ? anR1(g.correctPoints / g.answeredPoints * 100) : null;
+        const o = {};
+        o[keyName] = g.name;
+        o.items = g.items; o.points = g.points; o.answered = g.answered; o.correct = g.correct;
+        o.correctRate = cr;
+        o.correctRateCount = g.answered ? anR1(g.correct / g.answered * 100) : null;
+        o.wrongRate = g.answeredPoints ? anR1(100 - anR1(g.correctPoints / g.answeredPoints * 100)) : null;
+        return o;
+      });
+      out.sort((a, b) => anCmp(a[keyName], b[keyName]));
+      out.sort((a, b) => b.points - a.points);
+      return out;
+    }
+
+    const categories = groupBy('category');
+    const units = groupBy('unit');
+    const catRate = {};
+    categories.forEach((c) => { catRate[c.category] = c.correctRate; });
+    const wrongTypes = {}, prescriptions = {};
+    rows.forEach((row) => {
+      const groups = {};
+      items.forEach((it, idx) => {
+        if (row.cells[idx] !== 0) return;
+        const ist = byNo[it.no];
+        const wr = ist.wrongRate == null ? 0 : ist.wrongRate;
+        const weight = (wr / 100) * it.points;
+        if (!groups[it.category]) groups[it.category] = { category: it.category, wrong: 0, pointsLost: 0, weight: 0, items: [], units: {} };
+        const g = groups[it.category];
+        g.wrong++; g.pointsLost += it.points; g.weight += weight; g.items.push(it.no);
+        g.units[it.unit] = (g.units[it.unit] || 0) + it.points;
+      });
+      const glist = Object.keys(groups).map((cat) => {
+        const g = groups[cat];
+        const catUnits = Object.keys(g.units).map((u) => [u, g.units[u]]).sort((a, b) => (b[1] - a[1]) || anCmp(a[0], b[0]));
+        const unit = catUnits.length ? catUnits[0][0] : '미분류';
+        return {
+          category: g.category, unit, wrong: g.wrong, pointsLost: g.pointsLost, weight: anR1(g.weight),
+          wrongNos: g.items.slice(), classRate: catRate[g.category] === undefined ? null : catRate[g.category]
+        };
+      });
+      const wt = glist.slice().sort((a, b) => anCmp(a.category, b.category));
+      wt.sort((a, b) => b.pointsLost - a.pointsLost);
+      wrongTypes[row.studentId] = wt;
+      const ps = glist.slice().sort((a, b) => anCmp(a.category, b.category));
+      ps.sort((a, b) => b.pointsLost - a.pointsLost);
+      ps.sort((a, b) => b.weight - a.weight);
+      prescriptions[row.studentId] = ps.slice(0, 4).map((g, i) => ({
+        rank: i + 1, category: g.category, unit: g.unit, wrong: g.wrong, pointsLost: g.pointsLost, weight: g.weight,
+        wrongNos: g.wrongNos.slice(),
+        action: g.unit + ' · ' + g.category + ' 유형 오답 ' + g.wrong + '문항 다시 풀기 → 유사 문항 3개 연습'
+      }));
+    });
+
+    return {
+      ok: true, engine: 'local-fallback', version: '4.0',
+      meta: {
+        roundId: String(roundIn.id || ''), roundName: String(roundIn.name || ''),
+        itemCount: items.length, totalPoints,
+        studentCount: students.length,
+        answeredStudents: rows.filter((r) => r.answered > 0).length,
+        filterClassId: flt
+      },
+      matrix: rows, items: itemOut, topWrong: topOut, categories, units, wrongTypes, prescriptions
+    };
+  }
+
+  /* ── API 호출: 미니앱 app.py 우선, 실패(404·네트워크) 시 위 폴백 결과를 그대로 쓴다 ── */
+  function analyticsCacheKey(kind, body) { return kind + ':' + anHash(JSON.stringify(body)); }
+
+  function getAnalyticsSync(kind, body) {
+    const key = analyticsCacheKey(kind, body);
+    let hit = AN.cache[key];
+    if (!hit) {
+      hit = kind === 'student' ? localStudentAnalytics(body) : localRoundAnalytics(body);
+      hit.engine = 'local-fallback';
+      AN.cache[key] = hit;
+      const keys = Object.keys(AN.cache);
+      if (keys.length > 80) delete AN.cache[keys[0]];
+    }
+    if (hit.engine !== 'backend' && GB_ANALYTICS_API && !AN.inflight[key] && !AN.backendDown && typeof fetch === 'function') kickAnalyticsBackend(kind, body, key);
+    return hit;
+  }
+
+  function kickAnalyticsBackend(kind, body, key) {
+    if (AN.inflight[key]) return;
+    AN.inflight[key] = true;
+    fetch('api/analytics/' + kind, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json;charset=utf-8' },
+      body: JSON.stringify(body),
+      cache: 'no-store'
+    }).then((r) => {
+      if (!r.ok) throw new Error('http ' + r.status);
+      return r.json();
+    }).then((data) => {
+      if (!data || data.ok !== true) throw new Error('bad');
+      const had = AN.cache[key];
+      const a = canon(Object.assign({}, data, { engine: '', version: '' }));
+      const b = had ? canon(Object.assign({}, had, { engine: '', version: '' })) : '';
+      data.engine = 'backend';
+      AN.cache[key] = data;
+      AN.backend = 'app.py';
+      if (a !== b && typeof AN.onUpdate === 'function') AN.onUpdate(kind);
+    }).catch(() => {
+      // GitHub Pages(정적 호스팅)처럼 api/analytics/* 가 없는 곳 — 이 세션에서는 로컬 폴백만 쓴다.
+      AN.backendDown = true;
+      AN.backend = 'local-fallback';
+    }).then(() => { delete AN.inflight[key]; });
+  }
+
+  /* ── 분석 요청 본문(화면 → app.py). 계산에 필요한 원자료만 담는다 ── */
+  function studentAnalyticsBody(ci, s, per) {
+    const c = G().classes[ci];
+    const R = per ? per.rounds : rpRange();
+    const attB = attBounds(R, per);
+    const map = G().attendance || {};
+    const attendance = [];
+    Object.keys(map).forEach((d) => {
+      if (!DATE_RE.test(d)) return;
+      if (attB.start && d < attB.start) return;
+      if (attB.end && d > attB.end) return;
+      const rec = map[d] && map[d][s.id];
+      if (rec) attendance.push({ date: d, a: rec.a || '', h: rec.h || '' });
+    });
+    const ridSet = {};
+    R.forEach((r) => { ridSet[r.id] = true; });
+    const classes = G().classes.map((cc) => ({
+      id: cc.id, name: cc.name,
+      students: cc.students.map((x) => {
+        const scores = {};
+        Object.keys(x.scores || {}).forEach((rid) => { if (ridSet[rid]) scores[rid] = x.scores[rid]; });
+        return { id: x.id, name: x.name, scores };
+      })
+    }));
+    return {
+      gradeName: G().name, className: c ? c.name : '',
+      student: { id: s.id, name: s.name },
+      rounds: R.map((r) => ({ id: r.id, name: r.name, total: r.total, date: r.date || '' })),
+      classes, attendance
+    };
+  }
+
+  function roundAnalyticsBody(rid, filterClassId) {
+    const r = roundById(rid);
+    const bp = bpOf(rid);
+    const classes = G().classes.map((cc) => ({ id: cc.id, name: cc.name, students: cc.students.map((s) => ({ id: s.id, name: s.name })) }));
+    const responses = {};
+    const rr = (G().itemResponses && G().itemResponses[rid]) || {};
+    Object.keys(rr).forEach((sid) => {
+      const a = rr[sid] && rr[sid].answers;
+      if (!a) return;
+      const packed = {};
+      Object.keys(a).forEach((no) => {
+        const x = a[no];
+        if (x) packed[no] = [x.raw == null ? '' : String(x.raw), x.ok ? 1 : 0, isFinite(Number(x.conf)) ? Number(x.conf) : 1, x.edited ? 1 : 0];
+      });
+      if (Object.keys(packed).length) responses[sid] = { answers: packed };
+    });
+    return {
+      round: r ? { id: r.id, name: r.name, total: r.total, date: r.date || '' } : { id: String(rid || ''), name: '', total: 0, date: '' },
+      blueprint: bp ? { roundId: rid, items: bp.items } : null,
+      classes, responses, filterClassId: filterClassId || 'all'
+    };
+  }
+
+  /* ── 블루프린트(정답·문항 정보) ── */
+  function bpIdOf(rid) {
+    const r = roundById(rid);
+    if (r && r.blueprintId && G().blueprints && G().blueprints[r.blueprintId]) return r.blueprintId;
+    if (G().blueprints && G().blueprints['bp-' + rid]) return 'bp-' + rid;
+    if (r && r.blueprintId) return r.blueprintId;
+    return 'bp-' + rid;
+  }
+  function bpOf(rid) {
+    if (!G().blueprints) return null;
+    const r = roundById(rid);
+    if (r && r.blueprintId && G().blueprints[r.blueprintId]) return G().blueprints[r.blueprintId];
+    return G().blueprints['bp-' + rid] || G().blueprints[rid] || null;
+  }
+  function saveBlueprint(rid, items) {
+    const r = roundById(rid);
+    if (!r || !Array.isArray(items) || !items.length) return null;
+    const g = G();
+    if (!g.blueprints || typeof g.blueprints !== 'object') g.blueprints = {};
+    const id = (r.blueprintId && g.blueprints[r.blueprintId]) ? r.blueprintId : ('bp-' + rid);
+    const clean = items.map((it) => ({
+      no: Math.floor(Number(it.no)),
+      answer: it.answer == null ? '' : String(it.answer).trim(),
+      points: isFinite(Number(it.points)) && Number(it.points) > 0 ? Number(it.points) : 1,
+      unit: String(it.unit == null ? '' : it.unit).trim() || '미분류',
+      category: String(it.category == null ? '' : it.category).trim() || '기타',
+      difficulty: String(it.difficulty == null ? '' : it.difficulty).trim()
+    })).filter((it) => it.no >= 1 && it.answer).sort((a, b) => a.no - b.no);
+    const uniq = []; const seen = {};
+    clean.forEach((it) => { if (seen[it.no]) return; seen[it.no] = 1; uniq.push(it); });
+    if (!uniq.length) return null;
+    const bp = { roundId: rid, sheetType: 'manual', totalQuestions: uniq.length, updatedAt: new Date().toISOString(), items: uniq };
+    g.blueprints[id] = bp;
+    r.blueprintId = id;
+    r.total = uniq.length;            // 정답표가 회차의 문항수를 정의한다
+    return bp;
+  }
+  function deleteBlueprint(rid) {
+    const r = roundById(rid);
+    const id = bpIdOf(rid);
+    if (G().blueprints) delete G().blueprints[id];
+    if (r) r.blueprintId = '';
+  }
+
+  /* 붙여넣기 파서 — 엑셀(탭) / CSV(쉼표·세미콜론, 따옴표 허용)
+     열: 문항번호, 정답, 배점, 단원, 유형, 난이도 (앞의 2열만 있어도 됨 · 배점 생략=1점) */
+  function splitBpLine(line) {
+    if (line.indexOf('\t') >= 0) return line.split('\t').map((c) => c.trim());
+    const out = []; let cur = ''; let q = false;
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+      if (q) { if (ch === '"') { if (line[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += ch; }
+      else if (ch === '"') q = true;
+      else if (ch === ',' || ch === ';') { out.push(cur.trim()); cur = ''; }
+      else cur += ch;
+    }
+    out.push(cur.trim());
+    return out;
+  }
+  function parseBlueprintText(text) {
+    const rawLines = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+    const items = []; const errors = []; const seen = {};
+    let rowNo = 0;
+    rawLines.forEach((raw, li) => {
+      const line = raw.trim();
+      if (!line || line[0] === '#') return;
+      rowNo++;
+      const cells = splitBpLine(line);
+      if (rowNo === 1 && /문항|번호|no\.?/i.test(cells[0] || '') && /정답|answer|답/i.test(cells.join(' '))) return;   // 헤더 줄 건너뜀
+      const noTxt = String(cells[0] || '').replace(/[^0-9]/g, '');
+      const no = noTxt === '' ? NaN : Number(noTxt);
+      if (!isFinite(no) || no < 1 || Math.floor(no) !== no) { errors.push((li + 1) + '행: 문항번호가 올바르지 않습니다(' + (cells[0] || '빈칸') + ')'); return; }
+      if (seen[no]) { errors.push((li + 1) + '행: 문항번호 ' + no + ' 중복'); return; }
+      const answer = String(cells[1] == null ? '' : cells[1]).trim();
+      if (!answer) { errors.push((li + 1) + '행: 정답이 비어 있습니다'); return; }
+      let points = 1;
+      if (cells[2] != null && String(cells[2]).trim() !== '') {
+        points = Number(String(cells[2]).replace(/[^0-9.\-]/g, ''));
+        if (!isFinite(points) || points <= 0) { errors.push((li + 1) + '행: 배점이 올바르지 않습니다(' + cells[2] + ')'); return; }
+      }
+      seen[no] = 1;
+      items.push({
+        no: Math.floor(no), answer, points,
+        unit: String(cells[3] == null ? '' : cells[3]).trim() || '미분류',
+        category: String(cells[4] == null ? '' : cells[4]).trim() || '기타',
+        difficulty: String(cells[5] == null ? '' : cells[5]).trim()
+      });
+    });
+    items.sort((a, b) => a.no - b.no);
+    if (!items.length && !errors.length) errors.push('붙여넣은 내용이 없습니다.');
+    return { ok: errors.length === 0 && items.length > 0, items, errors };
+  }
+
+  /* ── 문항 O/X 응답 편집 ── */
+  function itemResponsesOf(g) {
+    const gg = g || G();
+    if (!gg.itemResponses || typeof gg.itemResponses !== 'object') gg.itemResponses = {};
+    return gg.itemResponses;
+  }
+  function ansOf(rid, sid) {
+    const m = itemResponsesOf();
+    const rec = m[rid] && m[rid][sid];
+    return (rec && rec.answers) ? rec.answers : null;
+  }
+  function syncRoundScores(rid, onlySid) {
+    const g = G();
+    const r = roundById(rid);
+    const bp = bpOf(rid);
+    if (!r || !bp) return;
+    const map = itemResponsesOf(g);
+    const byStu = map[rid] || {};
+    g.classes.forEach((c) => c.students.forEach((s) => {
+      if (onlySid && s.id !== onlySid) return;
+      const rec = byStu[s.id];
+      const ans = (rec && rec.answers) || {};
+      let answered = 0, correct = 0;
+      bp.items.forEach((it) => { const a = ans[String(it.no)]; if (!a) return; answered++; if (a.ok) correct++; });
+      if (answered > 0) s.scores[rid] = correct;      // 기존 rounds 총점(맞은 개수) 자동 동기화
+      else delete s.scores[rid];
+    }));
+  }
+  function setItemAnswer(rid, sid, no, ok, noSync) {
+    const g = G();
+    const r = roundById(rid);
+    const bp = bpOf(rid);
+    if (!r || !bp) return false;
+    const item = bp.items.find((it) => it.no === Number(no));
+    if (!item) return false;
+    const map = itemResponsesOf(g);
+    const key = String(item.no);
+    if (ok == null) {
+      const byStu = map[rid];
+      const rec = byStu && byStu[sid];
+      if (rec && rec.answers) delete rec.answers[key];
+      if (rec && (!rec.answers || !Object.keys(rec.answers).length)) delete byStu[sid];
+      if (byStu && !Object.keys(byStu).length) delete map[rid];
+    } else {
+      const byStu = map[rid] || (map[rid] = {});
+      let rec = byStu[sid];
+      if (!rec) rec = byStu[sid] = { source: 'manual', answers: {} };
+      if (!rec.answers) rec.answers = {};
+      rec.answers[key] = { raw: ok ? String(item.answer || 'O') : 'X', ok: !!ok, conf: 1, edited: true };
+      rec.updatedAt = new Date().toISOString();
+    }
+    if (!noSync) syncRoundScores(rid, sid);
+    return true;
+  }
+  function bulkItemAnswer(rid, itemNo, ok, sids) {
+    const bp = bpOf(rid);
+    if (!bp) return 0;
+    const targets = (Array.isArray(sids) && sids.length) ? sids : [];
+    const nos = (itemNo === 'all' || itemNo == null || itemNo === '') ? bp.items.map((it) => it.no) : [Number(itemNo)];
+    let n = 0;
+    targets.forEach((sid) => { nos.forEach((no) => { if (setItemAnswer(rid, sid, no, ok, true)) n++; }); });
+    syncRoundScores(rid);
+    return n;
+  }
+
+  /* ── 2쪽 학습 처방 — studyPlans[roundId][studentId] ── */
+  const PAGE2_CHECKLIST = ['틀린 문항 다시 풀기', '개념 노트 정리', '유사 문항 3개 풀기'];
+  function studyPlansOf(g) { const gg = g || G(); if (!gg.studyPlans || typeof gg.studyPlans !== 'object') gg.studyPlans = {}; return gg.studyPlans; }
+  function getStudyPlan(rid, sid) { const m = studyPlansOf(); return (m[rid] && m[rid][sid]) || null; }
+  function putStudyPlan(rid, sid, plan) {
+    const m = studyPlansOf();
+    if (!m[rid]) m[rid] = {};
+    plan.updatedAt = new Date().toISOString();
+    m[rid][sid] = plan;
+    return plan;
+  }
+  function mergedStudyPlan(rid, sid, presc) {
+    const saved = getStudyPlan(rid, sid) || {};
+    const savedPrio = Array.isArray(saved.priorities) ? saved.priorities : [];
+    const priorities = (presc || []).map((p) => {
+      const prev = savedPrio.find((x) => x.rank === p.rank && x.category === p.category);
+      return Object.assign({}, p, { done: !!(prev && prev.done) });
+    });
+    const checklist = (Array.isArray(saved.checklist) && saved.checklist.length)
+      ? saved.checklist.map((x) => ({ text: String(x.text || ''), done: !!x.done }))
+      : PAGE2_CHECKLIST.map((t) => ({ text: t, done: false }));
+    const gnum = (saved.goalScore == null || saved.goalScore === '') ? null : Number(saved.goalScore);
+    return { goalScore: (gnum == null || !isFinite(gnum)) ? null : clamp(Math.round(gnum), 0, 100), priorities, checklist };
+  }
+
   function renderStats() {
     const selR = $('#stRound'), selC = $('#stClass');
     const kpis = $('#stKpis'), tbl = $('#stTable'), trend = $('#stTrend');
@@ -4656,6 +5673,56 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const sheetSub = esc(G().name) + ' · ' + esc(c.name) + ' · ' + esc(s.name) + ' · ' + esc(per ? per.periodText : rpLabel());
     const headSub = per ? '시험일 순 · 최신 회차 우선' : '점수 = 맞은 개수 ÷ 문항수 × 100';
 
+    // ── Phase 1: 1쪽 강화 — /api/analytics/student (미니앱 app.py 정본 · 정적 호스팅은 동일 규칙 폴백) ──
+    const an = getAnalyticsSync('student', studentAnalyticsBody(ci, s, per));
+    const ak = an.kpis || {};
+    const kAvg = ak.avg != null ? ak.avg : avg;
+    const kMax = ak.max != null ? ak.max : best;
+    const kPct = ak.percentile;
+    const kDelta = ak.delta;
+    const kAtt = ak.attended != null ? ak.attended : taken.length;
+    const kTotal = ak.total != null ? ak.total : R.length;
+    const kDeltaCls = kDelta == null ? '' : (kDelta > 0 ? ' up' : kDelta < 0 ? ' down' : '');
+    const kDeltaVal = kDelta == null ? '–' : (kDelta > 0 ? '▲+' + fmt(kDelta) : (kDelta < 0 ? '▼−' + fmt(Math.abs(kDelta)) : '–0.0'));
+    const kDeltaSub = kDelta == null ? '직전 회차 기록 없음' : ((ak.latest ? ak.latest.name : '') + ' 기준');
+    const kpiHTML = '<div class="sh-kpis sh-kpi6">' +
+      '<div class="sh-kpi pk-blue"><div class="k">본인 평균</div><div class="v">' + fmt(kAvg) + '<small>점</small></div>' +
+      '<div class="s">' + avgNote + '</div></div>' +
+      '<div class="sh-kpi pk-slate"><div class="k">최고 점수</div><div class="v">' + fmt(kMax) + '<small>점</small></div>' +
+      '<div class="s">' + (kMax == null ? '기록 없음' : kMax === 100 ? '만점 달성' : '개인 최고 기록') + '</div></div>' +
+      '<div class="sh-kpi pk-mint"><div class="k">상위 %</div><div class="v">' + (kPct == null ? '–' : kPct) + '<small>%</small></div>' +
+      '<div class="s">' + (ak.rank != null ? '학년 ' + ak.rank + ' / ' + ak.of + '명' : '등수 없음') + '</div></div>' +
+      '<div class="sh-kpi pk-mint"><div class="k">응시 회차</div><div class="v">' + kAtt + '<small> / ' + kTotal + '회</small></div>' +
+      '<div class="s">미응시 ' + (kTotal - kAtt) + '회</div></div>' +
+      '<div class="sh-kpi pk-amber"><div class="k">직전 대비</div><div class="v' + kDeltaCls + '" style="' + (kDelta > 0 ? 'color:#047857' : kDelta < 0 ? 'color:#B91C1C' : '') + '">' + kDeltaVal + '<small>점</small></div>' +
+      '<div class="s">' + esc(kDeltaSub) + '</div></div>' +
+      '<div class="sh-kpi pk-blue"><div class="k">최근 등수</div><div class="v">' + (recent ? recent.m.rankClass : '–') +
+      '<small>' + (recent ? ' / ' + recent.m.nc + '명' : '') + '</small></div>' +
+      '<div class="s">' + recentSub + '</div></div>' +
+      '</div>';
+    const chipList = (arr, cls) => (arr && arr.length)
+      ? arr.map((c) => '<span class="sh-chip ' + cls + '">' + esc(c.label) + ' <em>' + fmt(c.score) + '점 · ' + (c.delta >= 0 ? '+' : '−') + fmt(Math.abs(c.delta)) + '</em></span>').join('')
+      : '<span class="sh-chip none">해당 없음</span>';
+    const anChips = (ak.avg != null)
+      ? '<div class="sh-chips"><span class="sh-chip-lb">강점 단원</span>' + chipList((an.chips || {}).strengths, 'up') +
+        '<span class="sh-chip-lb" style="margin-left:6px">취약 단원</span>' + chipList((an.chips || {}).weaknesses, 'down') + '</div>'
+      : '';
+    const anSummary = an.summary
+      ? '<div class="sh-summary"><span class="lb">한줄 요약</span><span>' + esc(an.summary) + '</span></div>'
+      : '';
+    const hist = an.histogram || null;
+    let histHTML = '';
+    if (hist && hist.bins && hist.bins.length) {
+      const maxC = Math.max.apply(null, hist.bins.map((b) => b.count).concat([1]));
+      const bars = hist.bins.map((b, i) => {
+        const h = b.count ? Math.max(4, Math.round((b.count / maxC) * 100)) : 0;
+        return '<div class="hb' + (hist.studentBin === i ? ' me' : '') + '"><em>' + (b.count || '') + '</em><i style="height:' + h + '%"></i></div>';
+      }).join('');
+      const labs = hist.bins.map((b) => '<span>' + b.from + '~' + b.to + '</span>').join('');
+      histHTML = '<div class="sh-h"><h3>최근 회차 점수 분포</h3><span>' + esc(hist.roundName || '') + ' · ' + esc(hist.populationLabel || '') + ' ' + (hist.population || 0) + '명 · 10점 구간</span></div>' +
+        '<div class="sh-hist">' + bars + '</div><div class="sh-hist-labels">' + labs + '</div>';
+    }
+
     return '<div class="sheet" data-kind="personal">' +
       '<div class="sh-band"><div>' +
       '<div class="kick">' + sheetKick + '</div>' +
@@ -4672,18 +5739,10 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '<span>출력일<b>' + todayStr() + '</b></span>' +
       '</div>' +
 
-      '<div class="sh-kpis">' +
-      '<div class="sh-kpi pk-blue"><div class="k">본인 평균</div><div class="v">' + fmt(avg) + '<small>점</small></div>' +
-      '<div class="s">' + avgNote + '</div></div>' +
-      '<div class="sh-kpi pk-mint"><div class="k">응시 회차</div><div class="v">' + taken.length + '<small>회</small></div>' +
-      '<div class="s">미응시 ' + (R.length - taken.length) + '회</div></div>' +
-      '<div class="sh-kpi pk-slate"><div class="k">최고 점수</div><div class="v">' + fmt(best) + '<small>점</small></div>' +
-      '<div class="s">' + (best == null ? '기록 없음' : best === 100 ? '만점 달성' : '개인 최고 기록') + '</div></div>' +
-      '<div class="sh-kpi pk-amber"><div class="k">최근 등수</div><div class="v">' + (recent ? recent.m.rankClass : '–') +
-      '<small>' + (recent ? ' / ' + recent.m.nc + '명' : '') + '</small></div>' +
-      '<div class="s">' + recentSub + '</div></div>' +
-      '</div>' +
+      kpiHTML +
       attStripHTML(attSt) +
+      anSummary +
+      anChips +
 
       '<div class="sh-h"><h3>회차별 성적</h3><span>' + headSub + '</span></div>' +
       '<table class="sht"><colgroup><col style="width:30%"><col style="width:12%"><col style="width:13%">' +
@@ -4701,6 +5760,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '<em><i style="background:#94A3B8"></i>학년 평균</em></span></div>' +
       '<div class="sh-bars">' + grid + barGroups + '</div>' +
       '<div class="sh-labels">' + labels + '</div>' +
+      histHTML +
 
       '<div class="sh-h"><h3>내 위치 · 0~100점 분포</h3><span>점 하나 = 학생 1명</span></div>' +
       strips +
@@ -4716,6 +5776,123 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '<span>' + todayStr() + ' 출력</span></div>' +
       '</div>';
   }
+  /* ══════════════════════════════════════════════════════════
+     Phase 2 — A4 2쪽: 문항 분석 & 학습 처방
+     · 정답표(blueprint) + 문항 응답(itemResponses)이 있는 회차·학생에게만 추가로 붙는다
+       → 기존 회차/학생은 1쪽 그대로(1페이지 PDF 유지)
+  ══════════════════════════════════════════════════════════ */
+  function page2RoundFor(s, R) {
+    let found = null;
+    (R || []).forEach((r) => {
+      const bp = bpOf(r.id);
+      if (!bp) return;
+      const rec = G().itemResponses && G().itemResponses[r.id] && G().itemResponses[r.id][s.id];
+      const ans = rec && rec.answers ? rec.answers : null;
+      if (ans && Object.keys(ans).length) found = r;
+    });
+    return found;
+  }
+
+  function personalPage2(ci, s, per, r2) {
+    const c = G().classes[ci];
+    const rid = r2.id;
+    const res = getAnalyticsSync('round', roundAnalyticsBody(rid, 'all'));
+    const row = (res.matrix || []).find((m) => m.studentId === s.id) || null;
+    const presc = (res.prescriptions || {})[s.id] || [];
+    const wts = (res.wrongTypes || {})[s.id] || [];
+    const plan = mergedStudyPlan(rid, s.id, presc);
+    const cats = res.categories || [];
+    const wrongByCat = {};
+    wts.forEach((x) => { wrongByCat[x.category] = x; });
+    const totalPts = res.meta ? res.meta.totalPoints : 0;
+    const itemCount = res.meta ? res.meta.itemCount : 0;
+    const scored = row ? row.score : null;
+    const correct = row ? row.correct : 0;
+    const answered = row ? row.answered : 0;
+    const wrongCount = Math.max(0, answered - correct);
+    const wrongNos = row && row.wrongNos ? row.wrongNos : [];
+    const nosText = wrongNos.length ? (wrongNos.length > 10 ? wrongNos.slice(0, 10).join(', ') + ' …' : wrongNos.join(', ')) : '–';
+    const catRows = cats.map((cat) => {
+      const w = wrongByCat[cat.category];
+      const wrong = w ? w.wrong : 0;
+      const lost = w ? w.pointsLost : 0;
+      const wnos = w && w.wrongNos ? w.wrongNos : [];
+      const wtxt = wnos.length ? (wnos.length > 8 ? wnos.slice(0, 8).join(', ') + ' …' : wnos.join(', ')) : '–';
+      const rate = cat.correctRate;
+      return '<tr class="' + (wrong ? 'wrong' : '') + '">' +
+        '<td class="nm">' + esc(cat.category) + '</td>' +
+        '<td class="num">' + cat.items + '문항</td>' +
+        '<td class="num">' + fmt(cat.points) + '점</td>' +
+        '<td class="num' + (wrong ? ' lo' : '') + '">' + wrong + '</td>' +
+        '<td class="num">' + fmt(lost) + '점</td>' +
+        '<td class="num">' + esc(wtxt) + '</td>' +
+        '<td class="num' + (rate != null && rate < 60 ? ' lo' : '') + '">' + (rate == null ? '–' : fmt(rate) + '%') + '</td></tr>';
+    }).join('');
+    const prioCards = plan.priorities.length ? plan.priorities.map((p, i) => (
+      '<div class="sp-card' + (p.done ? ' on' : '') + '">' +
+      '<button type="button" class="sp-chk" data-sp="prio" data-i="' + i + '" aria-pressed="' + (p.done ? 'true' : 'false') + '" aria-label="우선순위 ' + p.rank + ' 완료">✓</button>' +
+      '<div class="sp-body"><div class="sp-title">' + p.rank + '순위 · ' + esc(p.category) + '<em>' + esc(p.unit) + '</em></div>' +
+      '<div class="sp-act">' + esc(p.action) + '</div>' +
+      '<div class="sp-meta">오답 ' + p.wrong + '문항 (배점 ' + fmt(p.pointsLost) + '점) · 가중치 ' + fmt(p.weight) + '</div></div></div>'
+    )).join('') : '<div class="sp-card" style="grid-column:1/-1"><div class="sp-body"><div class="sp-title">틀린 문항이 없습니다</div><div class="sp-act">만점입니다 — 다음 시험에서도 실수 없는 마무리를 이어가세요.</div></div></div>';
+    const chkItems = plan.checklist.map((x, i) => (
+      '<div class="sp-item' + (x.done ? ' done' : '') + '"><button type="button" class="sp-chk" data-sp="chk" data-i="' + i + '" aria-pressed="' + (x.done ? 'true' : 'false') + '" aria-label="' + esc(x.text) + ' 체크">✓</button><span>' + esc(x.text) + '</span></div>'
+    )).join('');
+    const goalText = plan.goalScore == null ? '' : String(plan.goalScore);
+    const goalHint = scored == null ? '이번 회차 득점 없음'
+      : (plan.goalScore == null ? '이번 회차 ' + fmt(scored) + '점 · 목표를 입력해 저장하세요'
+        : '이번 회차 ' + fmt(scored) + '점 대비 ' + (plan.goalScore - scored >= 0 ? '+' : '−') + fmt(Math.abs(plan.goalScore - scored)) + '점');
+    const doneCount = plan.priorities.filter((p) => p.done).length;
+    const rateText = answered ? fmt(Math.round(correct / answered * 1000) / 10) : '–';
+
+    return '<div class="sheet" data-kind="personal2" data-p2-rid="' + esc(rid) + '" data-p2-sid="' + esc(s.id) + '">' +
+      '<div class="sh-band"><div>' +
+      '<div class="kick">Study Prescription · Item Analysis · Page 2</div>' +
+      '<h1>' + esc(REPORT_BRAND.subject + ' 학습 처방') + '</h1>' +
+      '<div class="bandsub">' + esc(G().name) + ' · ' + esc(c.name) + ' · ' + esc(s.name) + ' · ' + esc(r2.name) + '</div>' +
+      '</div><div class="pbrand sm"><img src="' + REPORT_LOGO + '" alt="' + esc(REPORT_BRAND.kr + ' ' + REPORT_BRAND.en) + '"></div></div>' +
+
+      '<div class="sh-meta">' +
+      '<span>회차<b>' + esc(r2.name) + '</b></span>' +
+      '<span>응시일<b>' + (dateOf(r2) ? esc(dateOf(r2)) : '–') + '</b></span>' +
+      '<span>득점<b>' + fmt(scored) + ' / 100점</b></span>' +
+      '<span>정답<b>' + correct + ' / ' + itemCount + '문항</b></span>' +
+      '<span>응답<b>' + answered + ' / ' + itemCount + '문항</b></span>' +
+      '<span>총 배점<b>' + fmt(totalPts) + '점</b></span>' +
+      '<span>출력일<b>' + todayStr() + '</b></span>' +
+      '</div>' +
+
+      '<div class="sh-kpis">' +
+      '<div class="sh-kpi pk-blue"><div class="k">이번 회차 득점</div><div class="v">' + fmt(scored) + '<small>점</small></div><div class="s">' + esc(r2.name) + '</div></div>' +
+      '<div class="sh-kpi"><div class="k">정답 문항</div><div class="v">' + correct + '<small> / ' + itemCount + '</small></div><div class="s">정답률 ' + rateText + '%</div></div>' +
+      '<div class="sh-kpi"><div class="k">틀린 문항</div><div class="v" style="color:#B91C1C">' + wrongCount + '<small>문항</small></div><div class="s">' + esc(nosText) + '</div></div>' +
+      '<div class="sh-kpi"><div class="k">앞으로 공부할 것 완료</div><div class="v">' + doneCount + '<small> / ' + plan.priorities.length + '</small></div><div class="s">체크하면 이 기기·시트에 저장</div></div>' +
+      '</div>' +
+
+      '<div class="sh-h"><h3>1. 틀린 문제 유형 요약</h3><span>유형별 맞음·틀림과 틀린 문항 번호 · 전체 정답률(배점 가중)</span></div>' +
+      '<table class="sht"><thead><tr><th style="width:15%">유형</th><th>문항</th><th>배점</th><th>내 틀림</th><th>배점 손실</th><th style="width:27%">틀린 문항</th><th>전체 정답률</th></tr></thead>' +
+      '<tbody>' + (catRows || '<tr><td colspan="7">유형 정보가 없습니다.</td></tr>') + '</tbody></table>' +
+
+      '<div class="sh-h"><h3>2. 앞으로 공부할 것 — 우선순위 1~4</h3><span>오답률 × 배점 가중치 순 · 체크하면 저장됩니다</span></div>' +
+      '<div class="sheet-sp">' + prioCards + '</div>' +
+
+      '<div class="sh-h"><h3>3. 다음 시험 목표 점수 &amp; 체크리스트</h3><span>입력·체크는 이 기기와 시트에 저장됩니다</span></div>' +
+      '<div class="sp-goal"><span class="lb">다음 시험 목표</span><input type="number" data-sp="goal" min="0" max="100" step="1" inputmode="numeric" value="' + goalText + '" placeholder="예: 85" aria-label="다음 시험 목표 점수"><span class="lb">점</span><span class="hint2">' + esc(goalHint) + '</span></div>' +
+      '<div class="sp-list">' + chkItems + '</div>' +
+
+      '<div class="sh-foot"><span>' + esc(G().name) + ' · ' + esc(c.name) + ' · ' + esc(s.name) + ' · ' + esc(r2.name) + ' · 학습 처방 (2/2쪽)</span><span>' + todayStr() + ' 출력</span></div>' +
+      '</div>';
+  }
+
+  /* 개인 성적표 묶음: [1쪽] + (문항 응답이 있으면) [2쪽] */
+  function personalPages(ci, s, per) {
+    const R = per ? per.rounds : rpRange();
+    const out = [personalSheet(ci, s, per)];
+    const r2 = page2RoundFor(s, R);
+    if (r2) out.push(personalPage2(ci, s, per, r2));
+    return out;
+  }
+
   function classSheet(ci, rid) {
     const c = G().classes[ci];
     const R = rpRange();
@@ -4885,7 +6062,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         '<label class="field"><span>반</span><select id="rpClass">' + G().classes.map((x, i) => '<option value="' + i + '"' + (i === ci ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>' +
         '<label class="field"><span>학생</span><select id="rpStudent">' + c.students.map((x) => '<option value="' + esc(x.id) + '"' + (x.id === U.rs ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select></label>';
       if (s) {
-        host.innerHTML = personalSheet(ci, s);
+        host.innerHTML = personalPages(ci, s).join('');
         fitSheet(host);
         $('#repComment').value = G().comments[s.id] || '';
       } else {
@@ -4910,7 +6087,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       } else if (!per.rounds.length) {
         host.innerHTML = periodEmptyHTML(per);
       } else {
-        host.innerHTML = personalSheet(ci, ps, per);
+        host.innerHTML = personalPages(ci, ps, per).join('');
         fitSheet(host);
       }
       $('#repComment').value = ps ? (G().comments[ps.id] || '') : '';
@@ -4973,7 +6150,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       backup = root.getAttribute('style') || '';
       root.setAttribute('style', 'display:block;position:fixed;left:-10000px;top:0;width:794px;visibility:hidden');
     }
-    root.querySelectorAll('.sheet[data-kind="personal"]').forEach((el) => {
+    root.querySelectorAll('.sheet[data-kind="personal"], .sheet[data-kind="personal2"]').forEach((el) => {
       el.classList.remove('pcompact', 'pxs');
       const tiers = ['pcompact', 'pxs'];
       for (let i = 0; i < tiers.length && el.scrollHeight > 1123; i++) el.classList.add(tiers[i]);
@@ -5120,7 +6297,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     fitPersonalSheets(root);
     fitBarLabels(root);
     let over = false;
-    root.querySelectorAll('.sheet[data-kind="personal"]').forEach((el) => { if (el.scrollHeight > 1123) over = true; });
+    root.querySelectorAll('.sheet[data-kind="personal"], .sheet[data-kind="personal2"]').forEach((el) => { if (el.scrollHeight > 1123) over = true; });
     if (over) { fitPersonalSheets(root); fitBarLabels(root); }
   }
 
@@ -5135,14 +6312,14 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       const c = G().classes[U.rc];
       const s = currentStudent();
       if (!c || !s) return null;
-      return { htmls: [personalSheet(U.rc, s)], filename: '성적표_' + safeName(G().name) + '_' + safeName(c.name) + '_' + safeName(s.name) + rangeFileTag() + '.pdf' };
+      return { htmls: personalPages(U.rc, s), filename: '성적표_' + safeName(G().name) + '_' + safeName(c.name) + '_' + safeName(s.name) + rangeFileTag() + '.pdf' };
     }
     if (isPeriodMode(U.rm)) {
       const per = periodOf(U.rm);
       const c = G().classes[U.rc], s = currentStudent();
       if (!per || !per.rounds.length || !c || !s) return null;
       return {
-        htmls: [personalSheet(U.rc, s, per)],
+        htmls: personalPages(U.rc, s, per),
         filename: per.fileTag + '_' + safeName(G().name) + '_' + safeName(c.name) + '_' + safeName(s.name) + '.pdf'
       };
     }
@@ -5159,14 +6336,14 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       const per = periodOf(U.rm);
       if (!per || !per.rounds.length || !c || !c.students.length) return null;
       return {
-        htmls: c.students.map((s) => personalSheet(U.rc, s, per)),
+        htmls: c.students.reduce((arr, s) => arr.concat(personalPages(U.rc, s, per)), []),
         filename: per.fileTag + '_' + safeName(G().name) + '_' + safeName(c.name) + '_전원.pdf'
       };
     }
     const R = rpRange();
     if (!R.length) return null;
     if (!c || !c.students.length) return null;
-    const htmls = c.students.map((s) => personalSheet(U.rc, s));
+    const htmls = c.students.reduce((arr, s) => arr.concat(personalPages(U.rc, s)), []);
     return { htmls, filename: '성적표_' + safeName(G().name) + '_' + safeName(c.name) + '_전원' + rangeFileTag() + '.pdf' };
   }
 
@@ -5294,8 +6471,9 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   const SYNC_DELAY = 1200;
   const SYNC_TIMEOUT = 20000;
   const SYNC_URL_RE = /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+  const SYNC_TOKEN_KEY = 'gradebook-sync-token';   // 선택: Code.gs 스크립트 속성 GB_SYNC_TOKEN 과 같은 값 — 이 기기에만 저장(저장소에 커밋하지 않는다)
 
-  const SYNC = { url: '', state: 'off', at: 0, serverAt: '', msg: '', pulling: false, sending: false, again: false, timer: null, lastJson: '' };
+  const SYNC = { url: '', token: '', state: 'off', at: 0, serverAt: '', msg: '', pulling: false, sending: false, again: false, timer: null, lastJson: '' };
 
   function deviceName() {
     let n = '';
@@ -5313,11 +6491,16 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     try { u = localStorage.getItem(SYNC_URL_KEY) || ''; } catch (e) { }
     try { off = localStorage.getItem(SYNC_OFF_KEY) === '1'; } catch (e) { }
     SYNC.url = String(u || (off ? '' : (DEFAULT_SYNC_URL || ''))).trim();
+    try { SYNC.token = localStorage.getItem(SYNC_TOKEN_KEY) || ''; } catch (e) { SYNC.token = ''; }
     try { SYNC.at = Number(localStorage.getItem(SYNC_MARK_KEY)) || 0; } catch (e) { SYNC.at = 0; }
   }
 
-  function syncSaveCfg(u) {
+  function syncSaveCfg(u, tok) {
     SYNC.url = String(u || '').trim();
+    if (tok !== undefined) {
+      SYNC.token = String(tok || '').trim();
+      try { if (SYNC.token) localStorage.setItem(SYNC_TOKEN_KEY, SYNC.token); else localStorage.removeItem(SYNC_TOKEN_KEY); } catch (e) { }
+    }
     try {
       if (SYNC.url) { localStorage.setItem(SYNC_URL_KEY, SYNC.url); localStorage.removeItem(SYNC_OFF_KEY); }
       else { localStorage.removeItem(SYNC_URL_KEY); localStorage.removeItem(SYNC_MARK_KEY); localStorage.setItem(SYNC_OFF_KEY, '1'); }
@@ -5359,6 +6542,10 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     if (!connected) {
       t.textContent = '☁️ 클라우드 동기화 · 미연결';
       s.textContent = '이 기기의 브라우저에만 저장 중 · 설정에서 Google 시트와 연결하세요';
+    } else if (SYNC.state === 'demo') {
+      dot.classList.add('warn');
+      t.textContent = '☁️ 클라우드 동기화 · 예시 데이터 보호';
+      s.textContent = SYNC.msg || '예시 데이터는 실제 시트에 올리지 않습니다 — 내 데이터를 입력하거나 초기화한 뒤 연결하세요';
     } else if (SYNC.state === 'busy') {
       dot.classList.add('busy');
       t.textContent = '☁️ 클라우드 동기화 · 동기화 중…';
@@ -5426,21 +6613,27 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     throw new Error('응답을 해석하지 못했습니다: ' + txt.slice(0, 80));
   }
 
+  function syncTokenParam() {
+    return SYNC.token ? '&token=' + encodeURIComponent(SYNC.token) : '';
+  }
+
   function syncGet(addr) {
-    const u = addr + (addr.indexOf('?') >= 0 ? '&' : '?') + 'action=get&_=' + Date.now();
+    const u = addr + (addr.indexOf('?') >= 0 ? '&' : '?') + 'action=get&_=' + Date.now() + syncTokenParam();
     return syncFetch(u, { method: 'GET' }).then(syncJsonOf);
   }
 
   function syncPost(addr, payload) {
+    const body = Object.assign({}, payload || {});
+    if (SYNC.token) body.token = SYNC.token;
     return syncFetch(addr, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(body)
     }).then(syncJsonOf);
   }
 
   function syncPing(addr) {
-    const u = addr + (addr.indexOf('?') >= 0 ? '&' : '?') + 'action=ping&_=' + Date.now();
+    const u = addr + (addr.indexOf('?') >= 0 ? '&' : '?') + 'action=ping&_=' + Date.now() + syncTokenParam();
     return syncFetch(u, { method: 'GET' }).then(syncJsonOf);
   }
 
@@ -5455,13 +6648,26 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const o = opts || {};
     if (!SYNC.url) return false;
     if (SYNC.sending) { SYNC.again = true; return false; }
-    const json = canon(S);
+    const packed = packState(S);
+    const json = canon(packed);
     if (!o.force && json === SYNC.lastJson && SYNC.state === 'ok') { paintSync(); return true; }
+    // DEV/PROD 보호: 예시·테스트 데이터(demo)는 실제(기본) 시트로 절대 올리지 않는다.
+    // 다른(사용자가 직접 넣은 DEV·테스트) 주소로는 demo:true 표시와 함께 보내 DEV 서버가 판단한다.
+    if (S.demo === true && SYNC.url === DEFAULT_SYNC_URL) {
+      SYNC.lastJson = json;
+      syncState_('demo', '예시 데이터는 실제 시트에 올리지 않습니다 — 내 데이터를 입력하거나 초기화한 뒤 연결하세요');
+      return false;
+    }
     SYNC.sending = true;
     syncState_('busy', o.auto ? '변경 사항을 올리는 중…' : '올리는 중…');
     try {
-      const res = await syncPost(SYNC.url, { data: S, client_updated_at: new Date().toISOString(), device: deviceName() });
-      if (!res || res.ok !== true) throw new Error((res && res.error) || '저장에 실패했습니다');
+      const payload = { data: packed, client_updated_at: new Date().toISOString(), device: deviceName() };
+      if (S.demo === true) payload.demo = true;
+      const res = await syncPost(SYNC.url, payload);
+      if (!res || res.ok !== true) {
+        if (res && res.code === 'demo_blocked') { SYNC.lastJson = json; syncState_('demo', res.error || ''); return false; }
+        throw new Error((res && res.error) || '저장에 실패했습니다');
+      }
       SYNC.lastJson = json;
       syncMark(res.updated_at);
       syncState_('ok');
@@ -5474,7 +6680,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     } finally {
       SYNC.sending = false;
       if (SYNC.again) { SYNC.again = false; syncAfterSave(); }
-      else if (canon(S) !== SYNC.lastJson) syncAfterSave();
+      else if (SYNC.state !== 'demo' && canon(packState(S)) !== SYNC.lastJson) syncAfterSave();
     }
   }
 
@@ -5500,8 +6706,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         return ok;
       }
 
-      const remoteJson = canon(remote);
-      const localJson = canon(S);
+      const remoteJson = stateJson(remote);
+      const localJson = stateJson(S);
       if (remoteJson === localJson) {
         SYNC.lastJson = localJson;
         syncMark(res.updated_at);
@@ -5510,9 +6716,9 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         return true;
       }
 
-      // ② 이 기기 데이터가 마지막 동기화 그대로이거나 비어 있으면 서버 것을 받는다
+      // ② 이 기기 데이터가 마지막 동기화 그대로이거나 비어 있거나 예시 데이터면 서버 것을 받는다
       const localClean = !!SYNC.lastJson && SYNC.lastJson === localJson;
-      if (localClean || !hasLocalData() || o.force) {
+      if (localClean || !hasLocalData() || S.demo === true || o.force) {
         SYNC.pulling = false;
         applyRemote(remote, res.updated_at, o);
         return true;
@@ -5539,7 +6745,7 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     U.ci = 0; U.rs = null; U.rc = 0;
     U.rid = G().rounds[0] ? G().rounds[0].id : null;
     U.vrid = U.rid; U.rr = U.rid; U.sci = 'all'; U.rpFrom = null; U.rpTo = null;
-    SYNC.lastJson = canon(S);
+    SYNC.lastJson = stateJson(S);
     writeState();
     render();
     syncMark(at);
@@ -5589,6 +6795,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       '<div class="modal-sub">PC·폰에서 같은 성적을 쓰려면 Google 시트와 연결하세요. Apps Script 웹 앱을 한 번 배포하고 그 주소(…/exec)를 붙여넣으면 됩니다.</div>' +
       '<label for="sfUrl">웹 앱 URL</label>' +
       '<input id="sfUrl" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(cur) + '">' +
+      '<label for="sfToken">동기화 토큰 <span style="font-weight:600">(선택 · Code.gs GB_SYNC_TOKEN 을 설정했을 때만)</span></label>' +
+      '<input id="sfToken" type="password" autocomplete="off" spellcheck="false" placeholder="비워 두면 토큰 없이 연결" value="' + esc(SYNC.token || '') + '">' +
       '<div class="modal-err" id="sfErr"></div>' +
       '<div class="modal-btns">' +
       '<button class="btn" data-sact="cancel" type="button">취소</button>' +
@@ -5621,7 +6829,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         }
         if (act === 'now') { close(); syncPull({}); return; }
         if (act === 'default') {
-          syncSaveCfg(DEFAULT_SYNC_URL);
+          const tokInp = $('#sfToken', root);
+          syncSaveCfg(DEFAULT_SYNC_URL, tokInp ? tokInp.value : undefined);
           paintSync(); paintSave();
           close();
           syncPull({ force: false });
@@ -5646,7 +6855,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
           const u = String(inp.value || '').trim();
           if (!u) { err.textContent = '웹 앱 URL을 입력하세요.'; return; }
           if (!SYNC_URL_RE.test(u)) { err.textContent = 'Apps Script 웹 앱 주소(https://script.google.com/macros/s/…/exec)를 붙여넣으세요.'; return; }
-          syncSaveCfg(u);
+          const tokInp = $('#sfToken', root);
+          syncSaveCfg(u, tokInp ? tokInp.value : undefined);
           paintSync();
           close();
           syncPull({ force: false });
@@ -5670,6 +6880,166 @@ td.tv.lo{color:#B91C1C;font-weight:800}
   }
 
   /* ══════════════════════════════════════════════════════════
+     ⑤ 문항·유형 분석 — 매트릭스(O/X 편집) · 정답률 막대 · 유형별 표 · 오답 Top 5
+  ══════════════════════════════════════════════════════════ */
+  function renderAnalyze() {
+    const selR = $('#anRound'), selC = $('#anClass'), hint = $('#anHint');
+    const kpis = $('#anKpis'), mcard = $('#anMatrixCard'), icard = $('#anItemsCard'), ccard = $('#anCatCard');
+    const mt = $('#anMatrix'), il = $('#anItems'), ct = $('#anCatTable'), sub = $('#anItemsSub');
+    if (!selR) return;
+    const g = G();
+    if (!g.rounds.length || !g.classes.length) {
+      selR.innerHTML = '<option value="">회차 없음</option>';
+      selC.innerHTML = '<option value="all">학년 전체</option>';
+      hint.innerHTML = esc(g.name) + '에 회차·반이 없습니다. ① 점수·음성 입력에서 먼저 등록하세요.';
+      kpis.innerHTML = ''; mcard.hidden = true; icard.hidden = true; ccard.hidden = true;
+      return;
+    }
+    if (!U.arid || !roundById(U.arid)) U.arid = (U.rid && roundById(U.rid)) ? U.rid : g.rounds[g.rounds.length - 1].id;
+    selR.innerHTML = g.rounds.map((r) => '<option value="' + esc(r.id) + '"' + (r.id === U.arid ? ' selected' : '') + '>' + esc(r.name) + ' · ' + r.total + '문항</option>').join('');
+    if (U.acl !== 'all' && !g.classes.find((c) => c.id === U.acl)) U.acl = 'all';
+    const clOpts = '<option value="all">학년 전체</option>' +
+      g.classes.map((c) => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('');
+    if (selC.dataset.opts !== clOpts) { selC.innerHTML = clOpts; selC.dataset.opts = clOpts; }
+    selC.value = U.acl;
+
+    const r = roundById(U.arid);
+    const bp = bpOf(U.arid);
+    if (!bp) {
+      hint.innerHTML = '「' + esc(r.name) + '」의 <b>정답·문항 정보(블루프린트)</b>가 아직 없습니다. 오른쪽 <b>✎ 정답·문항 정보</b>를 눌러 ' +
+        '<code>문항번호, 정답, 배점, 단원, 유형, 난이도</code> 순서로 붙여넣으세요(엑셀·CSV 복사 지원).';
+      kpis.innerHTML = ''; mcard.hidden = true; icard.hidden = true; ccard.hidden = true;
+      return;
+    }
+    const res = getAnalyticsSync('round', roundAnalyticsBody(U.arid, U.acl));
+    const meta = res.meta || {};
+    const rows = res.matrix || [];
+    const items = res.items || [];
+    const cats = res.categories || [];
+    const top = res.topWrong || [];
+    const answeredRows = rows.filter((x) => x.answered > 0);
+    let ap = 0, cp = 0;
+    items.forEach((x) => { ap += x.answered * x.points; cp += x.correct * x.points; });
+    const overallRate = ap ? Math.round(cp / ap * 1000) / 10 : null;
+    const clsName = U.acl === 'all' ? g.name + ' 전체' : ((g.classes.find((c) => c.id === U.acl) || {}).name || '');
+    kpis.innerHTML =
+      '<div class="kpi blue"><div class="k">응답 학생</div><div class="v">' + answeredRows.length + '<small> / ' + rows.length + '명</small></div>' +
+      '<div class="s">' + (rows.length ? Math.round(answeredRows.length / rows.length * 100) : 0) + '% 입력됨 · ' + esc(clsName) + '</div></div>' +
+      '<div class="kpi"><div class="k">평균 정답률</div><div class="v">' + (overallRate == null ? '–' : fmt(overallRate)) + '<small>%</small></div>' +
+      '<div class="s">배점 가중 · ' + esc(r.name) + '</div></div>' +
+      '<div class="kpi"><div class="k">문항 · 총 배점</div><div class="v">' + meta.itemCount + '<small>문항 · ' + fmt(meta.totalPoints) + '점</small></div>' +
+      '<div class="s">정답표 기준</div></div>' +
+      '<div class="kpi"><div class="k">오답률 1위 문항</div><div class="v">' + (top.length ? top[0].no + '<small>번 · ' + fmt(top[0].wrongRate) + '%</small>' : '–') + '</div>' +
+      '<div class="s">' + (top.length ? esc(top[0].category + ' · ' + top[0].unit) : '오답 없음') + '</div></div>';
+
+    hint.innerHTML = '<b>' + esc(r.name) + '</b> · 정답표 ' + items.length + '문항 (총 배점 ' + fmt(meta.totalPoints) + '점) — 매트릭스 칸을 눌러 <b>미입력 → O → X</b> 로 입력하면 회차 점수(맞은 개수)가 자동으로 갱신됩니다.';
+
+    const bulkSel = $('#anBulkItem');
+    if (bulkSel) {
+      const bulkOpts = '<option value="all">전체 문항 (1~' + items.length + ')</option>' +
+        items.map((it) => '<option value="' + it.no + '">' + it.no + '번 (' + esc(it.answer) + ' · ' + fmt(it.points) + '점)</option>').join('');
+      if (bulkSel.dataset.opts !== bulkOpts) { bulkSel.innerHTML = bulkOpts; bulkSel.dataset.opts = bulkOpts; }
+      if (U.anBulk && U.anBulk !== 'all' && !items.find((x) => String(x.no) === String(U.anBulk))) U.anBulk = 'all';
+      bulkSel.value = String(U.anBulk || 'all');
+    }
+
+    if (!rows.length) {
+      mt.innerHTML = '<tbody><tr><td><div class="empty">이 반에 학생이 없습니다.</div></td></tr></tbody>';
+    } else {
+      const head = '<thead><tr><th class="an-name">학생</th>' +
+        items.map((it) => '<th title="' + esc('정답 ' + it.answer + ' · ' + fmt(it.points) + '점 · ' + it.unit + ' · ' + it.category) + '">' + it.no + '<small>' + esc(it.answer || '–') + '</small></th>').join('') +
+        '<th>점수</th></tr></thead>';
+      const bodyRows = rows.map((x) => {
+        const cells = x.cells.map((cv, i) => {
+          const it = items[i];
+          const cls = cv === 1 ? 'ok' : cv === 0 ? 'no' : 'na';
+          const label = cv === 1 ? 'O' : cv === 0 ? 'X' : '–';
+          return '<td><button class="oxcell ' + cls + '" type="button" data-act="oxToggle" data-sid="' + esc(x.studentId) + '" data-no="' + it.no + '" aria-label="' + esc(x.name + ' ' + it.no + '번 ' + (cv === 1 ? 'O' : cv === 0 ? 'X' : '미입력')) + '">' + label + '</button></td>';
+        }).join('');
+        return '<tr><td class="an-name">' + esc(x.name) + '<small>' + esc(x.className) + '</small></td>' + cells +
+          '<td class="an-score">' + (x.score == null ? '–' : fmt(x.score)) + '<small>' + x.correct + '/' + items.length + '</small></td></tr>';
+      }).join('');
+      mt.innerHTML = head + '<tbody>' + bodyRows + '</tbody>';
+    }
+
+    const topSet = {};
+    top.forEach((x) => { topSet[x.no] = true; });
+    il.innerHTML = items.map((it) => {
+      const rate = it.correctRate == null ? 0 : it.correctRate;
+      return '<div class="an-item' + (topSet[it.no] ? ' top' : '') + '">' +
+        '<div class="lbl">' + it.no + '번 <small>정답 ' + esc(it.answer || '–') + ' · ' + fmt(it.points) + '점 · ' + esc(it.unit) + ' · ' + esc(it.category) + (it.difficulty ? ' · ' + esc(it.difficulty) : '') + '</small>' +
+        (topSet[it.no] ? '<span class="tw">오답 Top</span>' : '') +
+        '<span class="an-rate">' + (it.correctRate == null ? '미응답' : fmt(it.correctRate) + '% (' + it.correct + '/' + it.answered + ')') + '</span></div>' +
+        '<div class="an-bar"><i style="width:' + Math.max(0, Math.min(100, rate)) + '%"></i></div></div>';
+    }).join('');
+    if (sub) sub.textContent = '오답률 상위 5문항: ' + (top.length ? top.map((x) => x.no + '번(' + fmt(x.wrongRate) + '%)').join(' · ') : '없음');
+
+    ct.innerHTML = '<thead><tr><th class="name">유형</th><th>문항</th><th>배점</th><th>정답률(배점 가중)</th><th>맞음 / 응답</th><th style="min-width:90px">막대</th></tr></thead><tbody>' +
+      cats.map((cat) => '<tr><td class="name">' + esc(cat.category) + '</td><td>' + cat.items + '</td><td>' + fmt(cat.points) + '점</td>' +
+        '<td class="scorecell' + (cat.correctRate != null && cat.correctRate < 60 ? ' lo' : '') + '">' + (cat.correctRate == null ? '–' : fmt(cat.correctRate) + '%') + '</td>' +
+        '<td>' + cat.correct + ' / ' + cat.answered + '</td>' +
+        '<td><span class="gbar"><i style="width:' + Math.round(cat.correctRate || 0) + '%"></i></span></td></tr>').join('') + '</tbody>';
+    mcard.hidden = false; icard.hidden = false; ccard.hidden = false;
+  }
+
+  /* ✎ 정답·문항 정보(블루프린트) 모달 — CSV/엑셀 탭 붙여넣기 */
+  function openBlueprintModal(rid) {
+    const r = roundById(rid);
+    if (!r) { toast('회차를 먼저 선택하세요.', 'err'); return; }
+    const cur = bpOf(rid);
+    const curText = cur ? cur.items.map((it) => [it.no, it.answer, it.points, it.unit, it.category, it.difficulty].join('\t')).join('\n') : '';
+    const { root, close } = mountModal(
+      '<h3>✎ 정답 · 문항 정보 (블루프린트)</h3>' +
+      '<div class="modal-sub">엑셀·CSV에서 아래 열 순서로 복사해 붙여넣으세요 — <b>문항번호, 정답, 배점, 단원, 유형, 난이도</b><br>쉼표(,)·탭 모두 인식 · 헤더 줄은 있어도 됩니다 · 배점을 빼면 1점으로 계산합니다</div>' +
+      '<label for="bpText">「' + esc(r.name) + '」 정답표</label>' +
+      '<textarea class="area" id="bpText" spellcheck="false" placeholder="문항번호, 정답, 배점, 단원, 유형, 난이도&#10;1, 3, 5, 태양계 천체, 개념확인, 하&#10;2, 1, 5, 태양계 천체, 자료해석, 중"></textarea>' +
+      '<div class="bp-prev" id="bpPrev">붙여넣으면 문항 수를 미리 확인합니다.</div>' +
+      '<div class="modal-err" id="bpErr"></div>' +
+      '<div class="modal-btns"><button class="btn" data-bact="cancel" type="button">취소</button>' +
+      '<button class="btn primary" data-bact="save" type="button">저장하고 적용</button></div>' +
+      (cur ? '<div class="modal-btns" style="margin-top:8px"><button class="btn danger" data-bact="del" type="button">정답표 삭제</button></div>' : '')
+    );
+    const ta = root.querySelector('#bpText');
+    const prev = root.querySelector('#bpPrev');
+    const err = root.querySelector('#bpErr');
+    ta.value = curText;
+    const refresh = () => {
+      const p = parseBlueprintText(ta.value);
+      prev.classList.toggle('err', !p.ok);
+      if (p.ok) {
+        const units = {}; const cats = {};
+        p.items.forEach((it) => { units[it.unit] = 1; cats[it.category] = 1; });
+        const pts = p.items.reduce((s, it) => s + it.points, 0);
+        prev.textContent = p.items.length + '문항 · 총 배점 ' + (Math.round(pts * 10) / 10) + '점 · 단원 ' + Object.keys(units).length + '개 · 유형 ' + Object.keys(cats).length + '개 — ' +
+          p.items.slice(0, 6).map((x) => x.no + ':' + x.answer).join(' ') + (p.items.length > 6 ? ' …' : '');
+      } else prev.textContent = p.errors.slice(0, 4).join(' / ');
+      return p;
+    };
+    ta.addEventListener('input', refresh);
+    refresh();
+    root.querySelector('[data-bact="cancel"]').onclick = close;
+    root.querySelector('[data-bact="save"]').onclick = () => {
+      const p = parseBlueprintText(ta.value);
+      if (!p.ok) { err.textContent = p.errors[0] || '정답표를 확인하세요.'; return; }
+      const bp = saveBlueprint(rid, p.items);
+      if (!bp) { err.textContent = '저장하지 못했습니다.'; return; }
+      save(); close();
+      toast('정답표를 저장했습니다 · ' + bp.items.length + '문항 · 총 배점 ' + fmt(bp.items.reduce((s, it) => s + it.points, 0)) + '점', 'ok');
+      if (U.tab === 'analyze') renderAnalyze();
+      if (U.tab === 'report') renderReport();
+    };
+    const delBtn = root.querySelector('[data-bact="del"]');
+    if (delBtn) delBtn.onclick = () => {
+      deleteBlueprint(rid);
+      save(); close();
+      toast('정답표를 삭제했습니다.', 'ok');
+      if (U.tab === 'analyze') renderAnalyze();
+      if (U.tab === 'report') renderReport();
+    };
+    ta.focus();
+  }
+
+  /* ══════════════════════════════════════════════════════════
      render / routing
   ══════════════════════════════════════════════════════════ */
   function render() {
@@ -5678,14 +7048,19 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     $('#tab-stats').setAttribute('aria-selected', U.tab === 'stats');
     $('#tab-report').setAttribute('aria-selected', U.tab === 'report');
     $('#tab-attend').setAttribute('aria-selected', U.tab === 'attend');
+    const tabAn = $('#tab-analyze');
+    if (tabAn) tabAn.setAttribute('aria-selected', U.tab === 'analyze');
     $('#view-input').hidden = U.tab !== 'input';
     $('#view-stats').hidden = U.tab !== 'stats';
     $('#view-report').hidden = U.tab !== 'report';
     $('#view-attend').hidden = U.tab !== 'attend';
+    const viewAn = $('#view-analyze');
+    if (viewAn) viewAn.hidden = U.tab !== 'analyze';
     renderHero();
     if (U.tab === 'input') renderInput();
     else if (U.tab === 'stats') renderStats();
     else if (U.tab === 'attend') renderAttend();
+    else if (U.tab === 'analyze') renderAnalyze();
     else renderReport();
   }
 
@@ -5785,6 +7160,33 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         toast('「' + attScopeName() + '」 ' + dateStr + ' 기록을 초기화했습니다.', 'ok');
         return;
       }
+      if (act === 'oxToggle') {
+        const rid = U.arid;
+        if (rid && bpOf(rid)) {
+          const sid = el.dataset.sid, no = Number(el.dataset.no);
+          const cur = (ansOf(rid, sid) || {})[String(no)];
+          const curOk = cur ? !!cur.ok : null;
+          const nextOk = curOk == null ? true : (curOk ? false : null);
+          setItemAnswer(rid, sid, no, nextOk);
+          save(); renderAnalyze();
+        }
+        return;
+      }
+      if (act === 'oxBulk') {
+        const rid = U.arid, bp = bpOf(rid);
+        if (!rid || !bp) return;
+        const v = el.dataset.v;
+        const okVal = v === '1' ? true : v === '0' ? false : null;
+        const targetSids = [];
+        G().classes.forEach((c) => { if (U.acl !== 'all' && c.id !== U.acl) return; c.students.forEach((s) => targetSids.push(s.id)); });
+        const itemSel = $('#anBulkItem');
+        const itemNo = (itemSel && itemSel.value !== 'all') ? Number(itemSel.value) : 'all';
+        if (!targetSids.length) return;
+        bulkItemAnswer(rid, itemNo, okVal, targetSids);
+        save(); renderAnalyze();
+        toast((okVal === true ? 'O' : okVal === false ? 'X' : '비우기') + ' 일괄 적용 · ' + (itemNo === 'all' ? '전체 문항' : itemNo + '번') + ' × ' + targetSids.length + '명', 'ok');
+        return;
+      }
     });
 
     // ④ 출석·과제 — 상태 버튼 토글(이미 켜진 값을 다시 누르면 해제) · 메모 · 날짜/반 선택
@@ -5811,6 +7213,8 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     $('#btnRoundAdd').addEventListener('click', openRoundAdd);
     const btnRoundManage = $('#btnRoundManage');
     if (btnRoundManage) btnRoundManage.addEventListener('click', () => openRoundManage());
+    const btnBlueprint = $('#btnBlueprint');
+    if (btnBlueprint) btnBlueprint.addEventListener('click', () => openBlueprintModal(U.arid));
 
     // students
     $('#btnStuAdd').addEventListener('click', () => {
@@ -5872,6 +7276,9 @@ td.tv.lo{color:#B91C1C;font-weight:800}
         toast(dt ? '시험일을 ' + dt + '(으)로 저장했습니다.' : '시험일을 비웠습니다.', 'ok');
         return;
       }
+      if (t.id === 'anRound') { U.arid = t.value; renderAnalyze(); return; }
+      if (t.id === 'anClass') { U.acl = t.value || 'all'; renderAnalyze(); return; }
+      if (t.id === 'anBulkItem') { U.anBulk = t.value || 'all'; return; }
       if (t.id === 'stRound') { U.rid = t.value; renderStats(); renderHero(); return; }
       if (t.id === 'stClass') { U.sci = t.value; renderStats(); return; }
       if (t.id === 'rpGrade') { setGrade(+t.value); return; }
@@ -5954,6 +7361,46 @@ td.tv.lo{color:#B91C1C;font-weight:800}
     const attClsEl = $('#attClass');
     if (attClsEl) attClsEl.addEventListener('change', () => { U.attClass = attClsEl.value || 'all'; renderAttend(); });
 
+    // 2쪽 학습 처방 — 체크박스·목표 점수 저장 (report 미리보기 안)
+    const repPreviewEl = $('#repPreview');
+    if (repPreviewEl) {
+      repPreviewEl.addEventListener('click', (e) => {
+        const chk = e.target.closest('.sp-chk[data-sp]');
+        if (!chk) return;
+        const sheet = chk.closest('.sheet[data-kind="personal2"]');
+        if (!sheet) return;
+        const rid = sheet.dataset.p2Rid, sid = sheet.dataset.p2Sid;
+        if (!rid || !sid) return;
+        const res = getAnalyticsSync('round', roundAnalyticsBody(rid, 'all'));
+        const plan = mergedStudyPlan(rid, sid, (res.prescriptions || {})[sid] || []);
+        const kind = chk.dataset.sp, i = Number(chk.dataset.i);
+        if (kind === 'prio' && plan.priorities[i]) plan.priorities[i].done = !plan.priorities[i].done;
+        else if (kind === 'chk' && plan.checklist[i]) plan.checklist[i].done = !plan.checklist[i].done;
+        else return;
+        putStudyPlan(rid, sid, plan);
+        save(); renderReport();
+      });
+      repPreviewEl.addEventListener('change', (e) => {
+        const inp = e.target.closest('input[data-sp="goal"]');
+        if (!inp) return;
+        const sheet = inp.closest('.sheet[data-kind="personal2"]');
+        if (!sheet) return;
+        const rid = sheet.dataset.p2Rid, sid = sheet.dataset.p2Sid;
+        if (!rid || !sid) return;
+        const res = getAnalyticsSync('round', roundAnalyticsBody(rid, 'all'));
+        const plan = mergedStudyPlan(rid, sid, (res.prescriptions || {})[sid] || []);
+        const raw = String(inp.value == null ? '' : inp.value).trim();
+        if (raw === '') plan.goalScore = null;
+        else {
+          const v = Number(raw);
+          if (!isFinite(v)) { toast('목표 점수는 숫자로 입력하세요.', 'err'); return; }
+          plan.goalScore = clamp(Math.round(v), 0, 100);
+        }
+        putStudyPlan(rid, sid, plan);
+        save(); renderReport();
+      });
+    }
+
     // resize
     let rt = null;
     window.addEventListener('resize', () => {
@@ -5982,6 +7429,11 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       $('#btnVoice').title = '이 브라우저는 음성 인식을 지원하지 않습니다';
       setVoiceState('', '음성 인식 미지원 · 아래 빠른 입력 사용');
     }
+    // 미니앱 app.py 가 분석 결과를 돌려주면(정적 호스팅은 폴백) 화면을 한 번 다시 그린다
+    AN.onUpdate = (kind) => {
+      if (U.tab === 'analyze' && kind === 'round') { renderAnalyze(); return; }
+      if (U.tab === 'report' && (U.rm === 'stu' || isPeriodMode(U.rm))) renderReport();
+    };
     bind();
     render();
     syncBoot();
@@ -6017,12 +7469,37 @@ td.tv.lo{color:#B91C1C;font-weight:800}
       weekMeta,
       dateOf,
       personalSheet,
+      personalPages,
+      personalPage2,
+      page2RoundFor,
       calcAttendanceStats,
       attDayStats,
       renderAttend,
       fitBarLabels,
       fitSheet,
       printSheets,
+      analytics: {
+        student: localStudentAnalytics,
+        round: localRoundAnalytics,
+        get: getAnalyticsSync,
+        studentBody: studentAnalyticsBody,
+        roundBody: roundAnalyticsBody,
+        get backend() { return AN.backend; },
+        get backendDown() { return AN.backendDown; },
+        state: AN
+      },
+      blueprint: {
+        parse: parseBlueprintText,
+        of: bpOf,
+        save: (rid, items) => { const bp = saveBlueprint(rid, items); if (bp) { save(); } return bp; },
+        remove: (rid) => { deleteBlueprint(rid); save(); }
+      },
+      items: { set: (rid, sid, no, ok) => { const r = setItemAnswer(rid, sid, no, ok); if (r) save(); return r; }, bulk: (rid, no, ok, sids) => { const n = bulkItemAnswer(rid, no, ok, sids); save(); return n; }, ans: ansOf, syncScores: syncRoundScores },
+      studyPlan: { get: getStudyPlan, merged: mergedStudyPlan },
+      analyze: renderAnalyze,
+      openBlueprint: openBlueprintModal,
+      packState,
+      stateJson,
       speechSupported: !!SR,
       sync: {
         get url() { return SYNC.url; },
